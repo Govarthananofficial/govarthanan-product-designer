@@ -16,7 +16,7 @@
   var gsap = window.gsap, ST = window.ScrollTrigger;
   if (reduce || !gsap || !ST) return;
 
-  var hidden = [], counters = [], lenis = null, tickerFn = null;
+  var hidden = [], counters = [], readWords = [], lenis = null, tickerFn = null;
   try {
     gsap.registerPlugin(ST);
     if (window.SplitText) gsap.registerPlugin(window.SplitText);
@@ -28,6 +28,7 @@
   } catch (err) {
     // hand the page back untouched
     try { gsap.set(hidden, { clearProps: 'opacity,visibility,transform,strokeDashoffset' }); } catch (e) {}
+    try { gsap.set(readWords, { clearProps: 'color' }); } catch (e) {}      // words that were waiting to turn dark go back to normal
     counters.forEach(function (c) { c.el.textContent = c.text; });
     ST.getAll().forEach(function (t) { t.kill(); });
     if (tickerFn) gsap.ticker.remove(tickerFn);
@@ -95,6 +96,7 @@
     if (!window.SplitText) return;
     gsap.utils.toArray('.sec .lead:not([data-split]), .sec .prose:not(.cs-c) > p:not(.more)').forEach(function (el) {
       var split = window.SplitText.create(el, { type: 'words' });
+      readWords = readWords.concat(split.words);
       gsap.fromTo(split.words, { color: '#cbcbcb' }, {
         color: '#111111', ease: 'none', stagger: 0.07,
         scrollTrigger: { trigger: el, start: 'top 88%', end: 'top 36%', scrub: true }
@@ -115,8 +117,9 @@
     }
     items.forEach(function (it) {
       var org = it.querySelector('h3').textContent.split(', ').slice(1).join(', ');
-      var when = it.querySelector('.exp-when').textContent;
-      ST.create({ trigger: it, start: 'top 55%', end: 'bottom 55%', onToggle: function (self) { if (self.isActive) setNow(org + ' · ' + when); } });
+      var whenEl = it.querySelector('.exp-when');                     // a job may have no dates line
+      var label = whenEl ? org + ' · ' + whenEl.textContent : org;
+      ST.create({ trigger: it, start: 'top 55%', end: 'bottom 55%', onToggle: function (self) { if (self.isActive) setNow(label); } });
     });
 
     /* the left notes follow the right side exactly: the note whose job is under the middle of the screen is

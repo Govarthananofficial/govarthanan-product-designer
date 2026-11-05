@@ -54,36 +54,35 @@ function visitorShell(preheader, header, rows) {
   const wrap = inner => '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;font-family:' + FONT + ';">' + inner + '</table>';
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><title>Got your message</title>' +
-    '<style>:root{color-scheme:light only}@media (max-width:480px){.pad{padding-left:20px !important;padding-right:20px !important}.h1{font-size:38px !important}}</style></head>' +
+    '<style>:root{color-scheme:light only}@media (max-width:480px){.pad{padding-left:20px !important;padding-right:20px !important}.h1{font-size:34px !important}}</style></head>' +
     '<body style="margin:0;padding:0;background:#ffffff;">' +
     '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;mso-hide:all;">' + esc(preheader) + '</div>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#0b0b0b" style="background:#0b0b0b;"><tr><td align="center">' + wrap(header) + '</td></tr></table>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="background:#ffffff;"><tr><td align="center" bgcolor="#0b0b0b" style="background:#0b0b0b;border-radius:0 0 20px 20px;">' + wrap(header) + '</td></tr></table>' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="background:#ffffff;"><tr><td align="center">' + wrap(rows) + '</td></tr></table></body></html>';
 }
 
 function visitorEmail(name, email, message, when) {
   const first = oneLine(name).split(' ')[0];
   const pad = (inner, top, bottom) => '<tr><td class="pad" style="padding:' + top + 'px 28px ' + bottom + 'px;font-family:' + FONT + ';">' + inner + '</td></tr>';
-  const small = t => '<p class="mid" style="margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:' + MID + ';">' + t + '</p>';
+  const small = t => '<p class="mid" style="margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:' + MID + ';">' + t + '</p>';
   const step = (icon, title, line, last) =>
     '<tr><td width="52" valign="top" style="padding:0 0 ' + (last ? 0 : 20) + 'px;">' + badge(icon, 40, 20) + '</td>' +
-    '<td valign="top" style="padding:1px 0 ' + (last ? 0 : 20) + 'px;"><p class="ink" style="margin:0;font-size:17px;font-weight:700;line-height:1.3;color:' + INK + ';">' + title + '</p><p class="mid" style="margin:2px 0 0;font-size:15px;line-height:1.5;color:' + MID + ';">' + line + '</p></td></tr>';
+    '<td valign="top" style="padding:1px 0 ' + (last ? 0 : 20) + 'px;"><p class="ink" style="margin:0;font-size:15px;font-weight:700;line-height:1.3;color:' + INK + ';">' + title + '</p><p class="mid" style="margin:2px 0 0;font-size:14px;line-height:1.5;color:' + MID + ';">' + line + '</p></td></tr>';
   const work = (href, title, line) => '<tr><td class="rule" style="border-top:1px solid ' + LINE + ';padding:0;"><a href="' + href + '" style="display:block;padding:16px 0;text-decoration:none;">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="ink" style="font-size:17px;font-weight:700;line-height:1.3;color:' + INK + ';">' + title + '</td><td align="right" width="24" valign="top">' + ic('arrow-up-right', 20) + '</td></tr>' +
-    '<tr><td colspan="2" class="mid" style="padding:3px 28px 0 0;font-size:14px;line-height:1.5;color:' + MID + ';">' + line + '</td></tr></table></a></td></tr>';
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="ink" style="font-size:15px;font-weight:700;line-height:1.3;color:' + INK + ';">' + title + '</td><td align="right" width="24" valign="top">' + ic('arrow-up-right', 20) + '</td></tr>' +
+    '<tr><td colspan="2" class="mid" style="padding:3px 28px 0 0;font-size:13px;line-height:1.5;color:' + MID + ';">' + line + '</td></tr></table></a></td></tr>';
   const soc = (href, icon) => '<td style="padding-right:10px;"><a href="' + href + '" style="text-decoration:none;">' + badge(icon, 40, 20) + '</a></td>';
 
   const header =
-    pad('<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="font-size:15px;font-weight:700;letter-spacing:-0.01em;color:#ffffff;">Govarthanan Selvaganessane</td></tr><tr><td style="font-size:13px;color:#b5b5b5;">Product Designer, Chennai</td></tr></table>', 26, 34) +
-    pad('<table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="48" height="48" align="center" valign="middle" bgcolor="#ffffff" style="width:48px;height:48px;background:#ffffff;border-radius:24px;"><table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td>' + ic('check-black', 24) + '</td></tr></table></td></tr></table>' +
-      '<h1 class="h1" style="margin:22px 0 10px;font-size:46px;line-height:1.04;font-weight:800;letter-spacing:-0.035em;color:#ffffff;">Got it, ' + esc(first) + '.</h1>' +
-      '<p style="margin:0;font-size:18px;line-height:1.5;color:#b5b5b5;">Your message is in. I reply within a day.</p>', 0, 44);
+    pad('<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="font-size:14px;font-weight:700;letter-spacing:-0.01em;color:#ffffff;">Govarthanan Selvaganessane</td></tr><tr><td style="font-size:12px;color:#b5b5b5;">Product Designer, Chennai</td></tr></table>', 26, 34) +
+    pad('<h1 class="h1" style="margin:0 0 8px;font-size:38px;line-height:1.04;font-weight:800;letter-spacing:-0.035em;color:#ffffff;">Got it, ' + esc(first) + '.</h1>' +
+      '<p style="margin:0;font-size:16px;line-height:1.5;color:#b5b5b5;">Your message is in. I reply within a day.</p>', 0, 40);
 
   const rows =
     pad(small('What you sent') +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="panel" bgcolor="#f5f5f5" style="background:#f5f5f5;border-radius:16px;padding:18px 20px;">' +
-        '<p class="mid" style="margin:0 0 10px;font-size:13px;line-height:1.55;color:' + MID + ';word-break:break-word;">' + esc(name) + ' &nbsp;·&nbsp; ' + esc(email) + ' &nbsp;·&nbsp; ' + esc(when) + ' IST</p>' +
-        '<p class="ink" style="margin:0;font-size:16px;line-height:1.65;color:' + INK + ';white-space:pre-wrap;word-break:break-word;">' + esc(message) + '</p>' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="panel" bgcolor="#f5f5f5" style="background:#f5f5f5;border-radius:12px;padding:16px 18px;">' +
+        '<p class="mid" style="margin:0 0 10px;font-size:12px;line-height:1.55;color:' + MID + ';word-break:break-word;">' + esc(name) + ' &nbsp;·&nbsp; ' + esc(email) + ' &nbsp;·&nbsp; ' + esc(when) + ' IST</p>' +
+        '<p class="ink" style="margin:0;font-size:15px;line-height:1.65;color:' + INK + ';white-space:pre-wrap;word-break:break-word;">' + esc(message) + '</p>' +
       '</td></tr></table>', 34, 36) +
 
     pad(small('What happens next') + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
@@ -91,10 +90,10 @@ function visitorEmail(name, email, message, when) {
       step('mail-white', 'I reply to you', 'Within a day, straight to this address.') +
       step('phone-white', 'We talk, if it fits', 'A short call, or by email. Whichever suits you.', true) + '</table>', 0, 34) +
 
-    pad('<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" class="cta" bgcolor="#111111" style="background:#111111;border-radius:16px;">' +
-      '<a href="' + CALENDLY + '" style="display:block;padding:17px 20px;font-size:17px;font-weight:700;line-height:1.2;color:#ffffff;text-decoration:none;border-radius:16px;">' +
-      '<table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td valign="middle" style="padding-right:10px;">' + ic('calendar-white', 20) + '</td><td valign="middle" style="font-size:17px;font-weight:700;color:#ffffff;">Rather talk now? Book a call</td></tr></table></a></td></tr></table>' +
-      '<p class="mid" style="margin:12px 0 0;text-align:center;font-size:14px;line-height:1.5;color:' + MID + ';">Pick a time that suits you, or just reply to this email.</p>', 0, 44) +
+    pad('<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" class="cta" bgcolor="#111111" style="background:#111111;border-radius:12px;">' +
+      '<a href="' + CALENDLY + '" style="display:block;padding:15px 20px;font-size:15px;font-weight:700;line-height:1.2;color:#ffffff;text-decoration:none;border-radius:12px;">' +
+      '<table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td valign="middle" style="padding-right:10px;">' + ic('calendar-white', 20) + '</td><td valign="middle" style="font-size:15px;font-weight:700;color:#ffffff;">Rather talk now? Book a call</td></tr></table></a></td></tr></table>' +
+      '<p class="mid" style="margin:12px 0 0;text-align:center;font-size:13px;line-height:1.5;color:' + MID + ';">Pick a time that suits you, or just reply to this email.</p>', 0, 44) +
 
     pad(small('While you wait') + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
       work(SITE + '/work/unbond/', 'UNBOND', 'An Android app that counts the days left in an employment bond. Live on Google Play.') +
@@ -102,12 +101,12 @@ function visitorEmail(name, email, message, when) {
       work(SITE + '/work/sds-motion-forge/', 'SDS Motion Forge', 'An open-source library of 600+ CSS animations, live on npm.') +
       work(SITE + '/work/framestack-pdf/', 'FrameStack PDF', 'A Figma plugin that exports many frames to one PDF in a click.') +
       '<tr><td class="rule" style="border-top:1px solid ' + LINE + ';font-size:0;line-height:0;">&nbsp;</td></tr></table>' +
-      '<p style="margin:14px 0 0;font-size:15px;line-height:1.7;">' + link(SITE + '/work/', 'All my work') + ' &nbsp;·&nbsp; ' + link(SITE + '/about/', 'About me') + ' &nbsp;·&nbsp; ' + link(SITE + '/Govarthanan-Selvaganessane-Resume.pdf', 'Resume (PDF)') + '</p>', 0, 38) +
+      '<p style="margin:14px 0 0;font-size:14px;line-height:1.7;">' + link(SITE + '/work/', 'All my work') + ' &nbsp;·&nbsp; ' + link(SITE + '/about/', 'About me') + ' &nbsp;·&nbsp; ' + link(SITE + '/Govarthanan-Selvaganessane-Resume.pdf', 'Resume (PDF)') + '</p>', 0, 38) +
 
     pad('<table role="presentation" cellpadding="0" cellspacing="0"><tr>' + soc(LINKS.linkedin, 'linkedin-white') + soc(LINKS.behance, 'behance-white') + soc(LINKS.github, 'github-white') + soc(LINKS.instagram, 'instagram-white') + '</tr></table>' +
-      '<p class="ink" style="margin:18px 0 0;font-size:15px;font-weight:700;color:' + INK + ';">Govarthanan Selvaganessane</p>' +
-      '<p class="mid" style="margin:2px 0 0;font-size:14px;color:' + MID + ';">Product Designer, Chennai</p>' +
-      '<p class="mid" style="margin:18px 0 0;font-size:12px;line-height:1.6;color:#707070;">You are getting this because you sent a message on ' + SITE.replace('https://', '') + '. This confirmation is automatic; the reply will be from me. Not you? Ignore it. Nothing else will be sent.</p>', 0, 40);
+      '<p class="ink" style="margin:18px 0 0;font-size:14px;font-weight:700;color:' + INK + ';">Govarthanan Selvaganessane</p>' +
+      '<p class="mid" style="margin:2px 0 0;font-size:13px;color:' + MID + ';">Product Designer, Chennai</p>' +
+      '<p class="mid" style="margin:18px 0 0;font-size:11px;line-height:1.6;color:#707070;">You are getting this because you sent a message on ' + SITE.replace('https://', '') + '. This confirmation is automatic; the reply will be from me. Not you? Ignore it. Nothing else will be sent.</p>', 0, 40);
 
   const text = 'Got it, ' + first + '. Your message is in. I reply within a day.\n\n' +
     'WHAT YOU SENT\n' + name + ' · ' + email + ' · ' + when + ' IST\n\n' + message + '\n\n' +

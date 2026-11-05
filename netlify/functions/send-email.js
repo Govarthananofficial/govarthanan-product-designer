@@ -6,6 +6,7 @@ const SITE = 'https://govarthanan.salkomdesignstudio.com';
 const OWNER = 'govarthanan@salkomdesignstudio.com';
 const FROM = 'Govarthanan Selvaganessane <govarthanan@salkomdesignstudio.com>';
 const CALENDLY = 'https://calendly.com/salkomdesignstudio';
+const LINKS = { linkedin: 'https://www.linkedin.com/in/sgovarthanan/', behance: 'https://www.behance.net/govarthananuxui', github: 'https://github.com/salkomdesignstudio', instagram: 'https://instagram.com/govarthananofficial' };
 
 const ORIGINS = [SITE, /^https:\/\/([a-z0-9-]+--)?govarthanan-ui-ux-designer\.netlify\.app$/, /^http:\/\/localhost(:\d+)?$/];
 const MIN_FORM_MS = 2500;                                   // a person cannot fill the form faster than this
@@ -16,97 +17,111 @@ const oneLine = s => String(s || '').replace(/\s+/g, ' ').trim();
 
 const allowedOrigin = origin => ORIGINS.some(o => (o instanceof RegExp ? o.test(origin) : o === origin));
 
-function page(inner) {
-  return '<!doctype html><html><body style="margin:0;padding:0;background:#f3f3f3;">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f3f3;padding:24px 12px;"><tr><td align="center">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px;">' +
-    '<tr><td style="padding:32px 32px 28px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#111111;">' +
-    inner + '</td></tr></table></td></tr></table></body></html>';
-}
+/* ── the two emails share one shell: black header like the popup, white body, dark-mode and phone styles ── */
+const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
+const INK = '#111111', MID = '#666666', LINE = '#e8e8e8';
 
-// The confirmation the visitor receives. It is the end of the contact flow, so it answers three questions fast:
-// did it work (headline), what exactly did you get (copy of their message), and what happens now (three steps and one action).
+const label = t => '<p class="mid" style="margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:' + MID + ';">' + t + '</p>';
+const field = (k, v) => '<tr><td class="mid" width="72" valign="top" style="padding:3px 12px 3px 0;font-size:14px;color:' + MID + ';">' + k + '</td><td class="ink" valign="top" style="padding:3px 0;font-size:14px;color:' + INK + ';word-break:break-word;">' + v + '</td></tr>';
+const block = (inner, top, bottom) => '<tr><td class="pad" style="padding:' + top + 'px 32px ' + bottom + 'px;font-family:' + FONT + ';">' + inner + '</td></tr>';
+const button = (href, text) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" class="cta" bgcolor="#111111" style="background:#111111;border-radius:999px;">' +
+  '<a href="' + href + '" class="cta" style="display:block;padding:16px 24px;font-size:16px;font-weight:600;line-height:1.2;color:#ffffff;text-decoration:none;border-radius:999px;">' + text + '</a></td></tr></table>';
+const link = (href, text) => '<a class="mid" href="' + href + '" style="color:' + MID + ';">' + text + '</a>';
+
+function shell(title, preheader, header, rows) {
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>' + esc(title) + '</title>' +
+    '<style>@media (prefers-color-scheme: dark){.bg{background:#000000 !important}.card{background:#161616 !important}.ink{color:#f4f1ea !important}.mid{color:#a9a69d !important}.box{background:#202020 !important;border-color:#333333 !important}.rule{border-color:#333333 !important}.dot,.cta{background:#f4f1ea !important;color:#111111 !important}}' +
+    '@media (max-width:480px){.pad{padding-left:20px !important;padding-right:20px !important}.h1{font-size:28px !important}.col{display:block !important;width:100% !important}}</style></head>' +
+    '<body class="bg" style="margin:0;padding:0;background:#f3f3f3;">' +
+    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;mso-hide:all;">' + esc(preheader) + '</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="bg" bgcolor="#f3f3f3" style="background:#f3f3f3;"><tr><td align="center" style="padding:24px 12px;">' +
+    '<table role="presentation" width="560" cellpadding="0" cellspacing="0" class="card" bgcolor="#ffffff" style="width:100%;max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;font-family:' + FONT + ';">' +
+    '<tr><td class="pad" bgcolor="#0b0b0b" style="background:#0b0b0b;padding:28px 32px 30px;font-family:' + FONT + ';">' + header + '</td></tr>' +
+    rows + '</table></td></tr></table></body></html>';
+}
+const pill = t => '<p style="margin:0 0 16px;"><span style="display:inline-block;padding:5px 13px;border:1px solid #4a4944;border-radius:999px;font-size:13px;color:#d8d5cc;">' + t + '</span></p>';
+const brandLine = '<p style="margin:0 0 24px;font-size:13px;letter-spacing:0.02em;color:#a9a69d;">Govarthanan Selvaganessane &nbsp;·&nbsp; Product Designer</p>';
+
+/* The visitor's confirmation. It is the end of the contact flow, so it answers three questions fast: did it work (headline),
+   what exactly did you send (a copy), and what happens now (three steps and one action). Below that, a little to explore. */
 function visitorEmail(name, email, message, when) {
   const first = oneLine(name).split(' ')[0];
-  const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
-  const INK = '#111111', MID = '#666666', LINE = '#e8e8e8';
-
-  const label = t => '<p class="mid" style="margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:' + MID + ';">' + t + '</p>';
-  const field = (k, v) => '<tr><td class="mid" width="64" valign="top" style="padding:3px 12px 3px 0;font-size:14px;color:' + MID + ';">' + k + '</td><td class="ink" valign="top" style="padding:3px 0;font-size:14px;color:' + INK + ';word-break:break-word;">' + v + '</td></tr>';
   const step = (mark, title, line) =>
     '<tr><td width="40" valign="top" style="padding:0 0 18px;"><div class="dot" style="width:28px;height:28px;line-height:28px;border-radius:14px;background:' + INK + ';color:#ffffff;text-align:center;font-size:13px;font-weight:600;">' + mark + '</div></td>' +
     '<td valign="top" style="padding:2px 0 18px;"><p class="ink" style="margin:0;font-size:16px;font-weight:600;line-height:1.3;color:' + INK + ';">' + title + '</p><p class="mid" style="margin:2px 0 0;font-size:15px;line-height:1.45;color:' + MID + ';">' + line + '</p></td></tr>';
+  const card = (href, title, line) => '<td class="col" width="50%" valign="top" style="padding:0 6px 12px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="box" style="background:#fafafa;border:1px solid ' + LINE + ';border-radius:12px;"><tr><td>' +
+    '<a href="' + href + '" style="display:block;padding:14px 16px;text-decoration:none;"><span class="ink" style="display:block;font-size:15px;font-weight:600;line-height:1.3;color:' + INK + ';">' + title + ' &rarr;</span><span class="mid" style="display:block;margin-top:4px;font-size:13px;line-height:1.45;color:' + MID + ';">' + line + '</span></a></td></tr></table></td>';
 
-  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>Got your message</title>' +
-    '<style>@media (prefers-color-scheme: dark){.bg{background:#000000 !important}.card{background:#161616 !important}.ink{color:#f4f1ea !important}.mid{color:#a9a69d !important}.box{background:#202020 !important;border-color:#333333 !important}.rule{border-color:#333333 !important}.dot,.cta{background:#f4f1ea !important;color:#111111 !important}}' +
-    '@media (max-width:480px){.pad{padding-left:20px !important;padding-right:20px !important}.h1{font-size:28px !important}}</style></head>' +
-    '<body class="bg" style="margin:0;padding:0;background:#f3f3f3;">' +
-    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;mso-hide:all;">I reply within a day. Below is a copy of what you sent, and what happens next.</div>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="bg" bgcolor="#f3f3f3" style="background:#f3f3f3;"><tr><td align="center" style="padding:24px 12px;">' +
-    '<table role="presentation" width="560" cellpadding="0" cellspacing="0" class="card" bgcolor="#ffffff" style="width:100%;max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;font-family:' + FONT + ';">' +
+  const header = brandLine + pill('&#10003;&nbsp; Message received') +
+    '<h1 class="h1" style="margin:0 0 10px;font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-0.02em;color:#f4f1ea;">Got it, ' + esc(first) + '.</h1>' +
+    '<p style="margin:0;font-size:17px;line-height:1.5;color:#a9a69d;">Your message is in. I reply within a day.</p>';
 
-    // header: black, like the popup on the site
-    '<tr><td class="pad" bgcolor="#0b0b0b" style="background:#0b0b0b;padding:28px 32px 30px;font-family:' + FONT + ';">' +
-      '<p style="margin:0 0 24px;font-size:13px;letter-spacing:0.02em;color:#a9a69d;">Govarthanan Selvaganessane &nbsp;·&nbsp; Product Designer</p>' +
-      '<p style="margin:0 0 16px;"><span style="display:inline-block;padding:5px 13px;border:1px solid #4a4944;border-radius:999px;font-size:13px;color:#d8d5cc;">&#10003;&nbsp; Message received</span></p>' +
-      '<h1 class="h1" style="margin:0 0 10px;font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-0.02em;color:#f4f1ea;">Got it, ' + esc(first) + '.</h1>' +
-      '<p style="margin:0;font-size:17px;line-height:1.5;color:#a9a69d;">Your message is in. I reply within a day.</p>' +
-    '</td></tr>' +
-
-    // a copy of what they sent
-    '<tr><td class="pad" style="padding:30px 32px 6px;font-family:' + FONT + ';">' + label('What you sent') +
+  const rows =
+    block(label('What you sent') +
       '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="box" style="background:#fafafa;border:1px solid ' + LINE + ';border-radius:12px;"><tr><td style="padding:16px 18px;">' +
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + field('Name', esc(name)) + field('Email', esc(email)) + field('Sent', esc(when) + ' IST') + '</table>' +
         '<div class="rule" style="margin:12px 0;border-top:1px solid ' + LINE + ';font-size:0;line-height:0;">&nbsp;</div>' +
         '<p class="ink" style="margin:0;font-size:15px;line-height:1.6;color:#333333;white-space:pre-wrap;word-break:break-word;">' + esc(message) + '</p>' +
-      '</td></tr></table></td></tr>' +
+      '</td></tr></table>', 30, 6) +
+    block(label('What happens next') + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
+      step('&#10003;', 'Message received', 'Done. The copy is above.') +
+      step('2', 'I reply to you', 'Within a day, straight to this address.') +
+      step('3', 'We talk, if it fits', 'A short call, or by email. Whichever suits you.') + '</table>', 26, 4) +
+    block(button(CALENDLY, 'Rather talk now? Book a call &rarr;') +
+      '<p class="mid" style="margin:12px 0 0;text-align:center;font-size:14px;line-height:1.5;color:' + MID + ';">Pick a time that suits you. Or just reply to this email.</p>', 6, 8) +
 
-    // what happens next
-    '<tr><td class="pad" style="padding:26px 32px 4px;font-family:' + FONT + ';">' + label('What happens next') +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
-        step('&#10003;', 'Message received', 'Done. The copy is above.') +
-        step('2', 'I reply to you', 'Within a day, straight to this address.') +
-        step('3', 'We talk, if it fits', 'A short call, or by email. Whichever suits you.') +
-      '</table></td></tr>' +
+    // something to explore while they wait: four projects, then about, resume, profiles
+    block('<div class="rule" style="border-top:1px solid ' + LINE + ';font-size:0;line-height:0;">&nbsp;</div>', 22, 0) +
+    block(label('While you wait, a few things I made') +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 -6px;width:calc(100% + 12px);"><tr>' +
+        card(SITE + '/work/unbond/', 'UNBOND', 'An Android app that counts the days left in an employment bond. Live on Google Play.') +
+        card(SITE + '/work/aura-elite-events/', 'Aura Elite Events', 'Brand, website and ticket campaign from zero. 1,200+ tickets sold.') +
+      '</tr><tr>' +
+        card(SITE + '/work/sds-motion-forge/', 'SDS Motion Forge', 'An open-source library of 600+ CSS animations, live on npm.') +
+        card(SITE + '/work/framestack-pdf/', 'FrameStack PDF', 'A Figma plugin that exports many frames to one PDF in a click.') +
+      '</tr></table>' +
+      '<p style="margin:6px 0 0;font-size:15px;line-height:1.6;">' + link(SITE + '/work/', 'All my work') + ' &nbsp;·&nbsp; ' + link(SITE + '/about/', 'About me') + ' &nbsp;·&nbsp; ' + link(SITE + '/Govarthanan-Selvaganessane-Resume.pdf', 'Resume (PDF)') + '</p>', 18, 6) +
 
-    // the one action
-    '<tr><td class="pad" style="padding:6px 32px 8px;font-family:' + FONT + ';">' +
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" class="cta" bgcolor="#111111" style="background:#111111;border-radius:999px;">' +
-        '<a href="' + CALENDLY + '" class="cta" style="display:block;padding:16px 24px;font-size:16px;font-weight:600;line-height:1.2;color:#ffffff;text-decoration:none;border-radius:999px;">Rather talk now? Book a call &rarr;</a>' +
-      '</td></tr></table>' +
-      '<p class="mid" style="margin:12px 0 0;text-align:center;font-size:14px;line-height:1.5;color:' + MID + ';">Pick a time that suits you. Or just reply to this email.</p>' +
-    '</td></tr>' +
-
-    // sign-off and the honest small print
-    '<tr><td class="pad" style="padding:26px 32px 30px;font-family:' + FONT + ';">' +
-      '<div class="rule" style="border-top:1px solid ' + LINE + ';font-size:0;line-height:0;">&nbsp;</div>' +
+    block('<div class="rule" style="border-top:1px solid ' + LINE + ';font-size:0;line-height:0;">&nbsp;</div>' +
       '<p class="ink" style="margin:20px 0 0;font-size:16px;line-height:1.4;color:' + INK + ';">Govarthanan Selvaganessane<br><span class="mid" style="color:' + MID + ';">Product Designer, Chennai</span></p>' +
-      '<p style="margin:12px 0 0;font-size:14px;"><a class="mid" href="' + SITE + '/work/" style="color:' + MID + ';">See my work</a> &nbsp;·&nbsp; <a class="mid" href="' + SITE + '/Govarthanan-Selvaganessane-Resume.pdf" style="color:' + MID + ';">Resume (PDF)</a></p>' +
-      '<p class="mid" style="margin:18px 0 0;font-size:12px;line-height:1.55;color:#707070;">You are getting this because you sent a message on ' + SITE.replace('https://', '') + '. This confirmation is automatic; the reply will be from me. Not you? Ignore it. Nothing else will be sent.</p>' +
-    '</td></tr>' +
-
-    '</table></td></tr></table></body></html>';
+      '<p style="margin:12px 0 0;font-size:14px;line-height:1.6;">' + link(LINKS.linkedin, 'LinkedIn') + ' &nbsp;·&nbsp; ' + link(LINKS.behance, 'Behance') + ' &nbsp;·&nbsp; ' + link(LINKS.github, 'GitHub') + ' &nbsp;·&nbsp; ' + link(LINKS.instagram, 'Instagram') + '</p>' +
+      '<p class="mid" style="margin:18px 0 0;font-size:12px;line-height:1.55;color:#707070;">You are getting this because you sent a message on ' + SITE.replace('https://', '') + '. This confirmation is automatic; the reply will be from me. Not you? Ignore it. Nothing else will be sent.</p>', 4, 30);
 
   const text = 'Got it, ' + first + '. Your message is in. I reply within a day.\n\n' +
     'WHAT YOU SENT\nName: ' + name + '\nEmail: ' + email + '\nSent: ' + when + ' IST\n\n' + message + '\n\n' +
     'WHAT HAPPENS NEXT\n1. Message received. Done. The copy is above.\n2. I reply to you. Within a day, straight to this address.\n3. We talk, if it fits. A short call, or by email. Whichever suits you.\n\n' +
     'Rather talk now? Book a call: ' + CALENDLY + '\nOr just reply to this email.\n\n' +
-    'Govarthanan Selvaganessane\nProduct Designer, Chennai\nSee my work: ' + SITE + '/work/\nResume (PDF): ' + SITE + '/Govarthanan-Selvaganessane-Resume.pdf\n\n' +
+    'WHILE YOU WAIT, A FEW THINGS I MADE\nUNBOND, an Android app that counts the days left in an employment bond: ' + SITE + '/work/unbond/\n' +
+    'Aura Elite Events, brand, website and ticket campaign: ' + SITE + '/work/aura-elite-events/\n' +
+    'SDS Motion Forge, 600+ CSS animations on npm: ' + SITE + '/work/sds-motion-forge/\n' +
+    'FrameStack PDF, a Figma plugin for many frames to one PDF: ' + SITE + '/work/framestack-pdf/\n\n' +
+    'All my work: ' + SITE + '/work/\nAbout me: ' + SITE + '/about/\nResume (PDF): ' + SITE + '/Govarthanan-Selvaganessane-Resume.pdf\n\n' +
+    'Govarthanan Selvaganessane\nProduct Designer, Chennai\nLinkedIn: ' + LINKS.linkedin + '\nBehance: ' + LINKS.behance + '\nGitHub: ' + LINKS.github + '\nInstagram: ' + LINKS.instagram + '\n\n' +
     'You are getting this because you sent a message on ' + SITE.replace('https://', '') + '. This confirmation is automatic; the reply will be from me. Not you? Ignore it. Nothing else will be sent.\n';
-  return { subject: 'Got your message, ' + first, html, text };
+  return { subject: 'Got your message, ' + first, html: shell('Got your message', 'I reply within a day. Below is a copy of what you sent, what happens next and a few things I made.', header, rows), text };
 }
 
+/* The message that reaches Govarthanan: who, from where, what they wrote, and one button to answer. */
 function ownerEmail(name, email, message, from, when) {
-  const row = (label, value) => '<tr><td style="padding:6px 16px 6px 0;color:#666666;font-size:13px;vertical-align:top;white-space:nowrap;">' + label + '</td><td style="padding:6px 0;">' + value + '</td></tr>';
-  const html = page(
-    '<p style="margin:0 0 16px;font-size:13px;color:#666666;">New message from the portfolio. Reply to this email to answer them.</p>' +
-    '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px;">' +
-    row('Name', esc(name)) + row('Email', '<a href="mailto:' + esc(email) + '" style="color:#111111;">' + esc(email) + '</a>') + row('From page', esc(from)) + row('Time (IST)', esc(when)) + '</table>' +
-    '<p style="margin:0 0 6px;font-size:13px;color:#666666;">Details</p>' +
-    '<blockquote style="margin:0;padding:12px 16px;border-left:3px solid #e2e2e2;background:#fafafa;white-space:pre-wrap;word-break:break-word;">' + esc(message) + '</blockquote>');
-  const text = 'New message from the portfolio. Reply to this email to answer them.\n\nName: ' + name + '\nEmail: ' + email + '\nFrom page: ' + from + '\nTime (IST): ' + when + '\n\nDetails:\n' + message + '\n';
-  return { subject: 'New message from ' + name, html, text };
+  const first = oneLine(name).split(' ')[0];
+  const header = brandLine + pill('&#9993;&nbsp; New message') +
+    '<h1 class="h1" style="margin:0 0 10px;font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-0.02em;color:#f4f1ea;">' + esc(name) + '</h1>' +
+    '<p style="margin:0;font-size:16px;line-height:1.5;color:#a9a69d;">wrote from ' + esc(from) + ' &nbsp;·&nbsp; ' + esc(when) + ' IST</p>';
+  const reply = 'mailto:' + encodeURIComponent(email).replace(/%40/g, '@') + '?subject=' + encodeURIComponent('Re: your message') + '&body=' + encodeURIComponent('Hi ' + first + ',\n\n');
+  const rows =
+    block(label('Their message') +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="box" style="background:#fafafa;border:1px solid ' + LINE + ';border-radius:12px;"><tr><td style="padding:16px 18px;">' +
+        '<p class="ink" style="margin:0;font-size:16px;line-height:1.6;color:#222222;white-space:pre-wrap;word-break:break-word;">' + esc(message) + '</p>' +
+      '</td></tr></table>', 28, 6) +
+    block(label('Who') + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
+      field('Name', esc(name)) + field('Email', '<a class="ink" href="mailto:' + esc(email) + '" style="color:' + INK + ';">' + esc(email) + '</a>') + field('Page', '<a class="ink" href="' + SITE + esc(from) + '" style="color:' + INK + ';">' + esc(from) + '</a>') + field('Time', esc(when) + ' IST') + '</table>', 18, 6) +
+    block(button(reply, 'Reply to ' + esc(first) + ' &rarr;') +
+      '<p class="mid" style="margin:12px 0 0;text-align:center;font-size:14px;line-height:1.5;color:' + MID + ';">Or reply to this email. It goes straight to them. They already got a confirmation.</p>', 8, 6) +
+    block('<div class="rule" style="border-top:1px solid ' + LINE + ';font-size:0;line-height:0;">&nbsp;</div>' +
+      '<p class="mid" style="margin:16px 0 0;font-size:13px;line-height:1.55;color:#707070;">Sent by the contact popup on ' + SITE.replace('https://', '') + '.</p>', 14, 28);
+  const text = 'New message from ' + name + '\n\n' + message + '\n\nName: ' + name + '\nEmail: ' + email + '\nPage: ' + SITE + from + '\nTime: ' + when + ' IST\n\nReply to this email. It goes straight to them. They already got a confirmation.\n';
+  return { subject: 'New message from ' + name, html: shell('New message from ' + name, name + ' wrote from ' + from + ': ' + oneLine(message).slice(0, 90), header, rows), text };
 }
 
 async function send(key, mail) {

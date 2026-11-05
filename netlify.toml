@@ -4,3 +4,63 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# Old page URLs go to their new homes (permanent redirects)
+[[redirects]]
+  from = "/unbond-case-study.html"
+  to = "/work/unbond/"
+  status = 301
+[[redirects]]
+  from = "/framestack-pdf.html"
+  to = "/work/framestack-pdf/"
+  status = 301
+[[redirects]]
+  from = "/sds-motion-forge.html"
+  to = "/work/sds-motion-forge/"
+  status = 301
+[[redirects]]
+  from = "/river-rumble-blast-case-study.html"
+  to = "/work/aura-elite-events/"
+  status = 301
+[[redirects]]
+  from = "/amazon-tracking-redesign.html"
+  to = "/work/"
+  status = 301
+
+# Security basics on every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Versioned files never change, so browsers may keep them for a year
+[[headers]]
+  for = "/assets/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Plain-text files for AI assistants
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+[[headers]]
+  for = "/llms-full.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+[[headers]]
+  for = "/.well-known/security.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"

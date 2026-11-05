@@ -1,0 +1,158 @@
+# Govarthanan Selvaganessane, Product Designer
+
+> Product Designer in Chennai, India. 2.5 years of experience, 30+ live products across fintech, retail and healthcare. I find the problem first, design the fix and ship it live.
+
+Site: https://govarthanan.salkomdesignstudio.com/
+
+## Key facts
+- Role: Product Designer
+- Based in: Chennai, India
+- Experience: 2.5 years
+- Shipped: 30+ live products across fintech, retail and healthcare
+- Now: Product Designer at SolvEdge Inc. (US healthcare product company), Chennai
+- Own studio: Salkom Design Studio, Puducherry, since July 2025
+- Email: govarthananselvaganessane@gmail.com
+
+## About
+I’m Govarthanan, a Product Designer in Chennai. I’m the person who asks why we need the button before anyone argues about its colour.
+
+I started in computer science, studied UI/UX and front-end development in 2023, and joined JRK Consulting Services as a trainee in March 2024. By the time I left in July 2026 I was a UI/UX Designer: I had designed the DigiGold savings app, built e-commerce platforms for jewellery and retail brands, and mentored 6+ developers on UI work. Working beside developers is where I learned that a design isn’t finished until it can be built.
+
+Since September 2026 I’m a Product Designer at SolvEdge, a US healthcare product company, designing dashboards, web applications and websites. Clinical data is dense by nature, so a lot of the job is making it readable. Figma is where things start. It isn’t where they have to end, so I also take pages live in HTML, CSS and JavaScript.
+
+Alongside that I run Salkom Design Studio in Puducherry: branding, UI/UX, websites and product development for clients such as Aura Elite Events, Neethi Law Firm and PowerHouse. It is also where my own products come from: UNBOND, SDS Motion Forge, FrameStack PDF and, still in progress, UXORA.
+
+I like good design. I like working products even more. When something doesn’t work I get curious, then slightly obsessive. I keep a running list of problems that probably deserve a better solution, and some of them have become products.
+
+## What I do
+- Product design: Why before what. I start with who is stuck and why. Then come the user flows, wireframes and a clickable prototype for dashboards, web apps and mobile apps.
+- UI design: Pretty is the bonus. High-fidelity Figma screens that survive being built, responsive from phone to desktop.
+- Design systems: Decide once, reuse often. Reusable components and motion rules that design and development both work from.
+- Going live: Figma is where it starts. I take designs into HTML, CSS and JavaScript, with Angular templates, Flutter UI widgets and GSAP for motion, so what you approved is what ships.
+
+## Experience
+### Product Designer, SolvEdge Inc.
+Sep 2026 – Present. Chennai · US healthcare product company, on-site.
+- Designing for a US healthcare product: dashboards, web applications and websites, all in Figma.
+- The surgeon performance dashboard is the clearest example. Clinical data is dense by nature, and the job was to turn it into an interface people can read without a guide.
+- I take designs past Figma: pages go live in HTML, CSS and JavaScript, move into WordPress and are deployed to the company server.
+- Everything goes through a design-review cycle with the team manager and the delivery head.
+Live links:
+- solvedge.com: https://solvedge.com
+- Practice analysis: /assets/icons.svg#ri-arrow-right-up-line
+
+### UI/UX Designer, JRK Consulting Services Pvt Ltd
+Mar 2024 – Jul 2026. Chennai · Trainee, then Junior, then UI/UX Designer.
+- Started in March 2024 as a trainee, moved up through Junior and left in July 2026 as a UI/UX Designer.
+- Designed the live DigiGold digital-gold savings app, where the interface has to earn trust before anyone puts money in.
+- Designed e-commerce platforms for jewellery and retail brands: Pothys, GRT Jewellers, Lalitha Jewellery, AVR and Mangal & Mangal.
+- Worked beside developers on Flutter, Angular, Bootstrap and GSAP builds, which is where I learned that a design isn’t finished until it can be built.
+- Mentored 6+ developers on UI-related work.
+Live links:
+- DigiGold: https://play.google.com/store/apps/details?id=com.pothys.digigold
+- SRM Digigold: /assets/icons.svg#ri-arrow-right-up-line
+- Sunil Jewellers Estimate: /assets/icons.svg#ri-arrow-right-up-line
+- Sakthi Jewellers app: /assets/icons.svg#ri-arrow-right-up-line
+- Sakthi Jewellers: /assets/icons.svg#ri-arrow-right-up-line
+- Saravana Elite: /assets/icons.svg#ri-arrow-right-up-line
+- VBC Jewellers: /assets/icons.svg#ri-arrow-right-up-line
+- Sri Venkateswara Jewellery: /assets/icons.svg#ri-arrow-right-up-line
+- Rujas Andavar Jewellery: /assets/icons.svg#ri-arrow-right-up-line
+
+### Product Designer, Salkom Design Studio
+Jul 2025 – Present. Puducherry · Founder of my own studio.
+- Aura Elite Events: led a three-person team and sold 1,200+ tickets, 200+ of them in the final week. The event was later called off and every ticket was refunded.
+- Designed and built websites for clients including Neethi Law Firm and PowerHouse.
+- Designed, built and published my own products: UNBOND, SDS Motion Forge and FrameStack PDF.
+Live links:
+- Aura Elite Events: https://theauraeliteevents.com/
+- UNBOND: /assets/icons.svg#ri-arrow-right-up-line
+- SDS Motion Forge: /assets/icons.svg#ri-arrow-right-up-line
+- FrameStack PDF: /assets/icons.svg#ri-arrow-right-up-line
+
+## Projects
+### UNBOND (Own product · 0 to 1)
+Type: Android app. Status: Live on Google Play.
+Page: https://govarthanan.salkomdesignstudio.com/work/unbond/
+Link: https://play.google.com/store/apps/details?id=com.salkom.unbond
+Problem: People serving an employment bond had nowhere of their own to track days left, exit documents and salary growth, so I built it.
+My role: Product design, Flutter UI and Play Store publishing. I directed AI-assisted backend development (Firebase Auth, Supabase) to a stack I specified.
+What I designed: A bond countdown, a milestone track and an exit-document checklist, plus a salary and hike calculator and resignation tools.
+Result: Live on Google Play with 50+ installs and a ₹150 lifetime upgrade through Google Play Billing.
+
+### Aura Elite Events (Client project · 0 to 1)
+Type: Brand and campaign. Status: Client work, Salkom Design Studio.
+Page: https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/
+Link: https://theauraeliteevents.com/
+Problem: A brand-new event needed an identity, an audience and ticket sales on a short runway: River Rumble Blast, a New Year’s Eve event in Pondicherry, with none of it in place.
+My role: Project lead and creative direction, through Salkom Design Studio. I led a three-person team and managed the client.
+What I designed: The event identity, the campaign creatives and the event website, with the campaign run across Instagram, WhatsApp, Meta ads and BookMyShow.
+Result: 1,200+ tickets sold, 200+ of them in the final week, with 2.3M+ total ad reach across five states. The event was then called off because local government approval did not arrive in time, and every ticket holder was fully refunded.
+
+### SDS Motion Forge (Own product · Open source)
+Type: Open-source library. Status: Live on npm.
+Page: https://govarthanan.salkomdesignstudio.com/work/sds-motion-forge/
+Link: https://www.npmjs.com/package/@salkomdesignstudio/sds-motion-forge
+Problem: I kept needing the same CSS animations on different projects, and kept writing them again.
+My role: Design, build and publishing, solo. Open source.
+What I designed: 600+ CSS animations for React, Tailwind and Web Components, released through CI/CD with a zero-breaking-change policy.
+Result: 1,850+ organic npm downloads. Zero paid marketing.
+
+### FrameStack PDF (Own product · Figma plugin)
+Type: Figma plugin. Status: Live in Figma Community.
+Page: https://govarthanan.salkomdesignstudio.com/work/framestack-pdf/
+Link: https://www.figma.com/community/plugin/1638543298157640831/framestack-pdf
+Problem: Exporting many Figma frames into one PDF meant choosing page size, compression and padding every single time.
+My role: Product design, plugin UI and UI implementation. Published to Figma Community.
+What I designed: Outcome-based export presets (Client Deck, Email Ready) that set page size, compression and padding together, plus a cover page, export history and saved settings.
+Result: 35 users and four releases in 28 days.
+
+### UXORA (Own product · In development)
+Type: Web app. Status: In development.
+Page: https://govarthanan.salkomdesignstudio.com/work/uxora/
+Problem: People learning UX need realistic scenarios to practise on.
+My role: Own product. Product design, with the build directed using AI.
+What I designed: A tool that uses AI to generate UX practice scenarios. Payments run through Razorpay in test mode.
+
+## Skills
+- Product thinking and UX: How I work out what to build. UX research, user flows, information architecture and usability testing, so the design starts from the problem and not from the layout.
+- Interface and visual design: How it looks and holds together. UI design, responsive design, mobile app UI and design systems, in Figma, with Illustrator and Photoshop for graphics.
+- Prototyping and interaction: How it behaves. Wireframing, prototyping, interaction design and motion design, so people can click through the idea before anyone builds it.
+- Frontend implementation: How it goes live. HTML, CSS and JavaScript (basic), Bootstrap, jQuery, GSAP for motion, Angular (templates), Flutter (UI widgets) and WordPress.
+- Tools and technologies: Figma, Illustrator, Photoshop, Notion, Git, GitHub, Google Play Console, npm, Netlify and Claude Code.
+
+## Education
+- I studied Computer Science first: B.Sc, Rajiv Gandhi Arts & Science College, Pondicherry, 2018–2021. Design came next, through UI/UX and front-end courses in 2023.
+- Certificate: C-Tech UI/UX Design (2023)
+- Certificate: C-Tech Front-End Development (2023)
+- Certificate: C-Tech GWDC
+- Certificate: Meta Principles of UX/UI Design
+- Certificate: Google Foundations of UX
+
+## Questions
+**What do you do?**
+I’m a Product Designer. I work out what is actually going wrong, design a simpler way in Figma, then build the live pages in HTML, CSS and JavaScript, with Angular templates, Flutter UI widgets and GSAP for motion.
+
+**Can we work together?**
+Probably. Email govarthananselvaganessane@gmail.com with what you are making and who it is for. Studio projects go through Salkom Design Studio. I reply within a day.
+
+**What are you working on now?**
+I’m a Product Designer at SolvEdge in Chennai, working on a US healthcare product. Alongside that I run Salkom Design Studio and I’m building UXORA, which is still in development.
+
+**Where do you work from?**
+Chennai and Puducherry in India, and remotely.
+
+**Which products have you shipped?**
+UNBOND, an Android app on Google Play with 50+ installs. SDS Motion Forge, an open-source CSS animation library on npm with 600+ animations and 1,850+ downloads. FrameStack PDF, a Figma plugin with 35 users. UXORA is still in development.
+
+**Did the Aura Elite Events event happen?**
+No. The campaign sold 1,200+ tickets and hit its targets, but the event was called off because local government approval did not arrive in time. Every ticket holder was refunded in full.
+
+**How much experience do you have?**
+2.5 years as a Product Designer, with 30+ live products across fintech, retail and healthcare. I worked at JRK Consulting Services from March 2024 to July 2026, started at SolvEdge in September 2026 and run Salkom Design Studio in Puducherry.
+
+## Contact
+- Email: govarthananselvaganessane@gmail.com
+- LinkedIn: https://www.linkedin.com/in/sgovarthanan/
+- Behance: https://www.behance.net/govarthananuxui
+- GitHub: https://github.com/salkomdesignstudio

@@ -10,7 +10,7 @@
    GA4 route: the GTM container already carries the GA4 tag (it is the "Google tag" container Analytics created, which
    Google manages), so leave `ga4` blank. Filling both `gtm` and `ga4` for the same property counts every page view twice.
 
-   Events (also pushed to dataLayer for GTM): resume_download, email_click, phone_click. */
+   Events (also pushed to dataLayer for GTM): resume_download, email_click, phone_click, contact_open, generate_lead. */
 (function () {
   'use strict';
   var IDS = { gtm: 'GTM-5C5DPLLD', ga4: '', clarity: 'z8v4djfz4t' };
@@ -106,6 +106,9 @@
     w.dataLayer.push(o);
     if (w.clarity) w.clarity('event', name);
   }
+
+  d.addEventListener('contact:open', function () { track('contact_open'); });
+  d.addEventListener('contact:sent', function () { track('generate_lead', { method: 'contact_popup' }); });
 
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');

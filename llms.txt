@@ -11,23 +11,14 @@
 - Own studio: Salkom Design Studio, Puducherry, since July 2025
 - Email: govarthananselvaganessane@gmail.com
 
-## Questions
-- What do you do? I’m a Product Designer. I work out what is actually going wrong, design a simpler way in Figma, then build the live pages in HTML, CSS and JavaScript, with Angular templates, Flutter UI widgets and GSAP for motion.
-- Can we work together? Probably. Email govarthananselvaganessane@gmail.com with what you are making and who it is for. Studio projects go through Salkom Design Studio. I reply within a day.
-- What are you working on now? I’m a Product Designer at SolvEdge in Chennai, working on a US healthcare product. Alongside that I run Salkom Design Studio and I’m building UXORA, which is still in development.
-- Where do you work from? Chennai and Puducherry in India, and remotely.
-- Which products have you shipped? UNBOND, an Android app on Google Play with 50+ installs. SDS Motion Forge, an open-source CSS animation library on npm with 600+ animations and 1,850+ downloads. FrameStack PDF, a Figma plugin with 35 users. UXORA is still in development.
-- Did the Aura Elite Events event happen? No. The campaign sold 1,200+ tickets and hit its targets, but the event was called off because local government approval did not arrive in time. Every ticket holder was refunded in full.
-- How much experience do you have? 2.5 years as a Product Designer, with 30+ live products across fintech, retail and healthcare. I worked at JRK Consulting Services from March 2024 to July 2026, started at SolvEdge in September 2026 and run Salkom Design Studio in Puducherry.
-
 ## Pages
 - [Home](https://govarthanan.salkomdesignstudio.com/): what I do and featured work
-- [About](https://govarthanan.salkomdesignstudio.com/about/): experience, skills, education and answers to common questions
+- [About](https://govarthanan.salkomdesignstudio.com/about/): experience, skills and education
 - [Work](https://govarthanan.salkomdesignstudio.com/work/): products and client work
 - [UNBOND](https://govarthanan.salkomdesignstudio.com/work/unbond/): Own product · 0 to 1. Android app. Live on Google Play.
 - [Aura Elite Events](https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/): Client project · 0 to 1. Brand and campaign. Client work, Salkom Design Studio.
 - [SDS Motion Forge](https://govarthanan.salkomdesignstudio.com/work/sds-motion-forge/): Own product · Open source. Open-source library. Live on npm.
-- [FrameStack PDF](https://govarthanan.salkomdesignstudio.com/work/framestack-pdf/): Own product · Figma plugin. Figma plugin. Live in Figma Community.
+- [FrameStack PDF](https://govarthanan.salkomdesignstudio.com/work/framestack-pdf/): Own product · Figma plugin. Figma plugin. Live in Figma Community · next version in development.
 - [UXORA](https://govarthanan.salkomdesignstudio.com/work/uxora/): Own product · In development. Web app. In development.
 
 ## Experience
@@ -40,6 +31,9 @@
 - LinkedIn: https://www.linkedin.com/in/sgovarthanan/
 - Behance: https://www.behance.net/govarthananuxui
 - GitHub: https://github.com/salkomdesignstudio
+- Instagram: https://instagram.com/govarthananofficial
+- Book a call (Calendly): https://calendly.com/salkomdesignstudio
+- Salkom Design Studio: https://salkomdesignstudio.com
 
 ## Optional
 - [Full text of this site](https://govarthanan.salkomdesignstudio.com/llms-full.txt)

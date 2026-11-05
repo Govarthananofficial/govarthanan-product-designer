@@ -201,7 +201,9 @@
       '<ul class="menu-social" role="list"><li><a href="tel:+919344081006">' + ICON("phone-fill") + "Call</a></li>" +
       '<li><a href="https://www.linkedin.com/in/sgovarthanan/" target="_blank" rel="noopener noreferrer">' + ICON("linkedin-box-fill") + 'LinkedIn<span class="sr"> (opens in new tab)</span></a></li>' +
       '<li><a href="https://www.behance.net/govarthananuxui" target="_blank" rel="noopener noreferrer">' + ICON("behance-fill") + 'Behance<span class="sr"> (opens in new tab)</span></a></li>' +
-      '<li><a href="https://github.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer">' + ICON("github-fill") + 'GitHub<span class="sr"> (opens in new tab)</span></a></li></ul>' +
+      '<li><a href="https://github.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer">' + ICON("github-fill") + 'GitHub<span class="sr"> (opens in new tab)</span></a></li>' +
+      '<li><a href="https://instagram.com/govarthananofficial" target="_blank" rel="noopener noreferrer">' + ICON("instagram-fill") + 'Instagram<span class="sr"> (opens in new tab)</span></a></li>' +
+      '<li><a href="https://calendly.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer">' + ICON("calendar-fill") + 'Book a call<span class="sr"> (Calendly, opens in new tab)</span></a></li></ul>' +
       '<p class="menu-status">Product Designer at SolvEdge, Chennai · Reviewing new product roles</p></div>';
     d.body.appendChild(ov);
 

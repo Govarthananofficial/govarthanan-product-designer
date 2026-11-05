@@ -1,8 +1,8 @@
 /* Glitch on the portraits (the .glitch boxes): black, white and grey only.
-   Every few seconds the photo tears for about half a second: single columns of the picture are smeared sideways into long
-   streaks, thin slices jump left and right, a few blocks flip to their negative, a broken outline flashes, and grain and
-   dust fall over it. It is drawn on a canvas from the photo itself, so nothing extra is downloaded.
-   Off for reduced motion, paused while off screen, and the first burst comes about half a second after load. */
+   It never stops: a low level of tearing runs all the time and a stronger spike comes every second or two. Single columns of
+   the picture are smeared sideways into long streaks, thin slices jump left and right, a few blocks flip to their negative,
+   a broken outline flashes, and grain and dust fall over it. It is drawn on a canvas from the photo itself, so nothing extra
+   is downloaded. Off for reduced motion, paused while off screen or in a hidden tab, stronger on hover. */
 (function () {
   'use strict';
   var boxes = [].slice.call(document.querySelectorAll('.glitch'));
@@ -19,7 +19,7 @@
     cv.className = 'gl-canvas'; cv.setAttribute('aria-hidden', 'true'); box.appendChild(cv);
 
     var W = 0, H = 0, gray = null, grain = null;
-    var timer = 0, onScreen = true, hovering = false, ready = false, resizeTimer = 0;
+    var timer = 0, onScreen = true, hovering = false, ready = false, running = false, resizeTimer = 0, spike = 0, nextSpike = 0;
 
     /* a grey copy of the photo, cropped exactly like object-fit: cover, plus a tile of film grain */
     function build() {
@@ -75,8 +75,7 @@
       ctx.beginPath(); ctx.moveTo(x, y + h * 0.9); ctx.lineTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h * 0.7); ctx.stroke();
     }
 
-    function frame(k, total) {
-      var power = 1 - (k / total) * 0.7;                       // strongest at the start, settling after
+    function frame(power) {
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
       ctx.drawImage(gray, 0, 0);
       var n = Math.round(rnd(16, 34) * power) + 4;
@@ -92,38 +91,39 @@
       }
     }
 
-    function burst() {
-      if (!onScreen || !ready || (reduce && reduce.matches)) return;
-      var total = Math.round(rnd(6, 10)), k = 0;
-      box.setAttribute('data-gl', 'burst');
-      (function step() {
-        frame(k, total); k++;
-        if (k < total) timer = setTimeout(step, rnd(45, 90));
-        else { box.setAttribute('data-gl', 'idle'); schedule(false); }
-      })();
+    /* one frame after another, forever: a calm level with a spike every second or two */
+    function loop() {
+      if (!running) return;
+      var now = Date.now();
+      if (spike <= 0 && now >= nextSpike) { spike = Math.round(rnd(4, 9)); nextSpike = now + (hovering ? rnd(700, 1500) : rnd(1700, 3400)); }
+      var power = spike > 0 ? rnd(0.8, 1) : hovering ? rnd(0.5, 0.75) : rnd(0.3, 0.55);
+      if (spike > 0) spike--;
+      frame(power);
+      box.setAttribute('data-gl-power', power.toFixed(2));
+      timer = setTimeout(loop, rnd(55, 105));
     }
-    function schedule(first) {
-      clearTimeout(timer);
-      if (!onScreen) return;
-      timer = setTimeout(burst, first ? rnd(350, 700) : hovering ? rnd(900, 1700) : rnd(3200, 6500));
+    function run() {
+      if (running || !ready || !onScreen || document.hidden || (reduce && reduce.matches)) return;
+      running = true; box.setAttribute('data-gl', 'burst'); nextSpike = Date.now() + 600; loop();
     }
+    function halt() { running = false; clearTimeout(timer); box.setAttribute('data-gl', 'idle'); }
 
-    function start() { ready = build(); if (ready) schedule(true); }
+    function start() { ready = build(); if (ready) run(); }
     if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, { once: true });
 
-    // pause off screen; hover makes it come faster; rebuild when the box changes size
+    // pause off screen and in a hidden tab; hover makes it stronger; rebuild when the box changes size
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting === onScreen) return;           // only a real change: the first callback must not reset the timer
         onScreen = es[0].isIntersecting;
-        if (onScreen) { if (ready) schedule(false); } else { clearTimeout(timer); box.setAttribute('data-gl', 'idle'); }
+        if (onScreen) run(); else halt();
       }, { rootMargin: '80px' }).observe(box);
     }
-    box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovering = true; box.setAttribute('data-hover', ''); if (ready && box.getAttribute('data-gl') !== 'burst') schedule(false); } });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) halt(); else run(); });
+    box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovering = true; box.setAttribute('data-hover', ''); } });
     box.addEventListener('pointerleave', function () { hovering = false; box.removeAttribute('data-hover'); });
     if (window.ResizeObserver) new ResizeObserver(function () {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { if (ready && box.getAttribute('data-gl') !== 'burst') build(); }, 200);
+      resizeTimer = setTimeout(function () { if (ready) build(); }, 200);
     }).observe(box);
   });
 })();

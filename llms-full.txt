@@ -32,7 +32,7 @@ I like good design. I like working products even more. When something doesn’t 
 
 ## Experience
 ### Product Designer, SolvEdge Inc.
-Sep 2026 – Present. Chennai · US healthcare product company, on-site.
+. Chennai · US healthcare product company, on-site.
 - Designing for a US healthcare product: dashboards, web applications and websites, all in Figma.
 - The surgeon performance dashboard is the clearest example. Clinical data is dense by nature, and the job was to turn it into an interface people can read without a guide.
 - I take designs past Figma: pages go live in HTML, CSS and JavaScript, move into WordPress and are deployed to the company server.

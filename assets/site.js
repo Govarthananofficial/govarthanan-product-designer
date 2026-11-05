@@ -64,9 +64,7 @@
     el.textContent = ''; frag.appendChild(wrap); el.appendChild(frag);
     if (el.getAttribute('data-split') === 'sweep') { el.classList.add('sweep'); el.style.setProperty('--step', '11ms'); }
     el.classList.add('is-split');
-    // the headline starts once the opening loader has lifted (at once when there is none)
-    var go = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('in'); }); }); };
-    if (root.classList.contains('loading')) { window.addEventListener('loader:done', go, { once: true }); setTimeout(go, 7200); } else go();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('in'); }); });
   });
 
   /* scroll reveals */

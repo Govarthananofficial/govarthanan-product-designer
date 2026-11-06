@@ -100,6 +100,63 @@ function buildPen(scene) {
   };
 }
 
+/* ── scene 4: "every screen starts with a person". A head-and-shoulders figure made of dots, with app screens orbiting it and thin
+   dashed lines running from the head to each screen. The person is at the centre; the screens come from them. ── */
+function fib(n, rx, ry, rz, cy, keep) {
+  const out = [], ga = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < n; i++) {
+    const y = 1 - (i + 0.5) / n * 2, r = Math.sqrt(1 - y * y), a = i * ga, x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (keep && !keep(x, y, z)) continue;
+    out.push(x * rx, cy + y * ry, z * rz);
+  }
+  return out;
+}
+function buildPerson() {
+  const root = new Group(), ring = new Group(); root.add(ring);
+  // the person: a head, a neck and shoulders, all as dots
+  const pts = [].concat(
+    fib(1100, 0.5, 0.62, 0.52, 0.62),                                           // head
+    fib(160, 0.17, 0.3, 0.17, 0.0, (x, y) => y < 0.5),                          // neck
+    fib(1500, 1.18, 0.72, 0.6, -0.78, (x, y) => y > -0.05)                      // shoulders and chest
+  );
+  const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(pts, 3));
+  const dots = new Points(g, new PointsMaterial({ color: 0xf4f1ea, size: 2.4, sizeAttenuation: false, map: dotTexture(), alphaTest: 0.5, transparent: true, opacity: 0.92 }));
+  root.add(dots);
+  // the screens around them
+  const SC = 0.62, base = rrShape(1, 2, 0.14), geo = new ShapeGeometry(base, 10);
+  const detail = [
+    [rrPts(0, 0.9, 0.3, 0.06, 0.03, 3), 1], [[[-0.38, 0.66], [0.02, 0.66]], 2], [circPts(0.33, 0.66, 0.07, 16), 1],
+    [rrPts(0, 0.2, 0.76, 0.52, 0.06, 4), 1], [[[-0.3, 0.34], [0.05, 0.34]], 1], [[[-0.3, 0.2], [0.2, 0.2]], 1], [[[-0.38, -0.32], [0.32, -0.32]], 1], [rrPts(0, -0.8, 0.76, 0.16, 0.08, 5), 1.3]
+  ];
+  const N = 3, RAD = 2.15, screens = [], links = [];
+  for (let i = 0; i < N; i++) {
+    const sg = new Group();
+    sg.add(new Mesh(geo, new MeshBasicMaterial({ color: BG, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })));
+    sg.add(polyline(rrPts(0, 0, 1, 2, 0.14, 8), 0.002, 2, 0.95));
+    detail.forEach(d => sg.add(polyline(d[0], 0.003, d[1], 0.8)));
+    sg.scale.setScalar(SC);
+    ring.add(sg); screens.push(sg);
+    const l = polyline3([new Vector3(0, 0.62, 0), new Vector3(1, 0.62, 0)], 1.2, 0.55); l.material.dashed = true; l.material.dashSize = 0.09; l.material.gapSize = 0.08; l.computeLineDistances(); l.material.needsUpdate = true;
+    root.add(l); links.push(l);
+  }
+  const head = new Vector3(0, 0.62, 0);
+  return {
+    root, camZ: 9, fov: 34,
+    update(t, ax, ay, sp) {
+      const spin = t * 0.32;
+      root.rotation.y = Math.sin(t * 0.3) * 0.22 + ay * 0.3 + (sp - 0.5) * 0.5;
+      root.rotation.x = 0.1 + ax * 0.14;
+      screens.forEach((sg, i) => {
+        const a = spin + i * Math.PI * 2 / N, y = Math.sin(t * 0.7 + i * 2.1) * 0.12 + (i - 1) * 0.28;
+        sg.position.set(Math.sin(a) * RAD, y, Math.cos(a) * RAD); sg.rotation.y = a;
+        const end = new Vector3(Math.sin(a) * (RAD - 0.5 * SC - 0.05), y, Math.cos(a) * (RAD - 0.5 * SC - 0.05));   // the inner edge of the screen
+        links[i].geometry.setPositions([head.x, head.y, head.z, end.x, end.y, end.z]); links[i].computeLineDistances();
+        links[i].material.dashOffset = -t * 0.4;
+      });
+    }
+  };
+}
+
 /* shooting stars: a few soft streaks that cross the sky around the globe now and then (no fixed stars). They live in world space,
    so they do not turn with the globe, and the ones that pass behind it are hidden by it. */
 function shootingStars(parent) {
@@ -264,7 +321,7 @@ export function mount(box) {
   renderer.setClearColor(BG, 0); renderer.domElement.setAttribute('aria-hidden', 'true');
   box.appendChild(renderer.domElement);
   const scene = new Scene(), cam = new PerspectiveCamera(34, 1, 0.1, 60);
-  const sh = kind === 'layers' ? buildLayers() : kind === 'globe' ? buildGlobe() : buildPen(scene);
+  const sh = kind === 'layers' ? buildLayers() : kind === 'globe' ? buildGlobe() : kind === 'person' ? buildPerson() : buildPen(scene);
   scene.add(sh.root); if (sh.extra) scene.add(sh.extra);
   let on = true, raf = 0, mx = 0, my = 0, tx = 0, ty = 0, t0 = performance.now(), visible = true, sp = 0.5;
   const intro = { k: reduce || !gsap ? 1 : 0 };
@@ -275,7 +332,7 @@ export function mount(box) {
     renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
     cam.aspect = w / h; cam.fov = sh.fov;
     // fit: the drawing always fits both the width and the height of its box
-    const need = kind === 'layers' ? 3.05 : kind === 'globe' ? 3.9 : 3.7, vfov = sh.fov * Math.PI / 180, dh = need / 2 / Math.tan(vfov / 2), dw = (need * 0.92) / 2 / (Math.tan(vfov / 2) * cam.aspect);
+    const need = kind === 'layers' ? 3.05 : kind === 'globe' ? 3.9 : kind === 'person' ? 4.1 : 3.7, vfov = sh.fov * Math.PI / 180, dh = need / 2 / Math.tan(vfov / 2), dw = (need * 0.92) / 2 / (Math.tan(vfov / 2) * cam.aspect);
     cam.position.set(0, 0, Math.max(dh, dw)); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
     mats.forEach(m => m.resolution.set(w * dpr, h * dpr));
   }

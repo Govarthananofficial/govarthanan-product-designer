@@ -29,6 +29,9 @@
       var v = document.createElement('spline-viewer');
       v.setAttribute('url', box.getAttribute('data-spline')); v.setAttribute('loading-anim-type', 'none'); v.setAttribute('aria-hidden', 'true');
       box.appendChild(v); box.setAttribute('data-source', 'spline');
+      // no "Built with Spline" badge (kept out of the scene on request)
+      function hideBadge() { if (v.shadowRoot && !v.shadowRoot.querySelector('style[data-nobadge]')) { var st = document.createElement('style'); st.setAttribute('data-nobadge', ''); st.textContent = '#logo{display:none !important}'; v.shadowRoot.appendChild(st); } }
+      hideBadge(); v.addEventListener('load-complete', hideBadge); setTimeout(hideBadge, 500); setTimeout(hideBadge, 2500);
       v.addEventListener('load-complete', ok);
       // if the scene never reports in, check for its canvas; without one, use the three.js drawing
       timer = setTimeout(function () { var c = v.shadowRoot && v.shadowRoot.querySelector('canvas'); if (c && c.width > 0) ok(); else fallback(); }, 16000);

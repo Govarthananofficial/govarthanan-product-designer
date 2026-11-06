@@ -615,7 +615,7 @@ html { scroll-padding-top: 5.5rem; }
 }
 
 /* ── Even padding: every section uses the same top and bottom space; the hero fills the screen (header + hero = 100vh) ── */
-:root { --hdr: 4.9rem; --s-sec: clamp(2.5rem, 5vw, 4rem); }
+:root { --hdr: 4.2rem; --s-sec: clamp(2.5rem, 5vw, 4rem); }
 .sec, .sec--tight, .stmt, .marq-sec, .contact, .page-h, .hero { padding-block: var(--s-sec); }
 .contact { padding-bottom: var(--s-sec); }
 .foot-row { padding-block: var(--s-sec); }
@@ -623,3 +623,49 @@ html { scroll-padding-top: 5.5rem; }
 .hero-copy { padding-block: 0; }
 .hero-img { aspect-ratio: auto; max-height: none; min-height: 18rem; align-self: stretch; }
 @media (max-width: 59.99rem) { .hero { grid-template-rows: auto minmax(18rem, 1fr); } }
+
+/* ── Round 3: header gap, hero picture, footer, intro globe, footer name in WebGL ── */
+
+/* header: the name and the time sit close together */
+.top-l { display: flex; flex-direction: column; justify-content: center; gap: 0.1rem; }
+.brand { padding-block: 0; margin-block: 0; line-height: 1.15; }
+.clock { line-height: 1.2; margin: 0; }
+.top { align-items: center; padding-block: 0.7rem; }
+
+/* hero picture: a portrait frame that never turns into a thin strip on tall or narrow screens */
+.hero-img { align-self: center; width: 100%; height: auto; aspect-ratio: 4 / 5; min-height: 0; max-height: calc(100vh - var(--hdr) - 2 * var(--s-sec)); max-height: calc(100svh - var(--hdr) - 2 * var(--s-sec)); }
+@media (min-width: 60rem) { .hero-img { margin-inline: auto; } }
+@media (max-width: 59.99rem) { .hero { grid-template-rows: none; } .hero-img { max-height: none; } }
+
+/* footer: who and where on the left, two short labelled lists on the right */
+.foot-grid { display: grid; gap: 2rem 3rem; padding-block: var(--s-sec); }
+.foot-id p { margin: 0; }
+.foot-name { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }
+.foot-role { color: var(--mid); font-size: 1rem; }
+.foot-time { margin-top: 0.75rem !important; font-style: normal; color: var(--mid); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
+.foot-h { margin: 0 0 0.5rem; color: var(--mid); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.foot-links { display: grid; gap: 0; list-style: none; margin: 0; padding: 0; }
+.foot-links a { min-height: 2.5rem; white-space: nowrap; text-decoration: none; }
+.foot-links a:hover { text-decoration: underline; }
+@media (min-width: 48rem) { .foot-grid { grid-template-columns: minmax(0, 1fr) auto; align-items: start; } .foot-cols { grid-template-columns: repeat(2, auto); gap: 1.5rem 4.5rem; } }
+@media (max-width: 47.99rem) { .foot-links { display: grid; grid-template-columns: none; } }
+.foot-legal { justify-content: space-between; }
+.foot-legal p:nth-child(2) { text-align: right; }
+
+/* the intro text with a globe beside it */
+.info-grid { display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 60rem) { .info-grid { grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); gap: 3rem; } }
+.stmt-3d.globe { aspect-ratio: 1; min-height: 0; max-height: 22rem; width: 100%; justify-self: center; }
+@media (min-width: 60rem) { .stmt-3d.globe { min-height: 0; aspect-ratio: 1; } }
+
+/* the footer name drawn by WebGL sits exactly over the real text */
+.foot-mark { position: relative; }
+.foot-mark .fm-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; pointer-events: none; }
+.foot-mark.gl-on { cursor: crosshair; }
+.foot-mark.gl-on span { visibility: hidden; }
+.foot-mark.gl-on .fm-canvas { pointer-events: none; }
+
+/* the hero fills the screen, but on a very tall screen it stops at a sensible height instead of leaving a blank band */
+.hero { min-height: min(calc(100vh - var(--hdr)), 60rem); min-height: min(calc(100svh - var(--hdr)), 60rem); }
+@media (max-width: 47.99rem) { .foot-links a { white-space: normal; line-height: 1.25; padding-block: 0.5rem; } .foot-cols { gap: 1.5rem 1.25rem; } }

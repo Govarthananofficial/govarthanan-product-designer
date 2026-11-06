@@ -104,55 +104,70 @@
     });
   }
 
-  /* Experience: the label stays pinned on the left (CSS sticky) and names the job you are reading */
+  /* Experience: the label and the hand-written note on the left always belong to the job at the top of the list on the right.
+     One rule picks the job (the one at, or nearest to, a line a third of the way down the screen) and both follow it. */
   function setupExperience() {
     var now = document.querySelector('.exp-now'), items = gsap.utils.toArray('.exp .exp-i');
-    if (!now || !items.length) return;
-    function setNow(t) {
-      if (now.textContent === t) return;
-      gsap.to(now, { opacity: 0, y: -6, duration: 0.18, overwrite: true, onComplete: function () {
-        now.textContent = t;
-        gsap.fromTo(now, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' });
-      } });
-    }
-    items.forEach(function (it) {
+    if (!items.length) return;
+    var labels = items.map(function (it) {
       var org = it.querySelector('h3').textContent.split(', ').slice(1).join(', ');
       var whenEl = it.querySelector('.exp-when');                     // a job may have no dates line
-      var label = whenEl ? org + ' · ' + whenEl.textContent : org;
-      ST.create({ trigger: it, start: 'top 55%', end: 'bottom 55%', onToggle: function (self) { if (self.isActive) setNow(label); } });
+      return whenEl ? org + ' · ' + whenEl.textContent : org;
     });
-
-    /* the left notes follow the right side exactly: the note whose job is under the middle of the screen is
-       shown; passing into the next job cross-fades to its note while its arrow draws, tied to the scroll */
-    var notes = gsap.utils.toArray('.notes .note');
-    if (!notes.length || getComputedStyle(notes[0].parentNode).display === 'none') return;
-    var words = notes.map(function (n) { return wordsOf(n); });
-    var paths = notes.map(function (n) { return n.querySelectorAll('path'); });
-    var arrows = notes.map(function (n) { return n.querySelector('.arrow'); });
-    notes.forEach(function (n, i) { floatArrow(arrows[i], n); });
-    function update() {
-      var line = window.innerHeight * 0.5, w = [], sum = 0;
+    function lineY() { return window.innerHeight * 0.34; }
+    function current() {
+      var line = lineY(), best = 0, bd = Infinity;
       items.forEach(function (it, i) {
-        var r = it.getBoundingClientRect();
-        var d = line < r.top ? r.top - line : line > r.bottom ? line - r.bottom : 0;
-        var a = Math.max(0, 1 - d / 90); a = a * a * (3 - 2 * a);
-        w[i] = a; sum += a;
+        var r = it.getBoundingClientRect(), d = line < r.top ? r.top - line : line > r.bottom ? line - r.bottom : 0;
+        if (d < bd) { bd = d; best = i; }
       });
-      if (!sum) { w[0] = 1; sum = 1; }
-      notes.forEach(function (n, i) {
-        // the note that is more than half the weight shows; the other waits, so two notes never overlap
-        var k = Math.max(0, Math.min(1, (w[i] / sum - 0.5) * 2.4));
-        n.style.visibility = k < 0.01 ? 'hidden' : 'visible';
-        n.style.opacity = '1';
-        gsap.set(arrows[i], { y: (1 - k) * 18, opacity: k });
-        gsap.set(paths[i], { strokeDashoffset: 1 - Math.min(1, k * 1.15) });
-        words[i].forEach(function (wd, j) {
-          var p = Math.max(0, Math.min(1, k * 1.5 - (j / words[i].length) * 0.5));
-          gsap.set(wd, { opacity: p, y: (1 - p) * 12, rotate: (1 - p) * (j % 2 ? 5 : -5) });
-        });
+      return best;
+    }
+
+    // the label: swaps to the text of the job in charge, always the latest one asked for
+    var shown = -1;
+    function showLabel(i) {
+      if (!now || i === shown) return;
+      var first = shown === -1; shown = i;
+      if (first) { now.textContent = labels[i]; return; }
+      gsap.to(now, { opacity: 0, y: -6, duration: 0.16, overwrite: true, onComplete: function () {
+        now.textContent = labels[shown];
+        gsap.fromTo(now, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' });
+      } });
+    }
+
+    // the notes: only the note of the job in charge is shown, its arrow drawing and its words popping in
+    var notes = gsap.utils.toArray('.notes .note');
+    var haveNotes = notes.length && getComputedStyle(notes[0].parentNode).display !== 'none';
+    var words, paths, arrows, active = -1;
+    if (haveNotes) {
+      words = notes.map(function (n) { return wordsOf(n); });
+      paths = notes.map(function (n) { return n.querySelectorAll('path'); });
+      arrows = notes.map(function (n) { return n.querySelector('.arrow'); });
+      notes.forEach(function (n, i) { floatArrow(arrows[i], n); });
+    }
+    function showNote(i) {
+      if (!haveNotes || i === active) return;
+      var from = active; active = i;
+      notes.forEach(function (n, k) {
+        var on = k === i;
+        gsap.killTweensOf([arrows[k], paths[k], words[k]]);
+        if (!on) {
+          if (k === from) gsap.to(words[k], { opacity: 0, y: -8, duration: 0.18, overwrite: true, onComplete: function () { if (active !== k) n.style.visibility = 'hidden'; } });
+          else n.style.visibility = 'hidden';
+          return;
+        }
+        n.style.visibility = 'visible'; n.style.opacity = '1';
+        gsap.set(arrows[k], { y: 14, opacity: 0 }); gsap.set(paths[k], { strokeDashoffset: 1 });
+        gsap.set(words[k], { opacity: 0, y: 12, rotate: function (j) { return j % 2 ? 5 : -5; } });
+        gsap.to(arrows[k], { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' });
+        gsap.to(paths[k], { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut', stagger: 0.35 });
+        gsap.to(words[k], { opacity: 1, y: 0, rotate: 0, duration: 0.45, ease: 'back.out(2)', stagger: 0.04, delay: 0.25 });
       });
     }
-    ST.create({ trigger: '.exp', start: 'top bottom', end: 'bottom top', onUpdate: update, onRefresh: update });
+
+    function update() { var i = current(); showLabel(i); showNote(i); }
+    ST.create({ trigger: '.exp', start: 'top bottom', end: 'bottom top', onUpdate: update, onRefresh: update, onToggle: update });
     update();
   }
 

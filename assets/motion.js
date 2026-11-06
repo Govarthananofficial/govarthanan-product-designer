@@ -55,7 +55,7 @@
       var target = document.getElementById(decodeURIComponent(u.hash.slice(1)));
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -16, duration: 1.2 });
+      lenis.scrollTo(target, { offset: -88, duration: 1.2 });
       if (history.pushState) history.pushState(null, '', u.hash);
       if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
@@ -261,7 +261,7 @@
       if (!inner.length) return;
       gsap.set(inner, { yPercent: 105 }); hidden.push.apply(hidden, inner);
       ST.create({ trigger: sec.querySelector('.stmt-h'), start: 'top 85%', once: true, onEnter: function () { gsap.to(inner, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.1 }); } });
-      // sideways drift tied to the scroll: lines 1 and 3 slide to the right, lines 2 and 4 slide to the left.
+      // a slow, mild sideways drift tied to the scroll: lines 1 and 3 ease to the right, lines 2 and 4 to the left (a few percent of the width).
       // Each line only travels as far as it has room (the space left beside its text), so nothing leaves the screen.
       var heading = sec.querySelector('.stmt-h');
       gsap.utils.toArray('.ln', heading).forEach(function (ln, i) {
@@ -270,11 +270,11 @@
           var rg = document.createRange(); rg.selectNodeContents(ln.firstElementChild);
           var text = rg.getBoundingClientRect().width, box = ln.parentNode.getBoundingClientRect().width;
           var indent = parseFloat(getComputedStyle(ln).paddingLeft) || 0;
-          return Math.max(0, Math.min(box - indent - text, window.innerWidth * 0.11)) * 0.94;
+          return Math.max(0, Math.min(box - indent - text, window.innerWidth * 0.028)) * 0.94;
         }
         gsap.fromTo(ln, { x: function () { return toRight ? 0 : room(); } }, {
           x: function () { return toRight ? room() : 0; }, ease: 'none',
-          scrollTrigger: { trigger: heading, start: 'top 92%', end: 'bottom 20%', scrub: 0.6, invalidateOnRefresh: true }
+          scrollTrigger: { trigger: heading, start: 'top 100%', end: 'bottom 0%', scrub: 1.6, invalidateOnRefresh: true }
         });
       });
     });
@@ -288,19 +288,8 @@
     ST.create({ trigger: '.foot-mark', start: 'top 96%', once: true, onEnter: function () { gsap.to(w, { yPercent: 0, duration: 1.1, ease: 'expo.out' }); } });
   }
 
-  /* phones: the sticky header tucks away on the way down and returns on the way up */
-  function setupHeader() {
-    var top = document.querySelector('.top');
-    if (!top) return;
-    var mq = window.matchMedia('(max-width: 47.99rem)'), away = false;
-    ST.create({
-      start: 0, end: 'max',
-      onUpdate: function (self) {
-        var want = mq.matches && !root.classList.contains('menu-open') && self.direction === 1 && self.scroll() > 140;
-        if (want !== away) { away = want; gsap.to(top, { yPercent: away ? -100 : 0, duration: 0.35, ease: 'power3.out', overwrite: true }); }
-      }
-    });
-  }
+  /* the header is a static menu: it stays in view all the way down, nothing to animate */
+  function setupHeader() {}
 
   /* reading progress along case studies */
   function setupProgress() {

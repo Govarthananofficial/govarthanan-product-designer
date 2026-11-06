@@ -6,3 +6,4 @@ gsap-3.15.0.min.js, ScrollTrigger-3.15.0.min.js, SplitText-3.15.0.min.js
 lenis-1.1.13.min.js
   Lenis (smooth scroll), MIT.
 Icons (assets/icons.svg): Remix Icon 4.5.0, Apache-2.0, see assets/ICONS-LICENSE.txt.
+shape3d.bundle.js: three.js r187 (MIT), tree-shaken subset, built from src/shape3d.src.js (see src/README.txt).

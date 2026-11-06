@@ -545,3 +545,81 @@ html.cm-open { overflow: hidden; }
 .glitch > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
 .gl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 .glitch[data-gl="burst"] .gl-canvas { opacity: 1; }
+
+/* ── Layout pass: tighter label column, one-row footer, static menu, black sections with a 3D drawing ── */
+
+/* the label sits close to its content instead of taking half the page */
+@media (min-width: 48rem) {
+  .row2 { grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: 1rem 2.5rem; }
+  .lead { max-width: 50rem; }
+}
+
+/* static menu: stays at the top on every screen size while scrolling */
+.top { position: sticky; top: 0; z-index: 40; background: var(--bg); }
+html { scroll-padding-top: 5.5rem; }
+@media (min-width: 48rem) { .row2 > .lab, .row2 > .stick { top: 5.5rem; } }
+
+/* footer: place and time on the left, every link in one row on the right; legal line spread across */
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; }
+.foot-links { flex-wrap: wrap; justify-content: flex-end; gap: 0 1.25rem; }
+@media (min-width: 75rem) { .foot-links { flex-wrap: nowrap; } .foot-links a { white-space: nowrap; } }
+.foot-legal { align-items: center; justify-content: space-between; }
+@media (min-width: 40rem) { .foot-legal { flex-wrap: nowrap; } .foot-legal p:nth-child(2) { text-align: center; } .foot-legal p:last-child { text-align: right; } }
+@media (max-width: 47.99rem) { .foot-row { display: grid; } .foot-links { justify-content: stretch; } }
+
+/* black statements: words on one side, a 3D line drawing on the other */
+.stmt-in { gap: 2.5rem; }
+.stmt-3d { position: relative; width: 100%; aspect-ratio: 5 / 4; min-height: 16rem; }
+.stmt-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (min-width: 60rem) {
+  .stmt-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 3rem; }
+  .stmt-h { font-size: min(5.2vw, 5rem); }
+  .stmt-3d { aspect-ratio: 1; max-height: 34rem; }
+  .stmt--flip .stmt-copy { order: 2; }
+  .stmt--flip .stmt-3d { order: 1; }
+}
+
+/* ── Tighter rhythm, no dead space ── one spacing scale (8px base): 8, 16, 24, 40, 64 */
+:root { --s-sec: clamp(2.5rem, 4.5vw, 4rem); }
+.sec { padding-block: var(--s-sec); }
+.sec--tight { padding-block: clamp(1rem, 2vw, 1.5rem); }
+.page-h { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 2.5vw, 2rem); }
+.hero { padding-block: clamp(1rem, 2.5vw, 2rem) var(--pad); }
+.hero-copy { padding-block: clamp(0.5rem, 3vw, 2rem); }
+.svc { margin-top: 1.5rem; }
+.svc-c { min-height: 17rem; }
+.svc-c h3 { margin-top: 1.5rem; }
+.tiles { margin-top: 1.5rem; gap: 1.5rem var(--pad); }
+.marq-sec { padding-block: 1.5rem; }
+.contact { padding-bottom: 2.5rem; }
+.about-photo { margin-block: 0 clamp(1.5rem, 3.5vw, 2.5rem); }
+
+/* long text fills the width in two readable columns instead of leaving the right side empty */
+@media (min-width: 72rem) {
+  .prose:not(.cs-c) { column-count: 2; column-gap: 3rem; max-width: none; }
+  .prose:not(.cs-c) > p { max-width: none; }
+  .prose:not(.cs-c) > p:first-child { margin-top: 0; }
+  .prose:not(.cs-c) > .more { column-span: all; }
+}
+
+/* black sections: the drawing fills its half from top to bottom, no empty band above or below */
+.stmt { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.stmt-in { align-items: stretch; gap: 1.5rem; }
+.stmt-copy { align-self: center; }
+.stmt-3d { aspect-ratio: auto; min-height: 20rem; max-height: none; border-radius: var(--r); background: radial-gradient(ellipse at 50% 55%, #1a1a19 0%, #0b0b0b 70%); }
+.stmt-3d canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+@media (min-width: 60rem) {
+  .stmt-in { gap: 2.5rem; }
+  .stmt-h { font-size: min(5.8vw, 5.75rem); }
+  .stmt-3d { min-height: clamp(26rem, 38vw, 36rem); aspect-ratio: auto; max-height: none; }
+}
+
+/* ── Even padding: every section uses the same top and bottom space; the hero fills the screen (header + hero = 100vh) ── */
+:root { --hdr: 4.9rem; --s-sec: clamp(2.5rem, 5vw, 4rem); }
+.sec, .sec--tight, .stmt, .marq-sec, .contact, .page-h, .hero { padding-block: var(--s-sec); }
+.contact { padding-bottom: var(--s-sec); }
+.foot-row { padding-block: var(--s-sec); }
+.hero { min-height: calc(100vh - var(--hdr)); min-height: calc(100svh - var(--hdr)); }
+.hero-copy { padding-block: 0; }
+.hero-img { aspect-ratio: auto; max-height: none; min-height: 18rem; align-self: stretch; }
+@media (max-width: 59.99rem) { .hero { grid-template-rows: auto minmax(18rem, 1fr); } }

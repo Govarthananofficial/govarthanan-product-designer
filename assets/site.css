@@ -847,3 +847,12 @@ html { scroll-padding-top: 5.5rem; }
   .cm-form[hidden], .cm-done[hidden] { display: none; }
   .cm-f textarea { min-height: 6rem; }
 }
+
+/* landscape popup: the close button sits in the top-right corner of the whole popup, on the white side */
+@media (min-width: 48rem) {
+  .cm-hd { position: static; }
+  .cm-hd .cm-x { position: absolute; top: 1rem; right: 1rem; z-index: 2; color: var(--ink); background: var(--bg); border-color: var(--line); }
+  .cm-hd .cm-x:hover { background: #f0f0f0; border-color: var(--ink); }
+  .cm-hd .cm-x:focus-visible { outline-color: var(--ink); }
+  .cm-form, .cm-done { padding-top: 3.25rem; }
+}

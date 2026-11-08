@@ -33,6 +33,15 @@
       function hideBadge() { if (v.shadowRoot && !v.shadowRoot.querySelector('style[data-nobadge]')) { var st = document.createElement('style'); st.setAttribute('data-nobadge', ''); st.textContent = '#logo{display:none !important}'; v.shadowRoot.appendChild(st); } }
       hideBadge(); v.addEventListener('load-complete', hideBadge); setTimeout(hideBadge, 500); setTimeout(hideBadge, 2500);
       v.addEventListener('load-complete', ok);
+      // the orb follows the pointer anywhere inside its black section (not only over the orb itself, and not outside the section)
+      var sec = box.closest('.stmt') || box;
+      sec.addEventListener('pointermove', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        if (box.contains(e.target)) return;                                  // over the orb: it already gets the real events
+        var c = v.shadowRoot && v.shadowRoot.querySelector('canvas'); if (!c) return;
+        var init = { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY, screenX: e.screenX, screenY: e.screenY, pointerType: 'mouse', pointerId: 1, isPrimary: true, view: window };
+        c.dispatchEvent(new PointerEvent('pointermove', init)); c.dispatchEvent(new MouseEvent('mousemove', init));
+      }, { passive: true });
       // if the scene never reports in, check for its canvas; without one, use the three.js drawing
       timer = setTimeout(function () { var c = v.shadowRoot && v.shadowRoot.querySelector('canvas'); if (c && c.width > 0) ok(); else fallback(); }, 16000);
     }).catch(fallback);

@@ -114,13 +114,11 @@
       var whenEl = it.querySelector('.exp-when');                     // a job may have no dates line
       return whenEl ? org + ' · ' + whenEl.textContent : org;
     });
-    function lineY() { return window.innerHeight * 0.34; }
+    // The job changes when the next job's title reaches the place where the left label ("Experience") is pinned, no sooner.
+    function lineY() { var r = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; return r * 5.5 + 40; }
     function current() {
-      var line = lineY(), best = 0, bd = Infinity;
-      items.forEach(function (it, i) {
-        var r = it.getBoundingClientRect(), d = line < r.top ? r.top - line : line > r.bottom ? line - r.bottom : 0;
-        if (d < bd) { bd = d; best = i; }
-      });
+      var line = lineY(), best = 0;
+      items.forEach(function (it, i) { if (it.getBoundingClientRect().top <= line) best = i; });
       return best;
     }
 
@@ -213,8 +211,8 @@
   function setupParallax() {
     gsap.utils.toArray('.art--cover img').forEach(function (img) {
       var box = img.closest('.art, .strip');
-      gsap.fromTo(img, { yPercent: -5, scale: 1.1 }, {
-        yPercent: 5, scale: 1.1, ease: 'none',
+      gsap.fromTo(img, { yPercent: 0, scale: 1 }, {
+        yPercent: 0, scale: 1, ease: "none",
         scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true }
       });
     });

@@ -27,6 +27,17 @@
   to = "/work/"
   status = 301
 
+# The home page also answers at /index.html: send it to the one address; /favicon.ico serves the site icon
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/images/favicon.png"
+  status = 200
+
 # Security basics on every page
 [[headers]]
   for = "/*"

@@ -824,7 +824,6 @@ html { scroll-padding-top: 5.5rem; }
 .ti-track { display: flex; list-style: none; margin: 0; padding: 0; }
 .ti { display: flex; align-items: center; gap: 0.75rem; padding-right: clamp(2rem, 4vw, 4rem); white-space: nowrap; font-size: clamp(1.1rem, 1.6vw, 1.5rem); }
 .ti img { width: 3rem; height: 3rem; display: block; filter: grayscale(1); transition: filter 0.25s; }
-.ti:hover img { filter: none; }
 @media (prefers-reduced-motion: reduce) { .ti-row { animation: none; width: auto; flex-wrap: wrap; } .ti-track { flex-wrap: wrap; gap: 1rem 0; } }
 
 /* work cards: landscape, filling the row whatever the count */
@@ -856,3 +855,9 @@ html { scroll-padding-top: 5.5rem; }
   .cm-hd .cm-x:focus-visible { outline-color: var(--ink); }
   .cm-form, .cm-done { padding-top: 3.25rem; }
 }
+
+/* tap areas of at least 44px for the header name, the email and the tool-project links (the visible text is unchanged) */
+.brand { position: relative; }
+.brand::after { content: ""; position: absolute; inset: -0.75rem -0.5rem; }
+.tu a, main dd a { position: relative; }
+.tu a::after, main dd a::after { content: ""; position: absolute; inset: -0.7rem -0.25rem; }

@@ -92,12 +92,12 @@
      On the black sections the words start dark grey and turn light; elsewhere they start light grey and turn dark. */
   function setupReading() {
     if (!window.SplitText) return;
-    var READ = '.hero-h, .hero-sub, .page-t, .lead, .stmt-h, .stmt-p, .contact-h > [aria-hidden="true"], .contact-p, .who-h, .who span, .svc-d, .svc-tag, .prose p, .plain-list li, .defs dd, .skills dd, .steps p';
+    var READ = '.hero-h, .hero-sub, .page-t, .lead, .stmt-h, .stmt-p, .contact-h > [aria-hidden="true"], .contact-p, .who-h, .who span, .svc-d, .svc-tag, .hiw2-i p, .prose p, .plain-list li, .defs dd, .skills dd, .steps p';
     var all = gsap.utils.toArray(READ).filter(function (el) { var hid = el.closest('[aria-hidden="true"]'); return !el.closest('.sr') && !(hid && !hid.parentNode.classList.contains('contact-h')) && el.textContent.trim(); });
     var els = all.filter(function (el) { return !all.some(function (o) { return o !== el && o.contains(el); }); });
     els.forEach(function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight * 0.8) return;   // already on screen when the page opens: it stays fully readable
-      var dark = !!el.closest('.stmt');
+      var dark = !!el.closest('.stmt, .hiw-r--ax');
       var split = window.SplitText.create(el, { type: 'words', aria: 'none' });
       var finals = split.words.map(function (w) { return getComputedStyle(w).color; });   // the colour each word is meant to have
       readWords = readWords.concat(split.words);

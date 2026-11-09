@@ -36,7 +36,7 @@
           '<div class="cm-hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>' +
           '<p class="cm-status" role="status" aria-live="polite"></p>' +
           '<button class="btn cm-send" type="submit"><span>Send message</span>' + icon('arrow-right-up-line') + '</button>' +
-          '<p class="cm-alt">or <a class="link" href="mailto:' + MAIL + '" data-direct>email me directly</a> · <a class="link" href="' + CALENDLY + '" target="_blank" rel="noopener noreferrer">book a call<span class="sr"> (opens in new tab)</span></a></p>' +
+          '<p class="cm-alt">or <a class="link" href="mailto:' + MAIL + '" data-direct>email me directly</a> · <a class="link" href="' + CALENDLY + '" target="_blank" rel="noopener noreferrer">book a call<span class="sr"> (opens in new tab)</span></a> · <a class="link" href="/privacy/">privacy</a></p>' +
         '</form>' +
         '<div class="cm-done" hidden>' +
           '<p class="cm-done-p"></p>' +

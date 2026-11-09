@@ -80,7 +80,7 @@
     banner.setAttribute('aria-label', 'Analytics cookies');
     banner.innerHTML =
       '<p class="consent-text">I use ' + toolNames() + ' to see which pages get read. They set cookies. ' +
-      'Accept or decline; the site works the same either way.</p>' +
+      'Accept or decline; the site works the same either way. <a class="link" href="/privacy/">Privacy policy</a></p>' +
       '<div class="consent-actions"><button type="button" class="btn" data-consent="granted">Accept</button>' +
       '<button type="button" class="btn btn-ghost" data-consent="denied">Decline</button></div>';
     d.body.appendChild(banner);

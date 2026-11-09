@@ -82,6 +82,21 @@
     }
   })();
 
+  /* how I work: the layer of the question being read is lifted in the stack beside it */
+  (function () {
+    var box = d.querySelector('.hiw2'); if (!box) return;
+    var items = [].slice.call(box.querySelectorAll('.hiw2-i'));
+    function set(k) { box.setAttribute('data-active', k); }
+    items.forEach(function (i) {
+      i.addEventListener('mouseenter', function () { set(i.getAttribute('data-k')); });
+      i.addEventListener('focusin', function () { set(i.getAttribute('data-k')); });
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) set(e.target.getAttribute('data-k')); }); }, { rootMargin: '-42% 0px -42% 0px' });
+      items.forEach(function (i) { io.observe(i); });
+    }
+  })();
+
   /* copy email */
   var buttons = d.querySelectorAll('[data-copy]');
   [].forEach.call(buttons, function (b) {

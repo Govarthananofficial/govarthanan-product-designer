@@ -33,10 +33,6 @@
   to = "/"
   status = 301
   force = true
-[[redirects]]
-  from = "/favicon.ico"
-  to = "/images/favicon.png"
-  status = 200
 
 # Security basics on every page
 [[headers]]

@@ -861,3 +861,16 @@ html { scroll-padding-top: 5.5rem; }
 .brand::after { content: ""; position: absolute; inset: -0.75rem -0.5rem; }
 .tu a, main dd a { position: relative; }
 .tu a::after, main dd a::after { content: ""; position: absolute; inset: -0.7rem -0.25rem; }
+
+/* open to work line and who I work with */
+.hero-open { display: inline-flex; align-items: center; gap: 0.5rem; margin: 1.1rem 0 0; font-size: 0.9375rem; color: var(--mid); }
+.open-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ink); }
+.hero-open + .hero-cta { margin-top: 0.9rem; }
+.who-h { margin: 1.75rem 0 0.6rem; font-size: 1.125rem; font-weight: 500; }
+.who { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.who li { display: grid; gap: 0.15rem 1.5rem; padding-block: 0.8rem; border-top: 1px solid var(--line); }
+.who li:first-child { border-top: 0; padding-top: 0; }
+.who b { font-weight: 500; }
+.who span { color: var(--mid); }
+@media (min-width: 40rem) { .who li { grid-template-columns: 11rem minmax(0, 1fr); } }
+.info-grid .more { margin-top: 1.5rem; }

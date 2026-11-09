@@ -41,32 +41,6 @@
     tick(); setInterval(tick, 20000);
   }
 
-  /* headline split */
-  [].forEach.call(d.querySelectorAll('[data-split]'), function (el) {
-    if (reduce) return;
-    var label = el.textContent.replace(/\s+/g, ' ').trim();
-    var tokens = [];
-    [].forEach.call(el.childNodes, function (n) { tokens.push({ text: n.textContent, cls: n.nodeType === 1 ? n.className : '' }); });
-    var frag = d.createDocumentFragment(), wrap = d.createElement('span'), i = 0;
-    wrap.setAttribute('aria-hidden', 'true');
-    tokens.forEach(function (t) {
-      t.text.split(/(\s+)/).forEach(function (part) {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { wrap.appendChild(d.createTextNode(' ')); return; }
-        var w = d.createElement('span'); w.className = 'w';
-        part.split('').forEach(function (ch) {
-          var s = d.createElement('span'); s.className = ('ch ' + t.cls).trim(); s.style.setProperty('--i', i++); s.textContent = ch; w.appendChild(s);
-        });
-        wrap.appendChild(w);
-      });
-    });
-    el.setAttribute('aria-label', label);
-    el.textContent = ''; frag.appendChild(wrap); el.appendChild(frag);
-    if (el.getAttribute('data-split') === 'sweep') { el.classList.add('sweep'); el.style.setProperty('--step', '11ms'); }
-    el.classList.add('is-split');
-    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('in'); }); });
-  });
-
   /* scroll reveals */
   if (!reduce && 'IntersectionObserver' in window && !window.gsap) {
     var targets = d.querySelectorAll('.row2, .svc-c, .tile, .exp-i, .strip, .contact .wrap > *, .next, .meta, .cs-art, .cs-more');
@@ -88,10 +62,25 @@
   });
 
   /* marquee: duplicate once so the loop has no gap */
-  [].forEach.call(d.querySelectorAll('[data-marquee]:not(.cl-row)'), function (m) {
+  [].forEach.call(d.querySelectorAll('[data-marquee]'), function (m) {
     if (reduce) return;
     [].slice.call(m.children).forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); m.appendChild(k); });
   });
+
+  /* videos: only one plays at a time, and a video stops when it scrolls out of view */
+  (function () {
+    var vids = [].slice.call(d.querySelectorAll('video'));
+    if (!vids.length) return;
+    vids.forEach(function (v) {
+      v.addEventListener('play', function () { vids.forEach(function (o) { if (o !== v && !o.paused) o.pause(); }); });
+    });
+    if ('IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (!e.isIntersecting && !e.target.paused && d.pictureInPictureElement !== e.target) e.target.pause(); });
+      }, { threshold: 0.2 });
+      vids.forEach(function (v) { seen.observe(v); });
+    }
+  })();
 
   /* copy email */
   var buttons = d.querySelectorAll('[data-copy]');
@@ -166,15 +155,19 @@
       tx = e.clientX; ty = e.clientY;
       if (!shown) { shown = true; rx = tx; ry = ty; root.classList.add("has-cursor"); dot.style.opacity = "1"; ring.style.opacity = "0.25"; }
       var over = e.target.closest && e.target.closest("a, button, summary, [role=button]");
-      if (!!over !== grow) { grow = !!over; ring.classList.toggle("is-grow", grow); }
+      if (!!over !== grow) { grow = !!over; ring.classList.toggle("is-grow", grow); if (typeof kick === "function") kick(); }
     }, { passive: true });
     d.documentElement.addEventListener("pointerleave", function () { dot.style.opacity = "0"; ring.style.opacity = "0"; shown = false; root.classList.remove("has-cursor"); });
-    (function follow() {
+    var curRaf = 0;
+    function follow() {
       rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
       dot.style.transform = "translate3d(" + tx + "px," + ty + "px,0) translate(-50%,-50%)";
       ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0) translate(-50%,-50%) scale(" + (grow ? 1.5 : 1) + ")";
-      requestAnimationFrame(follow);
-    })();
+      curRaf = (Math.abs(tx - rx) > 0.1 || Math.abs(ty - ry) > 0.1) ? requestAnimationFrame(follow) : 0;   /* stops when the ring has caught up */
+    }
+    function kick() { if (!curRaf) curRaf = requestAnimationFrame(follow); }
+    d.addEventListener("pointermove", kick, { passive: true });
+    kick();
   }
 
   /* mobile menu: a Menu button replaces the inline nav on phones and opens a full-screen list */

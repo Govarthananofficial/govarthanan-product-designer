@@ -52,7 +52,7 @@ Mar 2024 – Jul 2026. Chennai · Trainee, then Junior, then UI/UX Designer.
 
 ### Product Designer, Salkom Design Studio
 Jul 2025 – Present. Puducherry · Founder of my own studio.
-- Aura Elite Events: led a three-person team and sold 1,200+ tickets, 200+ of them in the final week. The event was later called off and every ticket was refunded.
+- Aura Elite Events: led a three-person team and sold 1,200+ tickets, 200+ of them in the final week.
 - Designed and built websites for clients including Neethi Law Firm and PowerHouse.
 - Designed, built and published my own products: UNBOND, SDS Motion Forge and FrameStack PDF.
 
@@ -73,7 +73,7 @@ Link: https://theauraeliteevents.com/
 Problem: A brand-new event needed an identity, an audience and ticket sales on a short runway: River Rumble Blast, a New Year’s Eve event in Pondicherry, with none of it in place.
 My role: Project lead and creative direction, through Salkom Design Studio. I led a three-person team and managed the client.
 What I designed: The event identity, the campaign creatives and the event website, with the campaign run across Instagram, WhatsApp, Meta ads and BookMyShow.
-Result: 1,200+ tickets sold, 200+ of them in the final week, with 2.3M+ total ad reach across five states. The event was then called off because local government approval did not arrive in time, and every ticket holder was fully refunded.
+Result: 1,200+ tickets sold, 200+ of them in the final week, with 2.3M+ total ad reach across five states.
 
 ### SDS Motion Forge (Own product · Open source)
 Type: Open-source library. Status: Live on npm.

@@ -1,12 +1,9 @@
 /* Scroll motion: GSAP 3.15 (ScrollTrigger, SplitText) and Lenis, self-hosted in /assets/vendor.
    - Lenis smooths wheel scrolling and is driven by GSAP's ticker, so ScrollTrigger always reads the same position.
    - Blocks rise and fade in as they enter (batched, so a row of cards staggers).
-   - Intro paragraphs read in word by word as you scroll through them.
-   - Photographs drift slightly against the page (parallax).
-   - Result numbers count up once.
-   - The marquee speeds up with scroll velocity.
-   - On phones the header tucks away while scrolling down and returns on scroll up.
-   - A thin progress line runs along case studies.
+   - The one text animation: words start muted and turn to their real colour as you scroll through them (all text).
+   - Result numbers count up once; the footer name rises into its frame.
+   - The marquee speeds up with scroll velocity; a thin progress line runs along case studies.
    Nothing here is required to read the site: under reduced motion, or if any script fails to load, this file
    exits and every block stays visible. If anything throws, everything it hid is put back. */
 (function () {
@@ -22,7 +19,7 @@
     if (window.SplitText) gsap.registerPlugin(window.SplitText);
     ST.config({ ignoreMobileResize: true });
     root.classList.add('gsap-on');
-    setupLenis(); setupReveals(); setupReading(); setupExperience(); setupNotes(); setupParallax(); setupCounters(); setupMarquee(); setupFooter(); setupStatements(); setupHeader(); setupProgress();
+    setupLenis(); setupReveals(); setupReading(); setupExperience(); setupParallax(); setupCounters(); setupMarquee(); setupFooter(); setupHeader(); setupProgress();
     window.addEventListener('load', function () { ST.refresh(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
   } catch (err) {
@@ -91,14 +88,21 @@
     window.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(sweep, 300); }, { passive: true });
   }
 
-  /* paragraphs read in word by word: each word starts muted and turns dark as you scroll through it */
+  /* The one text animation, used for every piece of text: each word starts muted and turns to its real colour as you scroll through it.
+     On the black sections the words start dark grey and turn light; elsewhere they start light grey and turn dark. */
   function setupReading() {
     if (!window.SplitText) return;
-    gsap.utils.toArray('.sec .lead:not([data-split]), .sec .prose:not(.cs-c) > p:not(.more)').forEach(function (el) {
-      var split = window.SplitText.create(el, { type: 'words' });
+    var READ = '.hero-h, .hero-sub, .page-t, .lead, .stmt-h, .stmt-p, .contact-h > [aria-hidden="true"], .contact-p, .who-h, .who span, .svc-d, .svc-tag, .prose p, .plain-list li, .defs dd, .skills dd, .steps p';
+    var all = gsap.utils.toArray(READ).filter(function (el) { var hid = el.closest('[aria-hidden="true"]'); return !el.closest('.sr') && !(hid && !hid.parentNode.classList.contains('contact-h')) && el.textContent.trim(); });
+    var els = all.filter(function (el) { return !all.some(function (o) { return o !== el && o.contains(el); }); });
+    els.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.8) return;   // already on screen when the page opens: it stays fully readable
+      var dark = !!el.closest('.stmt');
+      var split = window.SplitText.create(el, { type: 'words', aria: 'none' });
+      var finals = split.words.map(function (w) { return getComputedStyle(w).color; });   // the colour each word is meant to have
       readWords = readWords.concat(split.words);
-      gsap.fromTo(split.words, { color: '#cbcbcb' }, {
-        color: '#111111', ease: 'none', stagger: 0.07,
+      gsap.fromTo(split.words, { color: dark ? '#4b4b48' : '#cbcbcb' }, {
+        color: function (i) { return finals[i]; }, ease: 'none', stagger: 0.07,
         scrollTrigger: { trigger: el, start: 'top 88%', end: 'top 36%', scrub: true }
       });
     });
@@ -114,11 +118,13 @@
       var whenEl = it.querySelector('.exp-when');                     // a job may have no dates line
       return whenEl ? org + ' · ' + whenEl.textContent : org;
     });
-    // The job changes when the next job's title reaches the place where the left label ("Experience") is pinned, no sooner.
-    function lineY() { var r = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; return r * 5.5 + 40; }
+    // The job changes only when the next job's title reaches the very place where the left label ("Experience") is pinned.
+    var pin = document.getElementById('exp-t');
+    function lineY() { var r = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16; var top = pin ? parseFloat(getComputedStyle(pin.parentNode).top) : NaN; return isNaN(top) ? r * 5.5 : top; }   // where the label is pinned (it stays there while the jobs scroll past)
     function current() {
-      var line = lineY(), best = 0;
-      items.forEach(function (it, i) { if (it.getBoundingClientRect().top <= line) best = i; });
+      var line = lineY() + 30, best = 0;   // the title must be at the label's own row, not before
+      items.forEach(function (it, i) { var h = it.querySelector('h3') || it; if (h.getBoundingClientRect().top <= line) best = i; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && document.querySelector('.exp').getBoundingClientRect().bottom <= window.innerHeight + 200) best = items.length - 1;   // end of the page: the last job
       return best;
     }
 
@@ -127,85 +133,38 @@
     function showLabel(i) {
       if (!now || i === shown) return;
       var first = shown === -1; shown = i;
-      if (first) { now.textContent = labels[i]; return; }
-      gsap.to(now, { opacity: 0, y: -6, duration: 0.16, overwrite: true, onComplete: function () {
-        now.textContent = labels[shown];
-        gsap.fromTo(now, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' });
-      } });
+      now.textContent = labels[i];
     }
 
-    // the notes: only the note of the job in charge is shown, its arrow drawing and its words popping in
+    // the notes: only the note of the job in charge is shown
     var notes = gsap.utils.toArray('.notes .note');
     var haveNotes = notes.length && getComputedStyle(notes[0].parentNode).display !== 'none';
-    var words, paths, arrows, active = -1;
-    if (haveNotes) {
-      words = notes.map(function (n) { return wordsOf(n); });
-      paths = notes.map(function (n) { return n.querySelectorAll('path'); });
-      arrows = notes.map(function (n) { return n.querySelector('.arrow'); });
-      notes.forEach(function (n, i) { floatArrow(arrows[i], n); });
-    }
+    var active = -1;
     function showNote(i) {
       if (!haveNotes || i === active) return;
-      var from = active; active = i;
-      notes.forEach(function (n, k) {
-        var on = k === i;
-        gsap.killTweensOf([arrows[k], paths[k], words[k]]);
-        if (!on) {
-          if (k === from) gsap.to(words[k], { opacity: 0, y: -8, duration: 0.18, overwrite: true, onComplete: function () { if (active !== k) n.style.visibility = 'hidden'; } });
-          else n.style.visibility = 'hidden';
-          return;
-        }
-        n.style.visibility = 'visible'; n.style.opacity = '1';
-        gsap.set(arrows[k], { y: 14, opacity: 0 }); gsap.set(paths[k], { strokeDashoffset: 1 });
-        gsap.set(words[k], { opacity: 0, y: 12, rotate: function (j) { return j % 2 ? 5 : -5; } });
-        gsap.to(arrows[k], { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' });
-        gsap.to(paths[k], { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut', stagger: 0.35 });
-        gsap.to(words[k], { opacity: 1, y: 0, rotate: 0, duration: 0.45, ease: 'back.out(2)', stagger: 0.04, delay: 0.25 });
-      });
+      active = i;
+      notes.forEach(function (n, k) { n.style.visibility = k === i ? 'visible' : 'hidden'; n.style.opacity = k === i ? '1' : '0'; });
     }
+
+    // The pinned column would leave the screen before the last job's title reaches it, so the last job could never be named.
+    // Give the list just enough room at the bottom to keep the column pinned until then.
+    var list = document.querySelector('.exp'), column = pin && pin.parentNode;
+    function room() {
+      if (!list || !column) return;
+      list.style.paddingBottom = '0px';
+      if (getComputedStyle(column).position !== 'sticky') return;
+      var last = items[items.length - 1], keep = now ? now.textContent : '', tall = column.offsetHeight;
+      if (now) { labels.forEach(function (t) { now.textContent = t; tall = Math.max(tall, column.offsetHeight); }); now.textContent = keep; }   // the tallest the column gets (a long label wraps)
+      list.style.paddingBottom = Math.max(40, tall - last.offsetHeight + 12) + 'px';
+    }
+    room(); ST.addEventListener('refreshInit', room); window.addEventListener('resize', room);
 
     function update() { var i = current(); showLabel(i); showNote(i); }
     ST.create({ trigger: '.exp', start: 'top bottom', end: 'bottom top', onUpdate: update, onRefresh: update, onToggle: update });
     update();
   }
 
-  /* hand-written words: each word is its own span so it can pop in; the text stays whole for screen readers */
-  function wordsOf(note) {
-    var span = note.querySelector('span');
-    if (!span.dataset.split) {
-      span.dataset.split = '1';
-      var txt = span.textContent;
-      span.setAttribute('aria-label', txt);
-      span.textContent = '';
-      txt.split(' ').forEach(function (w, i, arr) {
-        var s = document.createElement('span'); s.className = 'nw'; s.setAttribute('aria-hidden', 'true'); s.textContent = w;
-        s.style.display = 'inline-block';
-        span.appendChild(s); if (i < arr.length - 1) span.appendChild(document.createTextNode(' '));
-        hidden.push(s);
-      });
-    }
-    return gsap.utils.toArray(span.querySelectorAll('.nw'));
-  }
-  /* a slow, loose float so the arrow never sits dead still; stops while its note is off screen */
-  function floatArrow(svg, note) {
-    if (!svg) return;
-    var tw = gsap.to(svg, { rotation: -2.5, x: 3, duration: 1.7 + Math.random() * 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '10% 50%' });
-    ST.create({ trigger: note, start: 'top bottom', end: 'bottom top', onToggle: function (self) { tw.paused(!self.isActive); } });
-  }
-  /* About notes for At a glance, Skills and Education: the arrow draws itself, the words pop in one by one */
-  function setupNotes() {
-    gsap.utils.toArray('.note--solo').forEach(function (n) {
-      if (getComputedStyle(n).display === 'none') return;
-      var ws = wordsOf(n), ps = n.querySelectorAll('path'), svg = n.querySelector('.arrow');
-      gsap.set(ps, { strokeDashoffset: 1 });
-      gsap.set(ws, { opacity: 0, y: 16, rotate: function (i) { return i % 2 ? 7 : -7; }, scale: 0.7 });
-      hidden.push.apply(hidden, ps);
-      var tl = gsap.timeline({ paused: true })
-        .to(ps, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut', stagger: 0.55 }, 0)
-        .to(ws, { opacity: 1, y: 0, rotate: 0, scale: 1, duration: 0.55, ease: 'back.out(2.4)', stagger: 0.06 }, 0.5);
-      ST.create({ trigger: n, start: 'top 88%', once: true, onEnter: function () { tl.play(); floatArrow(svg, n); } });
-    });
-  }
+
 
   /* photographs drift against the page; the 1.1 scale keeps the frame filled */
   function setupParallax() {
@@ -217,6 +176,7 @@
       });
     });
   }
+
 
   /* result numbers count up once; the real number stays in the page for screen readers */
   function setupCounters() {
@@ -246,6 +206,14 @@
     });
   }
 
+  /* footer: the name rises into its frame as the page ends */
+  function setupFooter() {
+    var w = document.querySelector('.foot-mark span');
+    if (!w) return;
+    gsap.set(w, { yPercent: 105 }); hidden.push(w);
+    ST.create({ trigger: '.foot-mark', start: 'top 96%', once: true, onEnter: function () { gsap.to(w, { yPercent: 0, duration: 1.1, ease: 'expo.out' }); } });
+  }
+
   /* marquee: the base speed is 45s per loop; fast scrolling speeds it up, then it settles */
   function setupMarquee() {
     var all = gsap.utils.toArray('[data-marquee]');
@@ -267,39 +235,6 @@
     });
   }
 
-  /* statement headlines: the lines rise in as each section arrives */
-  function setupStatements() {
-    gsap.utils.toArray('.stmt').forEach(function (sec) {
-      var inner = gsap.utils.toArray('.stmt-h .ln > span', sec);
-      if (!inner.length) return;
-      gsap.set(inner, { yPercent: 105 }); hidden.push.apply(hidden, inner);
-      ST.create({ trigger: sec.querySelector('.stmt-h'), start: 'top 85%', once: true, onEnter: function () { gsap.to(inner, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.1 }); } });
-      // a slow, mild sideways drift tied to the scroll: lines 1 and 3 ease to the right, lines 2 and 4 to the left (a few percent of the width).
-      // Each line only travels as far as it has room (the space left beside its text), so nothing leaves the screen.
-      var heading = sec.querySelector('.stmt-h');
-      gsap.utils.toArray('.ln', heading).forEach(function (ln, i) {
-        var toRight = i % 2 === 0;
-        function room() {
-          var rg = document.createRange(); rg.selectNodeContents(ln.firstElementChild);
-          var text = rg.getBoundingClientRect().width, box = ln.parentNode.getBoundingClientRect().width;
-          var indent = parseFloat(getComputedStyle(ln).paddingLeft) || 0;
-          return Math.max(0, Math.min(box - indent - text, window.innerWidth * 0.028)) * 0.94;
-        }
-        gsap.fromTo(ln, { x: function () { return toRight ? 0 : room(); } }, {
-          x: function () { return toRight ? room() : 0; }, ease: 'none',
-          scrollTrigger: { trigger: heading, start: 'top 100%', end: 'bottom 0%', scrub: 1.6, invalidateOnRefresh: true }
-        });
-      });
-    });
-  }
-
-  /* footer: the name rises into its frame as the page ends */
-  function setupFooter() {
-    var w = document.querySelector('.foot-mark span');
-    if (!w) return;
-    gsap.set(w, { yPercent: 105 }); hidden.push(w);
-    ST.create({ trigger: '.foot-mark', start: 'top 96%', once: true, onEnter: function () { gsap.to(w, { yPercent: 0, duration: 1.1, ease: 'expo.out' }); } });
-  }
 
   /* the header is a static menu: it stays in view all the way down, nothing to animate */
   function setupHeader() {}

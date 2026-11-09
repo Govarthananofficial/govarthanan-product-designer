@@ -159,7 +159,14 @@
     }
     room(); ST.addEventListener('refreshInit', room); window.addEventListener('resize', room);
 
-    function update() { var i = current(); showLabel(i); showNote(i); }
+    // the hand-written note fades out before it reaches the line that ends this section, so it never overlaps the next one
+    var notesBox = document.querySelector('.notes'), endSec = list && list.closest('section');
+    function fadeNotes() {
+      if (!notesBox || !endSec || getComputedStyle(notesBox).position !== 'absolute') { if (notesBox) notesBox.style.opacity = ''; return; }
+      var gap = endSec.getBoundingClientRect().bottom - notesBox.getBoundingClientRect().bottom;
+      notesBox.style.opacity = String(Math.max(0, Math.min(1, gap / 60)));
+    }
+    function update() { var i = current(); showLabel(i); showNote(i); fadeNotes(); }
     ST.create({ trigger: '.exp', start: 'top bottom', end: 'bottom top', onUpdate: update, onRefresh: update, onToggle: update });
     update();
   }

@@ -872,3 +872,33 @@ html { scroll-padding-top: 5.5rem; }
 .grp-h + .wk-grid { margin-top: 1.25rem; }
 
 .mini-sub { margin-left: 0.5rem; color: var(--mid); font-size: var(--t-sm); font-weight: 400; }
+
+/* contact popup, landscape: my portrait fills the lower part of the black panel */
+.cm-art { display: none; }
+@media (min-width: 48rem) {
+  .cm-art { display: block; position: relative; flex: 1; align-self: stretch; min-height: 11rem; margin: 1.75rem -2rem -2.25rem; overflow: hidden; }
+  .cm-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; filter: grayscale(1) contrast(1.05); }
+  .cm-art::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #0b0b0b 0, rgb(11 11 11 / 0) 45%); }
+}
+
+/* contact: a hand-written arrow points at the first button (wide screens only) */
+.contact-row { position: relative; }
+.note-c { display: none; }
+@media (min-width: 64rem) {
+  .note-c { display: block; position: absolute; right: calc(50% + 11rem); top: -0.6rem; margin: 0; width: 13rem; color: #444; font-family: "Gochi Hand", "Segoe Print", cursive; font-size: 1.375rem; line-height: 1.15; text-align: left; }
+  .note-c .arrow { display: block; width: 8rem; height: auto; margin: 0 0 0.35rem 3rem; fill: none; stroke: #444; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .note-c .arrow path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+/* popup, landscape: the black panel's content starts level with the close button */
+@media (min-width: 48rem) {
+  .cm-hd { padding-top: 1.35rem; }
+  .cm-eyebrow { margin-top: 0; }
+}
+
+/* while the contact popup is open the normal mouse pointer is used (the custom cursor sits behind the popup) */
+html.has-cursor.cm-open, html.has-cursor.cm-open * { cursor: auto; }
+html.has-cursor.cm-open a, html.has-cursor.cm-open button, html.has-cursor.cm-open summary, html.has-cursor.cm-open label { cursor: pointer; }
+html.has-cursor.cm-open input, html.has-cursor.cm-open textarea { cursor: text; }
+html.cm-open .cur { opacity: 0 !important; }
+/* popup: the black panel is plain black, without the dot pattern */
+.cm-hd { background: #0b0b0b; }

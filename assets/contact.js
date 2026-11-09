@@ -27,6 +27,7 @@
           '<p class="cm-eyebrow"><span class="cm-dot" aria-hidden="true"></span>Replies within a day</p>' +
           '<h2 id="cm-t" class="cm-t" tabindex="-1">' + TITLE + '</h2>' +
           '<p class="cm-lead">Your name, your email and a few words about it.</p>' +
+          '<div class="cm-art" aria-hidden="true"><img src="/images/portrait.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async"></div>' +
         '</header>' +
         '<form class="cm-form" novalidate>' +
           field('name', 'Name', '<input id="cm-name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Your full name" aria-describedby="cm-name-e">') +

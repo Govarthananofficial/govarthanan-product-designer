@@ -902,3 +902,10 @@ html.has-cursor.cm-open input, html.has-cursor.cm-open textarea { cursor: text; 
 html.cm-open .cur { opacity: 0 !important; }
 /* popup: the black panel is plain black, without the dot pattern */
 .cm-hd { background: #0b0b0b; }
+
+
+/* case studies: the same proportions on every page (the Aura layout) */
+@media (min-width: 64rem) {
+  .vid-grid--wide { grid-template-columns: minmax(0, 72rem); justify-content: center; }
+  .gal--phones:not(.gal--two) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

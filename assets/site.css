@@ -265,7 +265,6 @@ html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor summ
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
-.read-bar { position: fixed; left: 0; top: 0; right: 0; height: 2px; z-index: 45; background: var(--ink); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 .cycle { text-align: inherit; }
 
 /* ── Mobile menu: a Menu button replaces the inline nav on phones ── */

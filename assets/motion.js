@@ -3,7 +3,7 @@
    - Blocks rise and fade in as they enter (batched, so a row of cards staggers).
    - The one text animation: words start muted and turn to their real colour as you scroll through them (all text).
    - Result numbers count up once; the footer name rises into its frame.
-   - The marquee speeds up with scroll velocity; a thin progress line runs along case studies.
+   - The marquee speeds up with scroll velocity.
    Nothing here is required to read the site: under reduced motion, or if any script fails to load, this file
    exits and every block stays visible. If anything throws, everything it hid is put back. */
 (function () {
@@ -19,7 +19,7 @@
     if (window.SplitText) gsap.registerPlugin(window.SplitText);
     ST.config({ ignoreMobileResize: true });
     root.classList.add('gsap-on');
-    setupLenis(); setupReveals(); setupReading(); setupExperience(); setupParallax(); setupCounters(); setupMarquee(); setupFooter(); setupHeader(); setupProgress();
+    setupLenis(); setupReveals(); setupReading(); setupExperience(); setupParallax(); setupCounters(); setupMarquee(); setupFooter(); setupHeader();
     window.addEventListener('load', function () { ST.refresh(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
   } catch (err) {
@@ -245,13 +245,4 @@
 
   /* the header is a static menu: it stays in view all the way down, nothing to animate */
   function setupHeader() {}
-
-  /* reading progress along case studies */
-  function setupProgress() {
-    if (!document.querySelector('.cs-h')) return;
-    var bar = document.createElement('div');
-    bar.className = 'read-bar'; bar.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(bar);
-    gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.2 } });
-  }
 })();

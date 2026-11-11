@@ -64,7 +64,7 @@ Link: https://play.google.com/store/apps/details?id=com.salkom.unbond
 Problem: People serving an employment bond had nowhere of their own to track days left, exit documents and salary growth, so I built it.
 My role: Product design, Flutter UI and Play Store publishing. I directed AI-assisted backend development (Firebase Auth, Supabase) to a stack I specified.
 What I designed: A bond countdown, a milestone track and an exit-document checklist, plus a salary and hike calculator and resignation tools.
-Result: Live on Google Play with 50+ installs and a ₹150 lifetime upgrade through Google Play Billing.
+Result: Live on Google Play. 12 monthly active devices, a 5.0 average rating and ₹150 in revenue from the paid upgrade, with no marketing (Play Console, 28 days to 10 Nov 2026).
 
 ### Aura Elite Events (Client project · 0 to 1)
 Type: Brand and campaign. Status: Client work, Salkom Design Studio.

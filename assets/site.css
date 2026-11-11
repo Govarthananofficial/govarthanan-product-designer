@@ -986,3 +986,33 @@ html.cm-open .cur { opacity: 0 !important; }
 .aipanel .hiw-ai-i { background: var(--ink); color: #fff; }
 .aipanel .hiw-ai-c p { color: var(--mid); }
 @media (max-width: 47.99rem) { .aipanel .hiw-ai-c + .hiw-ai-c { margin-top: 1.5rem; } }
+
+/* UNBOND: eight current screens, four across on wide screens */
+@media (min-width: 64rem) { .gal--phones.gal--eight { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* UNBOND design system: tokens shown as they are in the app */
+.ds { content-visibility: auto; contain-intrinsic-size: auto 90rem; }
+.ds-h { margin: 2.5rem 0 0.35rem; font-size: var(--t-lg); font-weight: 500; letter-spacing: -0.02em; }
+.ds-h:first-child { margin-top: 1.5rem; }
+.ds-n { margin: 0 0 1rem; color: var(--mid); font-size: var(--t-sm); max-width: 38rem; }
+.ds-sw { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+.ds-sw li { display: grid; gap: 0.15rem; align-content: start; }
+.ds-sw i { display: block; height: 3.5rem; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 0.4rem; }
+.ds-sw b { font-size: var(--t-sm); font-weight: 500; }
+.ds-sw span { color: var(--mid); font-size: var(--t-cap); font-variant-numeric: tabular-nums; }
+.ds-sw em { color: var(--soft); font-size: var(--t-cap); font-style: normal; }
+.ds-ty { list-style: none; margin: 0; padding: 0; }
+.ds-ty li { display: grid; gap: 0.5rem 1.5rem; align-items: baseline; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+@media (min-width: 48rem) { .ds-ty li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.ds-ty .ds-s { color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+.ds-ty .ds-m { color: var(--mid); font-size: var(--t-cap); line-height: 1.5; }
+.ds-ty .ds-m b { color: var(--ink); font-weight: 500; }
+.ds-r { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+.ds-r li { display: grid; gap: 0.2rem; align-content: start; }
+.ds-r i { display: block; width: 4.5rem; height: 3rem; border: 1.5px solid var(--ink); margin-bottom: 0.4rem; }
+.ds-r b { font-weight: 500; font-size: var(--t-sm); }
+.ds-r span { color: var(--mid); font-size: var(--t-cap); }
+.ds-sp { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-end; }
+.ds-sp li { display: grid; gap: 0.35rem; }
+.ds-sp i { display: block; height: 0.75rem; background: var(--ink); border-radius: 2px; }
+.ds-sp b { font-weight: 500; font-size: var(--t-cap); color: var(--mid); }

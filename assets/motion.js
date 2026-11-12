@@ -101,7 +101,7 @@
       var split = window.SplitText.create(el, { type: 'words', aria: 'none' });
       var finals = split.words.map(function (w) { return getComputedStyle(w).color; });   // the colour each word is meant to have
       readWords = readWords.concat(split.words);
-      gsap.fromTo(split.words, { color: dark ? '#4b4b48' : '#cbcbcb' }, {
+      gsap.fromTo(split.words, { color: dark ? '#7a7a75' : '#cbcbcb' }, {
         color: function (i) { return finals[i]; }, ease: 'none', stagger: 0.07,
         scrollTrigger: { trigger: el, start: 'top 88%', end: 'top 36%', scrub: true }
       });

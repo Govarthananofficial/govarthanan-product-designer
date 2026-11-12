@@ -78,27 +78,36 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
-# Site scripts and styles: kept for an hour, then refreshed in the background (they are edited in place, so not for a year)
+# Site scripts and styles are linked with a version in the address (?v=hash, made by the generator), so they can be kept for a year
 [[headers]]
   for = "/assets/site.css"
   [headers.values]
-    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=31536000, immutable"
 [[headers]]
   for = "/assets/site.js"
   [headers.values]
-    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=31536000, immutable"
 [[headers]]
   for = "/assets/motion.js"
   [headers.values]
-    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=31536000, immutable"
 [[headers]]
   for = "/assets/contact.js"
   [headers.values]
-    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=31536000, immutable"
 [[headers]]
   for = "/assets/shape3d.js"
   [headers.values]
-    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/analytics.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/glitch.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+# the 3D bundle is loaded by shape3d.js without a version, so it keeps the short cache
 [[headers]]
   for = "/assets/shape3d.bundle.js"
   [headers.values]

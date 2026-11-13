@@ -6,11 +6,12 @@
   var d = document, w = window;
   var ENDPOINT = '/.netlify/functions/send-email';
   var MAIL = 'govarthananselvaganessane@gmail.com';
-  var kb = null, host = null, panel, log, chipsEl, input, sendBtn, introShown = false, busy = false, formShown = false, typedOnce = false;
+  var kb = null, host = null, panel, log, fitInput = function () {}, input, sendBtn, introShown = false, busy = false, formShown = false, typedOnce = false;
 
   /* ── small helpers ── */
   function h(tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var AVATAR = '<svg viewBox="60 120 505 540" aria-hidden="true" focusable="false"><path d="M78 330C78 215 150 138 300 138C450 138 545 190 545 320C545 400 520 470 455 520C438 535 432 560 440 590L450 636C380 610 300 570 230 548C120 535 78 460 78 330Z" fill="#171717"/><ellipse cx="228" cy="318" rx="30" ry="72" fill="#fff"/><ellipse cx="377" cy="318" rx="30" ry="72" fill="#fff"/><path d="M262 440Q302 470 342 440" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></svg>';
   var UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   var CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   function safeUrl(u) { return /^(\/[^\/]|https:\/\/|mailto:|tel:)/.test(u) || u === '/'; }
@@ -31,14 +32,22 @@
     });
     log.appendChild(box); scrollDown();
   }
-  function chips(list) {
-    chipsEl.textContent = '';
-    if (typedOnce) return;           /* they are typing their own questions now, so no more suggestions */
-    (list || []).slice(0, 4).forEach(function (q) {
-      var b = h('button', 'mesk-chip', q); b.type = 'button';
+  /* suggestions sit inside the conversation, not in a strip of their own: a "Try asking" grid at the start, small pills after an answer */
+  function clearSugg() { var e = log.querySelector('.mesk-sugg'); if (e) e.remove(); }
+  function chips(list, mode) {
+    clearSugg();
+    if (typedOnce || formShown || !list || !list.length) return;   /* they are typing their own questions, or filling in the form */
+    var wrap = h('div', 'mesk-sugg mesk-sugg--' + (mode === 'start' ? 'grid' : 'row'));
+    if (mode === 'start') wrap.appendChild(h('p', 'mesk-sugg-l', 'Start anywhere'));
+    var box = h('div', 'mesk-sq-list');
+    list.slice(0, 4).forEach(function (q, i) {
+      var b = h('button', 'mesk-sq'); b.type = 'button'; b.style.setProperty('--i', i);
+      b.appendChild(h('span', '', q));
+      if (mode === 'start') b.insertAdjacentHTML('beforeend', ARROW);
       b.addEventListener('click', function () { ask(q); });
-      chipsEl.appendChild(b);
+      box.appendChild(b);
     });
+    wrap.appendChild(box); log.appendChild(wrap); scrollDown();
   }
   function typing(on) {
     var t = log.querySelector('.mesk-typing');
@@ -52,8 +61,8 @@
       typing(false);
       if (ans.a) bubble(ans.a, 'bot');
       links(ans.l);
-      if (ans.form) showForm();
-      chips(ans.c || kb.chips);
+      if (ans.open) showForm(); else if (ans.form) offerForm();
+      chips(ans.c || kb.chips.slice(0, 4), 'row');
       host.state('excited', 700); host.bounce('hover');
       busy = false;
     }, wait);
@@ -111,21 +120,30 @@
   function ask(q) {
     q = String(q || '').trim().slice(0, 300);
     if (!q || busy) return;
-    bubble(q, 'me'); input.value = '';
-    if (/leave (him )?a message|message gova|contact form|send (him )?a message/i.test(q)) { reply({ a: 'Sure. Fill this in and it goes straight to Gova by email.', form: true, c: [] }); return; }
+    clearSugg(); bubble(q, 'me'); input.value = ''; fitInput();
+    if (/leave (him )?a message|message gova|contact form|send (him )?a message/i.test(q)) { reply({ a: 'Sure. Fill this in and it goes straight to Gova by email.', open: true, c: [] }); return; }
     reply(answer(q));
+  }
+
+  /* a small button under the answer, instead of a form that pops open on its own */
+  function offerForm() {
+    if (formShown || log.querySelector('.mesk-offer')) return;
+    var row = h('div', 'mesk-links'), b = h('button', 'mesk-link mesk-offer', 'Leave a message for Gova'); b.type = 'button';
+    b.insertAdjacentHTML('beforeend', ARROW);
+    b.addEventListener('click', function () { row.remove(); showForm(); });
+    row.appendChild(b); log.appendChild(row); scrollDown();
   }
 
   /* ── leaving a message: the same endpoint and checks as the Contact popup ── */
   function showForm() {
-    if (formShown) return; formShown = true;
+    if (formShown) return; formShown = true; clearSugg();
     var f = h('form', 'mesk-msg'); f.noValidate = true;
     var opened = Date.now();
     f.innerHTML = '<label>Your name<input name="name" type="text" autocomplete="name" maxlength="100" required></label>' +
       '<label>Your email<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" required></label>' +
-      '<label>Your message<textarea name="message" maxlength="3000" required placeholder="What are you making, and who is it for?"></textarea></label>' +
+      '<label>Your message<textarea name="message" rows="3" maxlength="3000" required placeholder="What are you making, and who is it for?"></textarea></label>' +
       '<div class="mesk-hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>' +
-      '<p class="mesk-err" role="alert" hidden></p><button type="submit">Send to Gova</button>';
+      '<p class="mesk-err" role="alert" hidden></p><button type="submit">Send to Gova</button><button type="button" class="mesk-cancel">Cancel</button>';
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var fd = new FormData(f), v = { name: String(fd.get('name') || '').trim(), email: String(fd.get('email') || '').trim(), message: String(fd.get('message') || '').trim() };
@@ -136,44 +154,47 @@
       fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: v.name, email: v.email, message: v.message, page: location.pathname, website: String(fd.get('website') || ''), t: opened }) })
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (b) { return { ok: res.ok, b: b }; }); })
         .then(function (r) {
-          if (r.ok && r.b.ok) { f.remove(); formShown = false; bubble('Sent. Gova replies within a day.' + (r.b.confirmed !== false ? ' A copy is on its way to ' + v.email + '.' : ''), 'bot'); chips(kb.chips); host.state('excited', 900); host.bounce('hover'); return; }
+          if (r.ok && r.b.ok) { f.remove(); formShown = false; bubble('Sent. Gova replies within a day.' + (r.b.confirmed !== false ? ' A copy is on its way to ' + v.email + '.' : ''), 'bot'); chips(kb.chips.slice(0, 4), 'row'); host.state('excited', 900); host.bounce('hover'); return; }
           throw new Error('x');
         })
         .catch(function () { btn.disabled = false; btn.textContent = 'Send to Gova'; err.hidden = false; err.textContent = 'That didn’t go through. Your words are still here. Try again, or email ' + MAIL + '.'; });
     });
-    log.appendChild(f); scrollDown();
-    setTimeout(function () { var i = f.querySelector('input'); if (i) i.focus(); }, 50);
+    f.querySelector('.mesk-cancel').addEventListener('click', function () { f.remove(); formShown = false; chips(kb.chips.slice(0, 4), 'row'); input.focus(); });
+    log.appendChild(f); log.scrollTop = Math.max(0, f.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 12);
+    setTimeout(function () { var i = f.querySelector('input'); if (i) i.focus({ preventScroll: true }); }, 50);
   }
 
   /* ── building and opening the panel ── */
   function build() {
     panel = h('section', 'mesk-panel'); panel.id = 'mesk-panel'; panel.hidden = true;
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-labelledby', 'mesk-t'); panel.setAttribute('aria-describedby', 'mesk-s');
-    var hd = h('div', 'mesk-hd'), tt = h('div');
+    var hd = h('div', 'mesk-hd'), tt = h('div'), idn = h('div', 'mesk-id'), av = h('span', 'mesk-av'); av.innerHTML = AVATAR;
     var title = h('h2', '', 'MESK'); title.id = 'mesk-t';
     var sub = h('p', '', 'Ask about Gova’s work and background'); sub.id = 'mesk-s';
-    tt.appendChild(title); tt.appendChild(sub);
+    tt.appendChild(title); tt.appendChild(sub); idn.appendChild(av); idn.appendChild(tt);
     var x = h('button', 'mesk-x'); x.type = 'button'; x.setAttribute('aria-label', 'Close chat'); x.innerHTML = CLOSE;
     x.addEventListener('click', function () { close(true); });
-    hd.appendChild(tt); hd.appendChild(x);
+    hd.appendChild(idn); hd.appendChild(x);
     log = h('div', 'mesk-log'); log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite'); log.setAttribute('aria-label', 'Conversation with MESK');
-    chipsEl = h('div', 'mesk-chips');
-    var form = h('form', 'mesk-form'); form.setAttribute('role', 'search');
-    input = h('input', 'mesk-in'); input.type = 'text'; input.maxLength = 300; input.autocomplete = 'off'; input.placeholder = 'Ask MESK anything'; input.setAttribute('aria-label', 'Your question');
-    input.addEventListener('input', function () { if (input.value.trim() && !typedOnce) { typedOnce = true; chipsEl.textContent = ''; } });
+    var form = h('form', 'mesk-form'), box = h('div', 'mesk-box');
+    input = h('textarea', 'mesk-in'); input.rows = 1; input.maxLength = 300; input.autocomplete = 'off'; input.placeholder = 'Ask about Gova…'; input.setAttribute('aria-label', 'Your question');
+    function fit() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 112) + 'px'; box.classList.toggle('has-text', !!input.value.trim()); }
+    fitInput = fit;
+    input.addEventListener('input', function () { if (input.value.trim() && !typedOnce) { typedOnce = true; clearSugg(); } fit(); });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
     input.addEventListener('focus', function () { host.look(input); }); input.addEventListener('blur', function () { host.look(null); });
     sendBtn = h('button', 'mesk-send'); sendBtn.type = 'submit'; sendBtn.setAttribute('aria-label', 'Send'); sendBtn.innerHTML = ARROW;
-    form.appendChild(input); form.appendChild(sendBtn);
+    box.appendChild(input); box.appendChild(sendBtn); form.appendChild(box);
     form.addEventListener('submit', function (e) { e.preventDefault(); if (input.value.trim()) typedOnce = true; ask(input.value); });
     var note = h('p', 'mesk-note'); note.innerHTML = 'MESK answers only from what is on this site. Nothing you type is stored. <a href="/privacy/">Privacy</a>';
-    panel.appendChild(hd); panel.appendChild(log); panel.appendChild(chipsEl); panel.appendChild(form); panel.appendChild(note);
+    panel.appendChild(hd); panel.appendChild(log); panel.appendChild(form); panel.appendChild(note);
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(true); } });
     d.body.appendChild(panel);
   }
   function intro() {
     if (introShown) return; introShown = true;
     busy = true; typing(true);
-    setTimeout(function () { typing(false); bubble(kb.intro, 'bot'); chips(kb.chips); busy = false; host.state('excited', 800); host.bounce('hover'); }, host.reduce() ? 80 : 450);
+    setTimeout(function () { typing(false); bubble(kb.intro, 'bot').classList.add('mesk-b--lead'); chips(kb.chips, 'start'); busy = false; host.state('excited', 800); host.bounce('hover'); }, host.reduce() ? 80 : 450);
   }
   function open(fromKeyboard) {
     panel.hidden = false; host.opened(true);

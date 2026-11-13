@@ -116,7 +116,7 @@
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: v.name, email: v.email, message: v.message, page: location.pathname, website: String(data.get('website') || ''), t: openedAt })
+      body: JSON.stringify({ name: v.name, email: v.email, message: v.message, page: location.pathname, source: 'contact', website: String(data.get('website') || ''), t: openedAt })
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (body) { return { ok: res.ok, body: body }; });
     }).then(function (r) {

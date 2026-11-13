@@ -151,7 +151,7 @@
       var bad = v.name.length < 2 ? 'name' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email) ? 'email' : v.message.length < 10 ? 'message' : '';
       if (bad) { err.hidden = false; err.textContent = bad === 'name' ? 'Please add your name.' : bad === 'email' ? 'That email doesn’t look right.' : 'Please write a little more, at least a sentence.'; f.elements[bad].focus(); return; }
       err.hidden = true; btn.disabled = true; btn.textContent = 'Sending…';
-      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: v.name, email: v.email, message: v.message, page: location.pathname, website: String(fd.get('website') || ''), t: opened }) })
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: v.name, email: v.email, message: v.message, page: location.pathname, source: 'chat', website: String(fd.get('website') || ''), t: opened }) })
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (b) { return { ok: res.ok, b: b }; }); })
         .then(function (r) {
           if (r.ok && r.b.ok) { f.remove(); formShown = false; bubble('Sent. Gova replies within a day.' + (r.b.confirmed !== false ? ' A copy is on its way to ' + v.email + '.' : ''), 'bot'); chips(kb.chips.slice(0, 4), 'row'); host.state('excited', 900); host.bounce('hover'); return; }

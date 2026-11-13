@@ -1,0 +1,100 @@
+/* MESK: the floating portfolio mascot and its chat panel. Loaded by mesk.js after the page has finished loading. */
+
+/* ── the mascot ── */
+.mesk { position: fixed; z-index: 55; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); width: 76px; height: 82px; padding: 0; margin: 0; border: 0; border-radius: 22px; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.mesk:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
+.mesk-fx { display: block; width: 100%; height: 100%; }
+.mesk-svg { display: block; width: 100%; height: 100%; overflow: visible; animation: mesk-float 6s ease-in-out infinite; }
+@keyframes mesk-float { 50% { transform: translateY(-2.5px); } }
+
+.mesk-body { transform-box: view-box; transform-origin: 300px 640px; transform: rotate(calc(var(--lx, 0) * 2.5deg)) translateX(calc(var(--lx, 0) * 5px)); }
+.mesk-eyes { transform: translate(calc(var(--lx, 0) * 20px), calc(var(--ly, 0) * 20px)); }
+.mesk-eye { transform-box: fill-box; transform-origin: center; transition: transform 0.14s ease-out; }
+
+/* the character has no pupils and no mouth: every expression is the shape of the two eyes */
+.mesk.is-blink .mesk-eye { transform: scaleY(0.08); transition-duration: 0.08s; }
+.mesk.is-curious .mesk-eye { transform: scale(1.04, 0.62); }
+.mesk.is-curious .mesk-body { transform: rotate(calc(var(--lx, 0) * 2.5deg + 4deg)) translateX(calc(var(--lx, 0) * 5px)); }
+.mesk.is-excited .mesk-eye { transform: scale(1.14, 1.1); }
+.mesk.is-surprised .mesk-eye { transform: scale(1.24, 1.3); }
+.mesk.is-sleeping .mesk-eye { transform: scaleY(0.07); transition-duration: 0.7s; }
+.mesk.is-sleeping .mesk-eyes { transform: none; }
+
+.mesk-mouth { transform: translate(calc(var(--lx, 0) * 12px), calc(var(--ly, 0) * 7px)); }
+.mesk-m { opacity: 0; transition: opacity 0.14s; }
+.mesk-m-smile { opacity: 1; }
+.mesk.is-curious .mesk-m-smile, .mesk.is-excited .mesk-m-smile, .mesk.is-surprised .mesk-m-smile, .mesk.is-sleeping .mesk-m-smile { opacity: 0; }
+.mesk.is-curious .mesk-m-smirk { opacity: 1; }
+.mesk.is-excited .mesk-m-grin { opacity: 1; }
+.mesk.is-excited .mesk-m-smirk, .mesk.is-surprised .mesk-m-smirk { opacity: 0; }
+.mesk.is-surprised .mesk-m-o { opacity: 1; }
+.mesk.is-sleeping .mesk-m-rest { opacity: 1; }
+.mesk.is-sleeping .mesk-mouth { transform: none; }
+
+.mesk-zz { opacity: 0; transition: opacity 0.4s; }
+.mesk.is-sleeping .mesk-zz { opacity: 1; }
+.mesk-zz text { transform-box: fill-box; transform-origin: center; }
+.mesk.is-sleeping .mesk-zz text { animation: mesk-zz 3.2s ease-in-out infinite; }
+.mesk.is-sleeping .mesk-zz text:nth-child(2) { animation-delay: 0.8s; }
+.mesk.is-sleeping .mesk-zz text:nth-child(3) { animation-delay: 1.6s; }
+@keyframes mesk-zz { 0% { transform: translate(-6px, 22px) scale(0.6); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(14px, -26px) scale(1.05); opacity: 0; } }
+.mesk.is-sleeping .mesk-svg { animation-duration: 9s; }
+
+/* ── the chat panel ── */
+.mesk-panel { position: fixed; z-index: 55; right: max(16px, env(safe-area-inset-right)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 92px); display: flex; flex-direction: column; width: min(24rem, calc(100vw - 2rem)); max-height: min(36rem, calc(100dvh - 9rem)); background: #fff; color: #111; border: 1px solid #e8e8e8; border-radius: 18px; box-shadow: 0 18px 48px rgb(0 0 0 / 0.14); overflow: hidden; transform-origin: bottom right; animation: mesk-in 0.22s ease-out; font-family: inherit; }
+.mesk-panel[hidden] { display: none; }
+@keyframes mesk-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+.mesk-hd { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 0.9rem 0.85rem 1.1rem; border-bottom: 1px solid #eee; }
+.mesk-hd h2 { margin: 0; font-size: 1rem; font-weight: 500; letter-spacing: -0.01em; }
+.mesk-hd p { margin: 0.1rem 0 0; color: #666; font-size: 0.8125rem; }
+.mesk-x { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid #e8e8e8; border-radius: 50%; background: #fff; color: #111; cursor: pointer; }
+.mesk-x:hover { background: #111; color: #fff; border-color: #111; }
+.mesk-x svg, .mesk-send svg, .mesk-link svg { width: 1.1rem; height: 1.1rem; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mesk-log { flex: 1 1 auto; min-height: 8rem; overflow-y: auto; overscroll-behavior: contain; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; scroll-behavior: smooth; }
+.mesk-b { max-width: 90%; padding: 0.65rem 0.9rem; border-radius: 16px; font-size: 0.9375rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.mesk-b--bot { align-self: flex-start; background: #f3f3f3; border-bottom-left-radius: 6px; }
+.mesk-b--me { align-self: flex-end; background: #111; color: #fff; border-bottom-right-radius: 6px; }
+.mesk-links, .mesk-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.mesk-link, .mesk-chip { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.25rem; padding: 0.35rem 0.8rem; border: 1px solid #d9d9d9; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 0.875rem; text-decoration: none; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.mesk-link:hover, .mesk-chip:hover { background: #111; color: #fff; border-color: #111; }
+.mesk-link:focus-visible, .mesk-chip:focus-visible, .mesk-x:focus-visible, .mesk-send:focus-visible, .mesk-in:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.mesk-chips { padding: 0 1rem 0.75rem; }
+.mesk-typing { align-self: flex-start; display: inline-flex; gap: 4px; padding: 0.8rem 0.9rem; border-radius: 16px; border-bottom-left-radius: 6px; background: #f3f3f3; }
+.mesk-typing i { width: 6px; height: 6px; border-radius: 50%; background: #8c8c8c; animation: mesk-dot 1s ease-in-out infinite; }
+.mesk-typing i:nth-child(2) { animation-delay: 0.15s; } .mesk-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes mesk-dot { 40% { opacity: 0.25; transform: translateY(-2px); } }
+.mesk-form { display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid #eee; }
+.mesk-in { flex: 1; min-width: 0; height: 2.75rem; padding: 0 0.9rem; border: 1px solid #d9d9d9; border-radius: 12px; background: #fff; color: #111; font: inherit; font-size: 1rem; }
+.mesk-send { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: #111; color: #fff; cursor: pointer; }
+.mesk-send:disabled { opacity: 0.4; cursor: default; }
+.mesk-note { margin: 0; padding: 0 1rem 0.7rem; color: #8c8c8c; font-size: 0.75rem; }
+.mesk-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* the message form that appears inside the chat */
+.mesk-msg { align-self: stretch; display: grid; gap: 0.6rem; padding: 0.9rem; border: 1px solid #e3e3e3; border-radius: 14px; background: #fafafa; }
+.mesk-msg label { display: grid; gap: 0.25rem; color: #666; font-size: 0.8125rem; }
+.mesk-msg input, .mesk-msg textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #d9d9d9; border-radius: 10px; background: #fff; color: #111; font: inherit; font-size: 1rem; }
+.mesk-msg textarea { min-height: 5rem; resize: vertical; }
+.mesk-msg .mesk-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.mesk-msg button { min-height: 2.75rem; border: 0; border-radius: 999px; background: #111; color: #fff; font: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer; }
+.mesk-msg button:disabled { opacity: 0.5; cursor: default; }
+.mesk-msg .mesk-err { margin: 0; color: #c50000; font-size: 0.8125rem; }
+
+/* phones: the panel spans the width above the mascot; the cookie notice moves the mascot up while it is on screen */
+@media (max-width: 40rem) {
+  .mesk { width: 64px; height: 70px; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+  .mesk-panel { left: 12px; right: 12px; width: auto; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 80px); max-height: calc(100dvh - 7.5rem); }
+  html:has(.consent) .mesk { bottom: calc(13.5rem + env(safe-area-inset-bottom)); }
+  html:has(.consent) .mesk-panel { bottom: calc(13.5rem + env(safe-area-inset-bottom) + 80px); max-height: calc(100dvh - 19.5rem - env(safe-area-inset-bottom)); }
+}
+@media (pointer: coarse) { .mesk-link, .mesk-chip { min-height: 2.75rem; } }
+
+/* out of the way of the contact popup, the full-screen menu and print */
+html.cm-open .mesk, html.cm-open .mesk-panel { visibility: hidden; }
+@media print { .mesk, .mesk-panel { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mesk-svg, .mesk.is-sleeping .mesk-zz text, .mesk-typing i, .mesk-panel { animation: none; }
+  .mesk-eye, .mesk-zz, .mesk-link, .mesk-chip { transition: none; }
+  .mesk-log { scroll-behavior: auto; }
+}

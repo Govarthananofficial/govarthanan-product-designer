@@ -230,7 +230,28 @@
   function intro() {
     if (introShown) return; introShown = true;
     busy = true; typing(true);
-    setTimeout(function () { typing(false); bubble(kb.intro, 'bot').classList.add('mesk-b--lead'); chips(kb.chips, 'start'); busy = false; host.state('excited', 800); host.bounce('hover'); }, host.reduce() ? 80 : 450);
+    var pg = pageProject(), calm = host.reduce();
+    if (pg) {
+      /* on a project's own page the chat opens with a short summary of Gova's work on it */
+      setTimeout(function () {
+        typing(false); bubble('Hi, I’m MESK. You’re on the ' + pg.name + ' page, so here’s the short version.', 'bot').classList.add('mesk-b--lead');
+        typing(true, 'Reading the case study…');
+        setTimeout(function () {
+          typing(false); bubble(pg.brief, 'bot'); links(pg.l);
+          chips(['What else has Gova built?', 'How does he work?', 'Is he open to work?', 'How do I contact him?'], 'start');
+          lastAns = { a: pg.brief, l: pg.l }; busy = false; host.state('excited', 800); host.bounce('hover');
+        }, calm ? 80 : 1100);
+      }, calm ? 80 : 450);
+      return;
+    }
+    setTimeout(function () { typing(false); bubble(kb.intro, 'bot').classList.add('mesk-b--lead'); chips(kb.chips, 'start'); busy = false; host.state('excited', 800); host.bounce('hover'); }, calm ? 80 : 450);
+  }
+  /* the project this page is about, if it is one of the case-study pages */
+  function pageProject() {
+    var m = (w.location.pathname || '').match(/^\/work\/([a-z0-9-]+)\/?/);
+    if (!m || !kb) return null;
+    for (var i = 0; i < kb.intents.length; i++) { if (kb.intents[i].slug === m[1] && kb.intents[i].brief) return kb.intents[i]; }
+    return null;
   }
   function open(fromKeyboard) {
     panel.hidden = false; host.opened(true);

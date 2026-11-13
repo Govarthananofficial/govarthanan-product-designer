@@ -49,14 +49,16 @@
     });
     wrap.appendChild(box); log.appendChild(wrap); scrollDown();
   }
-  function typing(on) {
+  function typing(on, label) {
     var t = log.querySelector('.mesk-typing');
-    if (on && !t) { t = h('div', 'mesk-typing'); t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(t); scrollDown(); }
+    if (on && !t) { t = h('div', 'mesk-typing'); t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<span class="mesk-spin"></span><span class="mesk-think"></span>'; log.appendChild(t); }
+    if (on && t) { t.querySelector('.mesk-think').textContent = label || 'Thinking…'; scrollDown(); }
     if (!on && t) t.remove();
   }
   function reply(ans) {
-    busy = true; typing(true); host.state('curious', 700);
-    var wait = host.reduce() ? 120 : 380 + Math.min(500, (ans.a || '').length * 2);
+    busy = true; typing(true, 'Thinking…'); host.state('curious', 2200);
+    var calm = host.reduce(), wait = calm ? 250 : 1750 + Math.min(450, (ans.a || '').length * 1.5);
+    if (!calm) { setTimeout(function () { if (busy) typing(true, 'Searching the site…'); }, 600); setTimeout(function () { if (busy) typing(true, 'Finding the answer…'); }, 1200); }
     setTimeout(function () {
       typing(false);
       if (ans.a) bubble(ans.a, 'bot');
@@ -180,7 +182,7 @@
     input = h('textarea', 'mesk-in'); input.rows = 1; input.maxLength = 300; input.autocomplete = 'off'; input.placeholder = 'Ask about Gova…'; input.setAttribute('aria-label', 'Your question');
     function fit() { input.style.height = '52px'; input.style.height = Math.max(52, Math.min(input.scrollHeight, 120)) + 'px'; box.classList.toggle('has-text', !!input.value.trim()); }
     fitInput = fit;
-    input.addEventListener('input', function () { if (input.value.trim() && !typedOnce) { typedOnce = true; clearSugg(); } fit(); });
+    input.addEventListener('input', fit);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
     input.addEventListener('focus', function () { host.look(input); }); input.addEventListener('blur', function () { host.look(null); });
     sendBtn = h('button', 'mesk-send'); sendBtn.type = 'submit'; sendBtn.setAttribute('aria-label', 'Send'); sendBtn.innerHTML = ARROW;

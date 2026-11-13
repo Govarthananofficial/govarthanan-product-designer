@@ -178,7 +178,7 @@
     log = h('div', 'mesk-log'); log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite'); log.setAttribute('aria-label', 'Conversation with MESK');
     var form = h('form', 'mesk-form'), box = h('div', 'mesk-box');
     input = h('textarea', 'mesk-in'); input.rows = 1; input.maxLength = 300; input.autocomplete = 'off'; input.placeholder = 'Ask about Gova…'; input.setAttribute('aria-label', 'Your question');
-    function fit() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 112) + 'px'; box.classList.toggle('has-text', !!input.value.trim()); }
+    function fit() { input.style.height = '52px'; input.style.height = Math.max(52, Math.min(input.scrollHeight, 120)) + 'px'; box.classList.toggle('has-text', !!input.value.trim()); }
     fitInput = fit;
     input.addEventListener('input', function () { if (input.value.trim() && !typedOnce) { typedOnce = true; clearSugg(); } fit(); });
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });

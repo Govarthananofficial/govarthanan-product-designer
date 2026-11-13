@@ -22,69 +22,77 @@ const VIA = { chat: 'MESK chat', contact: 'Contact popup' };
 
 const allowedOrigin = origin => ORIGINS.some(o => (o instanceof RegExp ? o.test(origin) : o === origin));
 
-/* ── the two emails: light, never a black background. White page, a soft grey header, ink text. No dark-mode overrides. ── */
+/* ── the two emails: a black header with white text, a white body with black text, black buttons with white text, white icons on black circles.
+   Light only: no dark-mode styles, so the body is never turned black on a phone in dark mode. ── */
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
-const INK = '#111111', MID = '#666666', SOFT = '#777777', LINE = '#e8e8e8', PAPER = '#f6f6f4';
+const INK = '#111111', MID = '#666666', SOFT = '#777777', LINE = '#e8e8e8', PAPER = '#f6f6f4', HEAD = '#0b0b0b';
+const IMG = SITE + '/images/email/';
+
+const ic = (name, size) => '<img src="' + IMG + name + '.png" width="' + size + '" height="' + size + '" alt="" style="display:block;margin:0 auto;border:0;outline:none;width:' + size + 'px;height:' + size + 'px;">';
+/* a white icon on a black circle */
+const badge = (name, size, inner) => '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="' + size + '" height="' + size + '" align="center" valign="middle" bgcolor="' + INK + '" style="width:' + size + 'px;height:' + size + 'px;background:' + INK + ';border-radius:50%;">' + ic(name, inner) + '</td></tr></table>';
 
 const label = t => '<p style="margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:' + SOFT + ';">' + t + '</p>';
 const field = (k, v) => '<tr><td width="84" valign="top" style="padding:3px 12px 3px 0;font-size:14px;color:' + MID + ';">' + k + '</td><td valign="top" style="padding:3px 0;font-size:14px;color:' + INK + ';word-break:break-word;">' + v + '</td></tr>';
 const block = (inner, top, bottom) => '<tr><td class="pad" style="padding:' + top + 'px 32px ' + bottom + 'px;font-family:' + FONT + ';">' + inner + '</td></tr>';
-/* the answer button is an outline, not a filled black pill */
-const button = (href, text) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="border:1.5px solid ' + INK + ';border-radius:999px;background:#ffffff;">' +
-  '<a href="' + href + '" style="display:block;padding:14px 24px;font-size:16px;font-weight:600;line-height:1.2;color:' + INK + ';text-decoration:none;border-radius:999px;">' + text + '</a></td></tr></table>';
+/* a black button with white text */
+const button = (href, text) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="' + INK + '" style="background:' + INK + ';border-radius:999px;">' +
+  '<a href="' + href + '" style="display:block;padding:16px 24px;font-size:16px;font-weight:600;line-height:1.2;color:#ffffff;text-decoration:none;border-radius:999px;">' + text + '</a></td></tr></table>';
 
 function shell(title, preheader, header, rows) {
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><title>' + esc(title) + '</title>' +
-    '<style>:root{color-scheme:light only}@media (max-width:480px){.pad{padding-left:20px !important;padding-right:20px !important}.h1{font-size:28px !important}}</style></head>' +
-    '<body style="margin:0;padding:0;background:#ffffff;">' +
+    '<style>:root{color-scheme:light only}@media (max-width:480px){.pad{padding-left:20px !important;padding-right:20px !important}.h1{font-size:30px !important}}</style></head>' +
+    '<body style="margin:0;padding:0;background:#f3f3f3;">' +
     '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;mso-hide:all;">' + esc(preheader) + '</div>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="background:#ffffff;"><tr><td align="center" style="padding:24px 12px;">' +
-    '<table role="presentation" width="560" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="width:100%;max-width:560px;background:#ffffff;border:1px solid ' + LINE + ';border-radius:16px;overflow:hidden;font-family:' + FONT + ';">' +
-    '<tr><td class="pad" bgcolor="' + PAPER + '" style="background:' + PAPER + ';padding:28px 32px 28px;border-bottom:1px solid ' + LINE + ';font-family:' + FONT + ';">' + header + '</td></tr>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f3f3f3" style="background:#f3f3f3;"><tr><td align="center" style="padding:24px 12px;">' +
+    '<table role="presentation" width="560" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="width:100%;max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;font-family:' + FONT + ';">' +
+    '<tr><td class="pad" bgcolor="' + HEAD + '" style="background:' + HEAD + ';padding:28px 32px 30px;font-family:' + FONT + ';">' + header + '</td></tr>' +
     rows + '</table></td></tr></table></body></html>';
 }
-const pill = t => '<p style="margin:0 0 16px;"><span style="display:inline-block;padding:5px 13px;border:1px solid #d6d6d2;border-radius:999px;background:#ffffff;font-size:13px;color:' + MID + ';">' + t + '</span></p>';
-const brandLine = '<p style="margin:0 0 22px;font-size:13px;letter-spacing:0.02em;color:' + SOFT + ';">Govarthanan Selvaganessane &nbsp;·&nbsp; Product Designer</p>';
+const pill = (t, icon) => '<p style="margin:0 0 16px;"><span style="display:inline-block;padding:5px 13px 5px 11px;border:1px solid #4a4944;border-radius:999px;font-size:13px;color:#d8d5cc;">' +
+  (icon ? '<img src="' + IMG + icon + '.png" width="14" height="14" alt="" style="display:inline-block;vertical-align:-2px;margin-right:7px;border:0;">' : '') + t + '</span></p>';
+const brandLine = '<p style="margin:0 0 24px;font-size:13px;letter-spacing:0.02em;color:#a9a69d;">Govarthanan Selvaganessane &nbsp;·&nbsp; Product Designer</p>';
 
-/* The visitor's confirmation: a clean, light, text-forward note. No images, no buttons, no row of icons or links: a designed marketing-style email gets filed under
-   Promotions by Gmail and then the person never sees it. This one reads like a note from a person, which is what it is. */
+/* The visitor's confirmation: did it work (the black header), what exactly was sent, what happens next (white icons on black circles) and one black button. */
 function visitorEmail(name, email, message, when) {
   const first = oneLine(name).split(' ')[0];
-  const small = t => '<p style="margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:' + SOFT + ';">' + t + '</p>';
-  const step = (n, t) => '<p style="margin:0 0 10px;font-size:16px;line-height:1.55;color:#222222;"><span style="display:inline-block;width:26px;font-weight:700;color:' + INK + ';">' + n + '</span>' + t + '</p>';
-  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><title>Got your message</title><style>:root{color-scheme:light only}</style></head>' +
-    '<body style="margin:0;padding:0;background:#ffffff;">' +
-    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">Your message is in. I reply within a day, straight to this address.</div>' +
-    '<div style="max-width:540px;margin:0 auto;padding:36px 22px 40px;font-family:' + FONT + ';color:' + INK + ';">' +
-      '<p style="margin:0 0 30px;font-size:13px;letter-spacing:0.02em;color:' + SOFT + ';">Govarthanan Selvaganessane &nbsp;·&nbsp; Product Designer</p>' +
-      '<h1 style="margin:0 0 12px;font-size:34px;line-height:1.08;font-weight:700;letter-spacing:-0.035em;color:' + INK + ';">Got it, ' + esc(first) + '.</h1>' +
-      '<p style="margin:0 0 32px;font-size:17px;line-height:1.55;color:#444444;">Your message is in. I reply within a day, straight to this address.</p>' +
-      small('What you sent &nbsp;·&nbsp; ' + esc(when) + ' IST') +
-      '<div style="margin:0 0 32px;padding:16px 18px;background:' + PAPER + ';border-left:3px solid ' + INK + ';border-radius:4px 12px 12px 4px;font-size:16px;line-height:1.6;color:#222222;white-space:pre-wrap;word-break:break-word;">' + esc(message) + '</div>' +
-      small('What happens next') +
-      step('1', 'I read it and reply within a day.') +
-      step('2', 'We talk if it fits: a short call, or by email, whichever suits you.') +
-      step('3', 'Want to talk sooner? <a href="' + CALENDLY + '" style="color:' + INK + ';font-weight:600;">Book a call</a>.') +
-      '<div style="margin:30px 0 0;padding-top:20px;border-top:1px solid ' + LINE + ';font-size:14px;line-height:1.6;color:' + MID + ';">Govarthanan Selvaganessane<br>Product Designer, Chennai<br><a href="' + SITE + '" style="color:' + MID + ';">' + SITE.replace('https://', '') + '</a></div>' +
-      '<p style="margin:22px 0 0;font-size:12px;line-height:1.55;color:#8c8c8c;">You are getting this because you sent a message on ' + SITE.replace('https://', '') + '. It is automatic; the reply will come from me. Not you? Ignore it. Nothing else will be sent.</p>' +
-    '</div></body></html>';
+  const step = (icon, title, line, last) =>
+    '<tr><td width="56" valign="top" style="padding:0 0 ' + (last ? 0 : 18) + 'px;">' + badge(icon, 40, 20) + '</td>' +
+    '<td valign="top" style="padding:1px 0 ' + (last ? 0 : 18) + 'px;"><p style="margin:0;font-size:15px;font-weight:700;line-height:1.3;color:' + INK + ';">' + title + '</p>' +
+    '<p style="margin:3px 0 0;font-size:14px;line-height:1.5;color:' + MID + ';">' + line + '</p></td></tr>';
+  const header = brandLine + pill('Message received', 'check-white') +
+    '<h1 class="h1" style="margin:0 0 10px;font-size:38px;line-height:1.05;font-weight:700;letter-spacing:-0.035em;color:#ffffff;">Got it, ' + esc(first) + '.</h1>' +
+    '<p style="margin:0;font-size:16px;line-height:1.5;color:#c8c5bc;">Your message is in. I reply within a day, straight to this address.</p>';
+  const rows =
+    block(label('What you sent &nbsp;·&nbsp; ' + esc(when) + ' IST') +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + PAPER + ';border:1px solid ' + LINE + ';border-radius:12px;"><tr><td style="padding:16px 18px;">' +
+        '<p style="margin:0;font-size:16px;line-height:1.6;color:#222222;white-space:pre-wrap;word-break:break-word;">' + esc(message) + '</p></td></tr></table>', 30, 6) +
+    block(label('What happens next') + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
+      step('mail-white', 'I read it and reply', 'Within a day, straight to this address.') +
+      step('phone-white', 'We talk, if it fits', 'A short call, or by email. Whichever suits you.') +
+      step('check-white', 'We get to work', 'Then we start on what you are making.', true) + '</table>', 22, 6) +
+    block(button(CALENDLY, 'Book a call &nbsp;' + '<img src="' + IMG + 'calendar-white.png" width="16" height="16" alt="" style="display:inline-block;vertical-align:-3px;border:0;">') +
+      '<p style="margin:12px 0 0;text-align:center;font-size:14px;line-height:1.5;color:' + MID + ';">Or just reply to this email.</p>', 20, 6) +
+    block('<div style="border-top:1px solid ' + LINE + ';font-size:0;line-height:0;">&nbsp;</div>' +
+      '<p style="margin:16px 0 0;font-size:14px;line-height:1.6;color:' + INK + ';">Govarthanan Selvaganessane<br><span style="color:' + MID + ';">Product Designer, Chennai</span><br><a href="' + SITE + '" style="color:' + MID + ';">' + SITE.replace('https://', '') + '</a></p>' +
+      '<p style="margin:16px 0 0;font-size:12px;line-height:1.55;color:#8c8c8c;">You are getting this because you sent a message on ' + SITE.replace('https://', '') + '. It is automatic; the reply will come from me. Not you? Ignore it. Nothing else will be sent.</p>', 14, 28);
   const text = 'Got it, ' + first + '.\n\nYour message is in. I reply within a day, straight to this address.\n\n' +
     'WHAT YOU SENT (' + when + ' IST)\n' + message + '\n\n' +
-    'WHAT HAPPENS NEXT\n1. I read it and reply within a day.\n2. We talk if it fits: a short call, or by email, whichever suits you.\n3. Want to talk sooner? Book a call: ' + CALENDLY + '\n\n' +
+    'WHAT HAPPENS NEXT\n1. I read it and reply. Within a day, straight to this address.\n2. We talk, if it fits. A short call, or by email. Whichever suits you.\n3. We get to work. Then we start on what you are making.\n\n' +
+    'Book a call: ' + CALENDLY + '\nOr just reply to this email.\n\n' +
     'Govarthanan Selvaganessane\nProduct Designer, Chennai\n' + SITE + '\n\n' +
     'You are getting this because you sent a message on ' + SITE.replace('https://', '') + '. It is automatic; the reply will come from me. Not you? Ignore it. Nothing else will be sent.\n';
-  return { subject: 'Got your message, ' + first, html, text };
+  return { subject: 'Got your message, ' + first, html: shell('Got your message', 'Your message is in. I reply within a day, straight to this address.', header, rows), text };
 }
 
 /* The message that reaches Govarthanan: who, from where, what they wrote, and one button to answer. */
 function ownerEmail(name, email, message, from, when, via) {
   const first = oneLine(name).split(' ')[0];
   const how = VIA[via] || VIA.contact, pg = pageName(from);
-  const header = brandLine + pill('&#9993;&nbsp; New message &nbsp;·&nbsp; ' + esc(how)) +
-    '<h1 class="h1" style="margin:0 0 10px;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-0.025em;color:' + INK + ';">' + esc(name) + '</h1>' +
-    '<p style="margin:0;font-size:16px;line-height:1.5;color:' + MID + ';">' + esc(how) + ' &nbsp;·&nbsp; ' + esc(pg) + ' &nbsp;·&nbsp; ' + esc(when) + ' IST</p>';
+  const header = brandLine + pill('New message &nbsp;·&nbsp; ' + esc(how), 'mail-white') +
+    '<h1 class="h1" style="margin:0 0 10px;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-0.025em;color:#ffffff;">' + esc(name) + '</h1>' +
+    '<p style="margin:0;font-size:16px;line-height:1.5;color:#c8c5bc;">' + esc(how) + ' &nbsp;·&nbsp; ' + esc(pg) + ' &nbsp;·&nbsp; ' + esc(when) + ' IST</p>';
   const reply = 'mailto:' + encodeURIComponent(email).replace(/%40/g, '@') + '?subject=' + encodeURIComponent('Re: your message') + '&body=' + encodeURIComponent('Hi ' + first + ',\n\n');
   const rows =
     block(label('Their message') +

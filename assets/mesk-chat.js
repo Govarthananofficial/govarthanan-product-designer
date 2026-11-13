@@ -6,7 +6,7 @@
   var d = document, w = window;
   var ENDPOINT = '/.netlify/functions/send-email';
   var MAIL = 'govarthananselvaganessane@gmail.com';
-  var kb = null, host = null, panel, log, chipsEl, input, sendBtn, introShown = false, busy = false, formShown = false;
+  var kb = null, host = null, panel, log, chipsEl, input, sendBtn, introShown = false, busy = false, formShown = false, typedOnce = false;
 
   /* ── small helpers ── */
   function h(tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
@@ -33,6 +33,7 @@
   }
   function chips(list) {
     chipsEl.textContent = '';
+    if (typedOnce) return;           /* they are typing their own questions now, so no more suggestions */
     (list || []).slice(0, 4).forEach(function (q) {
       var b = h('button', 'mesk-chip', q); b.type = 'button';
       b.addEventListener('click', function () { ask(q); });
@@ -159,10 +160,11 @@
     chipsEl = h('div', 'mesk-chips');
     var form = h('form', 'mesk-form'); form.setAttribute('role', 'search');
     input = h('input', 'mesk-in'); input.type = 'text'; input.maxLength = 300; input.autocomplete = 'off'; input.placeholder = 'Ask MESK anything'; input.setAttribute('aria-label', 'Your question');
+    input.addEventListener('input', function () { if (input.value.trim() && !typedOnce) { typedOnce = true; chipsEl.textContent = ''; } });
     input.addEventListener('focus', function () { host.look(input); }); input.addEventListener('blur', function () { host.look(null); });
     sendBtn = h('button', 'mesk-send'); sendBtn.type = 'submit'; sendBtn.setAttribute('aria-label', 'Send'); sendBtn.innerHTML = ARROW;
     form.appendChild(input); form.appendChild(sendBtn);
-    form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); if (input.value.trim()) typedOnce = true; ask(input.value); });
     var note = h('p', 'mesk-note'); note.innerHTML = 'MESK answers only from what is on this site. Nothing you type is stored. <a href="/privacy/">Privacy</a>';
     panel.appendChild(hd); panel.appendChild(log); panel.appendChild(chipsEl); panel.appendChild(form); panel.appendChild(note);
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(true); } });

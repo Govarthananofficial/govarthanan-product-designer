@@ -59,6 +59,7 @@
 .mesk-link:hover, .mesk-chip:hover { background: #111; color: #fff; border-color: #111; }
 .mesk-link:focus-visible, .mesk-chip:focus-visible, .mesk-x:focus-visible, .mesk-send:focus-visible, .mesk-in:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
 .mesk-chips { padding: 0 1rem 0.75rem; }
+.mesk-chips:empty { display: none; }
 .mesk-typing { align-self: flex-start; display: inline-flex; gap: 4px; padding: 0.8rem 0.9rem; border-radius: 16px; border-bottom-left-radius: 6px; background: #f3f3f3; }
 .mesk-typing i { width: 6px; height: 6px; border-radius: 50%; background: #8c8c8c; animation: mesk-dot 1s ease-in-out infinite; }
 .mesk-typing i:nth-child(2) { animation-delay: 0.15s; } .mesk-typing i:nth-child(3) { animation-delay: 0.3s; }
@@ -88,6 +89,16 @@
   html:has(.consent) .mesk-panel { bottom: calc(13.5rem + env(safe-area-inset-bottom) + 80px); max-height: calc(100dvh - 19.5rem - env(safe-area-inset-bottom)); }
 }
 @media (pointer: coarse) { .mesk-link, .mesk-chip { min-height: 2.75rem; } }
+
+/* Netlify's "Powered by" badge sits in the bottom right corner (64px tall, free plan). The character and its panel rise above it. */
+html:has(#nl-badge-frame) .mesk { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px); }
+html:has(#nl-badge-frame) .mesk-panel { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px + 92px); max-height: min(36rem, calc(100dvh - 12.5rem)); }
+@media (max-width: 40rem) {
+  html:has(#nl-badge-frame) .mesk { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 62px); }
+  html:has(#nl-badge-frame) .mesk-panel { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 62px + 80px); max-height: calc(100dvh - 7.5rem - 62px); }
+  html:has(.consent):has(#nl-badge-frame) .mesk { bottom: calc(13.5rem + env(safe-area-inset-bottom)); }
+  html:has(.consent):has(#nl-badge-frame) .mesk-panel { bottom: calc(13.5rem + env(safe-area-inset-bottom) + 80px); max-height: calc(100dvh - 19.5rem - env(safe-area-inset-bottom)); }
+}
 
 /* out of the way of the contact popup, the full-screen menu and print */
 html.cm-open .mesk, html.cm-open .mesk-panel { visibility: hidden; }

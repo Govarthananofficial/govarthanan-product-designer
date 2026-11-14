@@ -85,13 +85,13 @@ What I designed: 604 CSS animations, one class name each, with a written motion 
 Result: 1,850+ organic npm downloads. Zero paid marketing.
 
 ### FrameStack PDF (Own product · Figma plugin)
-Type: Figma plugin. Status: Live in Figma Community · version 4.
+Type: Figma plugin. Status: Live in Figma Community · 7 releases since May 2026.
 Page: https://govarthanan.salkomdesignstudio.com/work/framestack-pdf/
 Link: https://www.figma.com/community/plugin/1638543298157640831/framestack-pdf
 Problem: Exporting many Figma frames into one PDF meant choosing page size, compression and padding every single time, and wondering whether the text would survive.
 My role: I designed the plugin and developed its interface, and published it to Figma Community. For the logic I used AI.
 What I designed: A plugin that reads the shape of your pages and picks the page size, quality and file-size limit for you. A4-shaped pages become a job-application PDF under 2 MB. The text stays selectable and in reading order, links keep working, and a cover page, page numbers and a password are optional.
-Result: 49 users on Figma Community.
+Result: 49 users and 7 releases since May 2026.
 
 ### UXORA (Own product · In development)
 Type: Flutter app. Status: In development.

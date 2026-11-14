@@ -206,6 +206,7 @@
   /* ── building and opening the panel ── */
   function build() {
     panel = h('section', 'mesk-panel'); panel.id = 'mesk-panel'; panel.hidden = true;
+    panel.setAttribute('data-lenis-prevent', '');   /* the page’s smooth scroll must leave the chat alone, so the mouse wheel scrolls the conversation */
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-labelledby', 'mesk-t'); panel.setAttribute('aria-describedby', 'mesk-s');
     var hd = h('div', 'mesk-hd'), tt = h('div'), idn = h('div', 'mesk-id'), av = h('span', 'mesk-av'); av.innerHTML = AVATAR;
     var title = h('h2', '', 'MESK'); title.id = 'mesk-t';

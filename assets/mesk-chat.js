@@ -139,6 +139,9 @@
     if (ask && dom && !(best && bs >= 6)) return dom;
     if (ask && tool && !(best && bs >= 6)) return tool;
     if (best && bs >= 3) return best;
+    /* a one-word question ("experience", "skills") only has one clue, so one clue is enough */
+    var core = n.replace(STOP, " ").trim().split(/\s+/).filter(Boolean);
+    if (best && bs >= 1.5 && core.length === 1 && !dom && !tool) return best;
     if (dom) return dom;
     if (tool) return tool;
 

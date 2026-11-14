@@ -208,5 +208,8 @@
     };
     if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200);
   }
-  if (d.readyState === 'complete') start(); else w.addEventListener('load', start);
+  /* the analytics scripts (after a visitor accepts cookies) can hold the page's load event back for many seconds on a slow phone, so wait for it for no longer than 3 seconds */
+  var started = false;
+  function once() { if (started) return; started = true; start(); }
+  if (d.readyState === 'complete') once(); else { w.addEventListener('load', once); setTimeout(once, 3000); }
 })();

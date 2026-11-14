@@ -28,7 +28,7 @@ I like good design. I like working products even more. When something doesn’t 
 - Product design: Why before what. I start with who is stuck and why. Then come the user flows, wireframes and a clickable prototype for dashboards, web apps and mobile apps.
 - UI design: Pretty is the bonus. High-fidelity Figma screens that survive being built, responsive from phone to desktop.
 - Design systems: Decide once, reuse often. Reusable components and motion rules that design and development both work from.
-- Going live: Figma is where it starts. I take designs into HTML, CSS and JavaScript, with Angular templates, Flutter UI widgets and GSAP for motion, so what you approved is what ships.
+- Going live: Figma is where it starts. I take designs into HTML, CSS and JavaScript, and build the front end in Angular and Flutter with GSAP for motion. I use AI for the deeper logic, so what you approved is what ships.
 
 ## Experience
 ### Product Designer, SolvEdge Inc.
@@ -47,7 +47,7 @@ Mar 2024 – Jul 2026. Chennai · Trainee, then Junior, then UI/UX Designer.
 - Designed the live DigiGold digital-gold savings app, where the interface has to earn trust before anyone puts money in.
 - Designed e-commerce platforms for jewellery and retail brands: Pothys, GRT Jewellers, Lalitha Jewellery, AVR and Mangal & Mangal.
 - Worked with the clients, collaborating with jewellery owners and managers.
-- Worked beside developers on Flutter, Angular, Bootstrap and GSAP builds, which is where I learned that a design isn’t finished until it can be built.
+- Built the Angular and Flutter front end of client projects, with Bootstrap and GSAP, beside developers, and delivered them, which is where I learned that a design isn’t finished until it can be built.
 - Mentored 6+ developers on UI-related work.
 
 ### Product Designer, Salkom Design Studio
@@ -112,7 +112,7 @@ What I designed: A five-page website (Home, About, Team, Careers and Contact) wi
 - Product thinking and UX: How I work out what to build. UX research, user flows, information architecture and usability testing, so the design starts from the problem and not from the layout.
 - Interface and visual design: How it looks and holds together. UI design, responsive design, mobile app UI and design systems, in Figma, with Illustrator and Photoshop for graphics.
 - Prototyping and interaction: How it behaves. Wireframing, prototyping, interaction design and motion design, so people can click through the idea before anyone builds it.
-- Frontend implementation: How it goes live. HTML, CSS and JavaScript (basic), Bootstrap, jQuery, GSAP for motion, Angular (templates), Flutter (UI widgets) and WordPress.
+- Frontend implementation: How it goes live. HTML, CSS and JavaScript (basic), Bootstrap, jQuery, GSAP for motion, an Angular front end, a Flutter front end and WordPress. I use AI for the deeper logic, and I still deliver the work.
 - Tools and technologies: Figma, Illustrator, Photoshop, Notion, Git, GitHub, Google Play Console, npm, Netlify and Claude Code.
 
 ## Education

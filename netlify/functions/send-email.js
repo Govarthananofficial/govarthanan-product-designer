@@ -138,9 +138,10 @@ exports.handler = async function (event) {
   const from = pathOf(body.page);
   const via = body.source === 'chat' ? 'chat' : 'contact';
 
-  if (name.length < 2) return reply(400, { error: 'Add your name.', field: 'name' });
+  const chars = s => (s.match(/[\p{L}\p{N}\p{M}]/gu) || []).length;   // spaces, dots and symbols alone are not an answer
+  if (name.length < 2 || chars(name) < 2) return reply(400, { error: 'Add your name.', field: 'name' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply(400, { error: 'That email address does not look right.', field: 'email' });
-  if (message.length < 10) return reply(400, { error: 'Add a few words about what you are making.', field: 'message' });
+  if (message.length < 10 || chars(message) < 5) return reply(400, { error: 'Add a few words about what you are making.', field: 'message' });
 
   const key = process.env.RESEND_API_KEY;
   if (!key) { console.error('RESEND_API_KEY is not set.'); return reply(500, { error: 'The form is not set up yet.' }); }

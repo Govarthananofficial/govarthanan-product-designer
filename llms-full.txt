@@ -100,6 +100,14 @@ Problem: People learning UX need realistic scenarios to practise on.
 My role: Own product. Product design, with the build directed using AI.
 What I designed: A tool that uses AI to generate UX practice scenarios. Payments run through Razorpay in test mode.
 
+### Neethi Law Firm (Client project · Website)
+Type: Website. Status: Client work, Salkom Design Studio.
+Page: https://govarthanan.salkomdesignstudio.com/work/neethi-law-firm/
+Link: https://neethi-law-firm.netlify.app/
+Problem: Neethi Law Firm is a Chennai firm of advocates in Nandambakkam, acting for individuals, families and businesses. Its website had to explain twelve practice areas in plain words and let a visitor ask for a consultation.
+My role: Design and development, through Salkom Design Studio.
+What I designed: A one-page website with twelve practice areas, a practice docket you can filter by type of matter, a three-step guide to how an engagement begins, the office location with directions, and an enquiry form.
+
 ## Skills
 - Product thinking and UX: How I work out what to build. UX research, user flows, information architecture and usability testing, so the design starts from the problem and not from the layout.
 - Interface and visual design: How it looks and holds together. UI design, responsive design, mobile app UI and design systems, in Figma, with Illustrator and Photoshop for graphics.

@@ -89,13 +89,15 @@
     var p = $('#cm-' + key + '-e'), input = $('#cm-' + key);
     if (!p) return; p.hidden = true; p.textContent = ''; input.removeAttribute('aria-invalid');
   }
+  /* spaces, dots and symbols alone are not an answer: count only letters and digits */
+  function chars(s) { var m = s.match(/[\p{L}\p{N}\p{M}]/gu); return m ? m.length : 0; }
   function check(v) {
     var bad = null;
     function fail(key, text) { showError(key, text); if (!bad) bad = key; }
     ['name', 'email', 'message'].forEach(clearError);
-    if (v.name.length < 2) fail('name', 'Add your name.');
+    if (v.name.length < 2 || chars(v.name) < 2) fail('name', 'Add your name.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) fail('email', 'That email address does not look right.');
-    if (v.message.length < 10) fail('message', 'Add a few words about what you are making.');
+    if (v.message.length < 10 || chars(v.message) < 5) fail('message', 'Add a few words about what you are making.');
     return bad;
   }
   function setBusy(on) {
@@ -107,7 +109,7 @@
   function onSubmit(e) {
     e.preventDefault();
     var data = new FormData(form);
-    var v = { name: String(data.get('name') || '').trim(), email: String(data.get('email') || '').trim(), message: String(data.get('message') || '').trim() };
+    var v = { name: String(data.get('name') || '').replace(/\s+/g, ' ').trim(), email: String(data.get('email') || '').trim(), message: String(data.get('message') || '').trim() };
     statusEl.textContent = '';
     var bad = check(v);
     if (bad) { $('#cm-' + bad).focus(); return; }

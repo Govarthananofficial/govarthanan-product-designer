@@ -62,7 +62,7 @@ Type: Android app. Status: Live on Google Play.
 Page: https://govarthanan.salkomdesignstudio.com/work/unbond/
 Link: https://play.google.com/store/apps/details?id=com.salkom.unbond
 Problem: People serving an employment bond had nowhere of their own to track days left, exit documents and salary growth, so I built it.
-My role: Product design, Flutter UI and Play Store publishing. I directed AI-assisted backend development (Firebase Auth, Supabase) to a stack I specified.
+My role: I designed the app and developed its Flutter interface, and published it to Google Play. For the logic (sign-in, the database and purchase checks) I used AI, to a stack I specified.
 What I designed: A bond countdown, a milestone track and an exit-document checklist, plus a salary and hike calculator and resignation tools.
 Result: Live on Google Play. 12 monthly active devices, a 5.0 average rating and ₹150 in revenue from the paid upgrade, with no marketing (Play Console, 28 days to 10 Nov 2026).
 
@@ -71,7 +71,7 @@ Type: Brand and campaign. Status: Client work, Salkom Design Studio.
 Page: https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/
 Link: https://theauraeliteevents.com/
 Problem: A brand-new event needed an identity, an audience and ticket sales on a short runway: River Rumble Blast, a New Year’s Eve event in Pondicherry, with none of it in place.
-My role: Project lead and creative direction, through Salkom Design Studio. I led a three-person team and managed the client.
+My role: Project lead and creative direction, through Salkom Design Studio. I led a three-person team, managed the client, and designed and developed the event website, using AI for the logic.
 What I designed: The event identity, the campaign creatives and the event website, with the campaign run across Instagram, WhatsApp, Meta ads and BookMyShow.
 Result: 1,200+ tickets sold, 200+ of them in the final week, with 2.3M+ total ad reach across five states.
 
@@ -80,8 +80,8 @@ Type: Open-source library. Status: Live on npm.
 Page: https://govarthanan.salkomdesignstudio.com/work/sds-motion-forge/
 Link: https://www.npmjs.com/package/@salkomdesignstudio/sds-motion-forge
 Problem: I kept needing the same CSS animations on different projects, and kept writing them again.
-My role: Design, build and publishing, solo. Open source.
-What I designed: 600+ CSS animations for React, Tailwind and Web Components, released through CI/CD with a zero-breaking-change policy.
+My role: I designed and developed it, solo, as open source. For the logic I used AI.
+What I designed: 604 CSS animations, one class name each, with a written motion spec, design tokens, per-category bundles and packages for Tailwind, React, Angular and Web Components. Every release has to pass automated checks for compatibility, reduced motion, size and visual changes.
 Result: 1,850+ organic npm downloads. Zero paid marketing.
 
 ### FrameStack PDF (Own product · Figma plugin)
@@ -89,24 +89,24 @@ Type: Figma plugin. Status: Live in Figma Community · next version in developme
 Page: https://govarthanan.salkomdesignstudio.com/work/framestack-pdf/
 Link: https://www.figma.com/community/plugin/1638543298157640831/framestack-pdf
 Problem: Exporting many Figma frames into one PDF meant choosing page size, compression and padding every single time.
-My role: Product design, plugin UI and UI implementation. Published to Figma Community.
-What I designed: Outcome-based export presets (Client Deck, Email Ready) that set page size, compression and padding together, plus a cover page, export history and saved settings.
+My role: I designed the plugin and developed its interface, and published it to Figma Community. For the logic I used AI.
+What I designed: Outcome-based export presets (Client Deck, Email Ready) that set page size, compression and padding together, plus a cover page, export history and saved settings. The PDF keeps selectable text and working links.
 Result: 35 users and four releases in 28 days.
 
 ### UXORA (Own product · In development)
-Type: Web app. Status: In development.
+Type: Flutter app. Status: In development.
 Page: https://govarthanan.salkomdesignstudio.com/work/uxora/
 Problem: People learning UX need realistic scenarios to practise on.
-My role: Own product. Product design, with the build directed using AI.
-What I designed: A tool that uses AI to generate UX practice scenarios. Payments run through Razorpay in test mode.
+My role: Own product. I designed it and developed the screens. For the logic (scenario generation, scoring, payments and the database rules) I used AI.
+What I designed: A Flutter app that gives you a realistic product scenario each day, asks you to choose and explain your reasoning, then has AI score the reasoning and give feedback. Progress feeds a skill map, 28-day cycles, streaks and a certification. Payments run through Razorpay in test mode.
 
 ### Neethi Law Firm (Client project · Website)
 Type: Website. Status: Client work, Salkom Design Studio.
 Page: https://govarthanan.salkomdesignstudio.com/work/neethi-law-firm/
 Link: https://neethi-law-firm.netlify.app/
 Problem: Neethi Law Firm is a Chennai firm of advocates in Nandambakkam, acting for individuals, families and businesses. Its website had to explain twelve practice areas in plain words and let a visitor ask for a consultation.
-My role: Design and development, through Salkom Design Studio.
-What I designed: A one-page website with twelve practice areas, a practice docket you can filter by type of matter, a three-step guide to how an engagement begins, the office location with directions, and an enquiry form.
+My role: I designed and developed the website, through Salkom Design Studio. For the logic I used AI.
+What I designed: A five-page website (Home, About, Team, Careers and Contact) with twelve practice areas, a practice docket that filters by type of matter, a consultation pop-up, and an enquiry form with plain-language checks.
 
 ## Skills
 - Product thinking and UX: How I work out what to build. UX research, user flows, information architecture and usability testing, so the design starts from the problem and not from the layout.

@@ -45,7 +45,7 @@
     '<path class="mesk-m mesk-m-smirk" d="M270 450Q304 458 340 430" fill="none" stroke-width="14"/>' +
     '<path class="mesk-m mesk-m-rest" d="M276 452Q302 462 328 452" fill="none" stroke-width="11"/>' +
     '</g>' +
-    '<g class="mesk-zz" fill="#fff" stroke="#111" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-family="Geist, system-ui, sans-serif" font-weight="700"><text x="548" y="176" font-size="96">z</text><text x="590" y="96" font-size="70">z</text><text x="628" y="36" font-size="50">z</text></g>' +
+    '<g class="mesk-zz" fill="#fff" stroke="#111" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-family="Manrope, system-ui, sans-serif" font-weight="700"><text x="548" y="176" font-size="96">z</text><text x="590" y="96" font-size="70">z</text><text x="628" y="36" font-size="50">z</text></g>' +
     '</g></svg>';
 
   /* ── small helpers ── */

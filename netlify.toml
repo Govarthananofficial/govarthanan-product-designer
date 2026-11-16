@@ -27,6 +27,13 @@
   to = "/work/"
   status = 301
 
+# The resume was renamed: the old address goes to the new file (permanent redirect)
+[[redirects]]
+  from = "/Govarthanan-Selvaganessane-Resume.pdf"
+  to = "/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf"
+  status = 301
+  force = true
+
 # The home page also answers at /index.html: send it to the one address; /favicon.ico serves the site icon
 [[redirects]]
   from = "/index.html"

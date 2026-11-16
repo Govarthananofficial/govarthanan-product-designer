@@ -191,7 +191,7 @@
     if (!bar || !nav) return;
     var ICON = function (n) { return '<svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-' + n + '"></use></svg>'; };
     var items = [].map.call(nav.querySelectorAll("a"), function (a) { return { label: a.textContent.trim(), href: a.getAttribute("href"), current: a.hasAttribute("aria-current") }; });
-    items.push({ label: "Resume", href: "/Govarthanan-Selvaganessane-Resume.pdf", blank: true });
+    items.push({ label: "Resume", href: "/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf", blank: true });
     var btn = d.createElement("button");
     btn.type = "button"; btn.className = "menu-btn"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "menu");
     btn.innerHTML = ICON("menu-fill") + '<span class="sr">Menu</span>';

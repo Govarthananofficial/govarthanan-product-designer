@@ -24,7 +24,7 @@
     var box = h('div', 'mesk-links');
     list.forEach(function (l) {
       if (!safeUrl(l[1])) return;
-      var ext = /^https:/.test(l[1]);
+      var ext = /^https:/.test(l[1]) || /.pdf$/i.test(l[1]);
       var a = h('a', 'mesk-link'); a.href = l[1]; a.appendChild(d.createTextNode(l[0]));
       if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; var sr = h('span', 'sr', ' (opens in a new tab)'); a.appendChild(sr); }
       a.insertAdjacentHTML('beforeend', ext ? UP : ARROW);

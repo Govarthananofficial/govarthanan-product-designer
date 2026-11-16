@@ -255,3 +255,40 @@
     if (window.ResizeObserver) new ResizeObserver(set).observe(top);
   })();
 })();
+
+/* Mouse effects: light on buttons, main buttons that lean toward the cursor, a slight tilt on the case-study
+   picture. Only for a real mouse, the movement parts never under reduced motion, and the site works the same without it. */
+(function () {
+  'use strict';
+  var mm = window.matchMedia;
+  if (!mm || !mm('(hover: hover) and (pointer: fine)').matches) return;
+  var d = document, still = mm('(prefers-reduced-motion: reduce)').matches, raf = 0, last = null;
+  var mags = [].slice.call(d.querySelectorAll('.hero-cta .btn, .pg-cta .btn, .contact .btn'));
+  var tilt = d.querySelector('.cs-art .art'), tiltImg = tilt && tilt.querySelector('img');
+  function clamp(v) { return Math.max(-6, Math.min(6, v)); }
+  function rest() {
+    mags.forEach(function (m) { if (m.style.translate) m.style.translate = ''; });
+    if (tiltImg) { tiltImg.style.removeProperty('--rx'); tiltImg.style.removeProperty('--ry'); tiltImg.style.removeProperty('--sc'); }
+  }
+  function frame() {
+    raf = 0; var e = last; if (!e) return;
+    var t = e.target, b = t && t.closest ? t.closest('.btn') : null;
+    if (b) { var r = b.getBoundingClientRect(); b.style.setProperty('--x', (e.clientX - r.left) + 'px'); b.style.setProperty('--y', (e.clientY - r.top) + 'px'); }
+    if (still) return;
+    mags.forEach(function (m) {
+      var q = m.getBoundingClientRect(), dx = e.clientX - (q.left + q.width / 2), dy = e.clientY - (q.top + q.height / 2);
+      if (Math.abs(dx) < q.width / 2 + 60 && Math.abs(dy) < q.height / 2 + 60) m.style.translate = clamp(dx * 0.2) + 'px ' + clamp(dy * 0.3) + 'px';
+      else if (m.style.translate) m.style.translate = '';
+    });
+    if (tiltImg) {
+      var p = tilt.getBoundingClientRect();
+      if (e.clientX >= p.left && e.clientX <= p.right && e.clientY >= p.top && e.clientY <= p.bottom) {
+        tiltImg.style.setProperty('--ry', (((e.clientX - p.left) / p.width - 0.5) * 8).toFixed(2) + 'deg');
+        tiltImg.style.setProperty('--rx', ((0.5 - (e.clientY - p.top) / p.height) * 6).toFixed(2) + 'deg');
+        tiltImg.style.setProperty('--sc', '1.06');
+      } else { tiltImg.style.removeProperty('--rx'); tiltImg.style.removeProperty('--ry'); tiltImg.style.removeProperty('--sc'); }
+    }
+  }
+  d.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; last = e; if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
+  d.documentElement.addEventListener('pointerleave', rest);
+})();

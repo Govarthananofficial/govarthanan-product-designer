@@ -112,7 +112,7 @@ What I designed: A five-page website (Home, About, Team, Careers and Contact) wi
 - Product thinking and UX: How I work out what to build. UX research, user flows, information architecture and usability testing, so the design starts from the problem and not from the layout.
 - Interface and visual design: How it looks and holds together. UI design, responsive design, mobile app UI and design systems, in Figma, with Illustrator and Photoshop for graphics.
 - Prototyping and interaction: How it behaves. Wireframing, prototyping, interaction design and motion design, so people can click through the idea before anyone builds it.
-- Frontend implementation: How it goes live. HTML, CSS and JavaScript (basic), Bootstrap, jQuery, GSAP for motion, an Angular front end (components, routing, modules and the CLI, not only the screens), a Flutter front end and WordPress (front end only). I use AI for the deeper logic, and I still deliver the work.
+- Frontend implementation: How it goes live. HTML, CSS and JavaScript (basic), Bootstrap, jQuery, GSAP for motion, an Angular front end (components, routing, modules and the CLI, not only the screens), React (the UNBOND admin dashboard), a Flutter front end and WordPress (front end only). I use AI for the deeper logic, and I still deliver the work.
 - Going live and SEO: How it reaches people. SEO meta tags on the sites I build, buying and connecting the domain, and putting the site live by deploying over FTP to a server or on Netlify.
 - Tools and technologies: Figma, Illustrator, Photoshop, Notion, Git, GitHub, Google Play Console, npm, Netlify, FTP and Claude Code.
 

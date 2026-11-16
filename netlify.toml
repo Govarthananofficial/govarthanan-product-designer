@@ -34,6 +34,24 @@
   status = 301
   force = true
 
+# The site publishes the whole folder, so keep the code and notes that are not part of the website from being downloaded.
+# (The contact function still runs at /.netlify/functions/send-email; only its source file is hidden.)
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/src/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
 # Security basics on every page
 [[headers]]
   for = "/*"
@@ -41,7 +59,33 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+
+# Content Security Policy. Only the scripts on this site, its one inline start-up script (by hash), Google Tag Manager and Clarity
+# (loaded only after a visitor accepts), and the 3D viewer are allowed. Styles allow inline because the pages set sizes with style attributes.
+# The pages are listed separately (no overlap) so each gets exactly one policy.
+# The home page alone adds 'unsafe-eval' because the 3D viewer's own code needs it; every other page has no eval.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-4CXsYjYvDMyRVVfE1a54PqPlmipFLhQFQ12DQPq52HA=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.spline.design; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://prod.spline.design https://cdn.spline.design; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+[[headers]]
+  for = "/about/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4CXsYjYvDMyRVVfE1a54PqPlmipFLhQFQ12DQPq52HA=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.spline.design; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://prod.spline.design https://cdn.spline.design; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+[[headers]]
+  for = "/work/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4CXsYjYvDMyRVVfE1a54PqPlmipFLhQFQ12DQPq52HA=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.spline.design; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://prod.spline.design https://cdn.spline.design; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+[[headers]]
+  for = "/privacy/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4CXsYjYvDMyRVVfE1a54PqPlmipFLhQFQ12DQPq52HA=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.spline.design; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://prod.spline.design https://cdn.spline.design; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+[[headers]]
+  for = "/404.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4CXsYjYvDMyRVVfE1a54PqPlmipFLhQFQ12DQPq52HA=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.spline.design; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://prod.spline.design https://cdn.spline.design; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
 
 # Versioned files never change, so browsers may keep them for a year
 [[headers]]

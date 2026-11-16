@@ -9,6 +9,24 @@ const CALENDLY = 'https://calendly.com/salkomdesignstudio';
 
 const ORIGINS = [SITE, /^https:\/\/([a-z0-9-]+--)?govarthanan-ui-ux-designer\.netlify\.app$/, /^http:\/\/localhost(:\d+)?$/];
 const MIN_FORM_MS = 2500;                                   // a person cannot fill the form faster than this
+const MAX_FORM_AGE_MS = 6 * 60 * 60 * 1000;                 // a form opened more than six hours ago, or in the future, is not a real visit
+const MAX_BODY = 20000;                                     // characters; the form never needs more than a few thousand
+
+/* Best-effort limits, kept in memory (they reset when Netlify starts a fresh instance, so a rate-limit rule in the Netlify dashboard is the strong backstop).
+   Per visitor address: 5 messages in 10 minutes. All visitors: 60 an hour. Per recipient: one confirmation email every 30 minutes,
+   so the form can never be used to flood a stranger's inbox. */
+const crypto = require('crypto');
+const hits = new Map();
+const tooMany = (key, limit, windowMs) => {
+  const now = Date.now(), list = (hits.get(key) || []).filter(t => now - t < windowMs);
+  if (list.length >= limit) { hits.set(key, list); return true; }
+  list.push(now); hits.set(key, list);
+  if (hits.size > 5000) hits.clear();
+  return false;
+};
+const visitorIp = event => { const h = event.headers || {}; return h['x-nf-client-connection-ip'] || h['client-ip'] || String(h['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown'; };
+const fingerprint = ip => crypto.createHash('sha256').update(ip).digest('hex').slice(0, 10);   // short code for the logs, not the address itself
+const warn = (type, extra) => console.warn('[security] ' + type + ' ' + JSON.stringify(extra || {}));   // suspicious activity shows up in the Netlify function log
 
 const reply = (status, body) => ({ statusCode: status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, body: JSON.stringify(body) });
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -122,15 +140,21 @@ async function send(key, mail) {
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') return reply(405, { error: 'Method not allowed.' });
 
+  const ip = visitorIp(event), fp = fingerprint(ip);
+  if (String(event.body || '').length > MAX_BODY) { warn('body-too-large', { ip: fp }); return reply(413, { error: 'That message is too long.' }); }
+
   const origin = (event.headers && (event.headers.origin || event.headers.Origin)) || '';
-  if (!allowedOrigin(origin)) return reply(403, { error: 'Not allowed from here.' });
+  if (!allowedOrigin(origin)) { warn('origin-blocked', { ip: fp, origin: String(origin).slice(0, 80) }); return reply(403, { error: 'Not allowed from here.' }); }
+
+  if (tooMany('ip:' + ip, 5, 10 * 60 * 1000) || tooMany('all', 60, 60 * 60 * 1000)) { warn('rate-limited', { ip: fp }); return reply(429, { error: 'Too many messages just now. Please try again in a little while.' }); }
 
   let body;
-  try { body = JSON.parse(event.body || '{}'); } catch (e) { return reply(400, { error: 'The request was not valid.' }); }
+  try { body = JSON.parse(event.body || '{}'); } catch (e) { warn('bad-json', { ip: fp }); return reply(400, { error: 'The request was not valid.' }); }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) { warn('bad-body', { ip: fp }); return reply(400, { error: 'The request was not valid.' }); }
 
-  // Bots: a filled hidden field, or a form submitted faster than a person can write. Answer as if it worked, send nothing.
-  const opened = Number(body.t);
-  if (body.website || !opened || Date.now() - opened < MIN_FORM_MS) return reply(200, { ok: true, confirmed: true });
+  // Bots: a filled hidden field, or a form submitted faster than a person can write (or with an impossible timestamp). Answer as if it worked, send nothing.
+  const opened = Number(body.t), age = Date.now() - opened;
+  if (body.website || !opened || age < MIN_FORM_MS || age > MAX_FORM_AGE_MS) { warn('bot-suspected', { ip: fp, honeypot: !!body.website, ageMs: opened ? age : null }); return reply(200, { ok: true, confirmed: true }); }
 
   const name = oneLine(body.name).slice(0, 100);
   const email = oneLine(body.email).toLowerCase().slice(0, 200);
@@ -151,6 +175,7 @@ exports.handler = async function (event) {
   try {
     const toMe = await send(key, Object.assign({ to: [OWNER], reply_to: email }, ownerEmail(name, email, message, from, when, via)));
     if (!toMe) return reply(502, { error: 'The message did not go through.' });
+    if (tooMany('to:' + email, 1, 30 * 60 * 1000)) { warn('confirmation-skipped', { ip: fp }); return reply(200, { ok: true, confirmed: false }); }   // your message still reached me; no second email to the same address
     const toThem = await send(key, Object.assign({ to: [email], reply_to: OWNER }, visitorEmail(name, email, message, when)));
     return reply(200, { ok: true, confirmed: toThem });
   } catch (err) {

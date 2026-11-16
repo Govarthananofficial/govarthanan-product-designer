@@ -191,7 +191,7 @@
     if (!bar || !nav) return;
     var ICON = function (n) { return '<svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-' + n + '"></use></svg>'; };
     var items = [].map.call(nav.querySelectorAll("a"), function (a) { return { label: a.textContent.trim(), href: a.getAttribute("href"), current: a.hasAttribute("aria-current") }; });
-    items.push({ label: "Resume", href: "/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf", blank: true });
+    items.push({ label: "Resume", href: "/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf", download: true });
     var btn = d.createElement("button");
     btn.type = "button"; btn.className = "menu-btn"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "menu");
     btn.innerHTML = ICON("menu-fill") + '<span class="sr">Menu</span>';
@@ -201,7 +201,7 @@
     var ov = d.createElement("div");
     ov.className = "menu"; ov.id = "menu"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Menu"); ov.inert = true;
     var linkHtml = items.map(function (it, i) {
-      return '<li><a href="' + it.href + '"' + (it.current ? ' aria-current="page"' : '') + (it.blank ? ' target="_blank" rel="noopener noreferrer"' : '') + ' style="--i:' + i + '">' + it.label + (it.blank ? '<span class="sr"> (PDF, opens in new tab)</span>' : '') + "</a></li>";
+      return '<li><a href="' + it.href + '"' + (it.current ? ' aria-current="page"' : '') + (it.download ? ' download="Govarthanan-Selvaganessane-Product-Designer-Resume.pdf"' : '') + ' style="--i:' + i + '">' + it.label + (it.download ? '<span class="sr"> (PDF download)</span>' : '') + "</a></li>";
     }).join("");
     ov.innerHTML = '<div class="menu-top"><span class="brand"><img class="fav" src="/images/favicon.png" width="28" height="28" alt="">Govarthanan</span><button type="button" class="menu-btn menu-close">' + ICON("close-fill") + '<span class="sr">Close</span></button></div>' +
       '<nav aria-label="Menu"><ul class="menu-links" role="list">' + linkHtml + "</ul></nav>" +

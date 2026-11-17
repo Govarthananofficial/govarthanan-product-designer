@@ -1106,3 +1106,16 @@ html[data-cur="field"] { cursor: text; }
 @media (prefers-reduced-motion: reduce) {
   .open-dot::after { animation: none; opacity: 0.22; transform: scale(2.2); }
 }
+
+/* a grid with one card keeps the same card width as the others instead of stretching across the page */
+.wk-grid.wk-grid--solo { grid-template-columns: minmax(0, 26rem); }
+@media (max-width: 35.99rem) { .wk-grid.wk-grid--solo { grid-template-columns: 1fr; } }
+
+/* case-study facts: Role, Type, Status and Links, plain text (no boxes), one under another on every screen and every case study */
+dl.meta { display: block; max-width: 46rem; margin: 2rem auto 0; text-align: left; }
+dl.meta > div { display: block; padding: 0; margin: 0 0 1.25rem; border: 0; border-radius: 0; background: none; white-space: normal; max-width: none; }
+dl.meta > div:last-child { margin-bottom: 0; }
+dl.meta dt { color: var(--mid); font-size: 0.8125rem; }
+dl.meta dd { margin: 0.2rem 0 0; font-size: 1rem; line-height: 1.45; }
+dl.meta .links-col { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+dl.meta .links-col .link { display: inline-flex; align-items: center; min-height: 2.75rem; white-space: normal; }

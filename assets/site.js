@@ -64,7 +64,7 @@
   /* marquee: duplicate once so the loop has no gap */
   [].forEach.call(d.querySelectorAll('[data-marquee]'), function (m) {
     if (reduce) return;
-    [].slice.call(m.children).forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); m.appendChild(k); });
+    [].slice.call(m.children).forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); if (k.tagName === 'A') k.tabIndex = -1; [].forEach.call(k.querySelectorAll('a,button'), function (a) { a.tabIndex = -1; }); m.appendChild(k); });
   });
 
   /* videos: only one plays at a time, and a video stops when it scrolls out of view */
@@ -165,23 +165,43 @@
     dot.className = "cur cur-dot"; ring.className = "cur cur-ring";
     dot.setAttribute("aria-hidden", "true"); ring.setAttribute("aria-hidden", "true");
     d.body.appendChild(ring); d.body.appendChild(dot);
-    var tx = -100, ty = -100, rx = -100, ry = -100, shown = false, grow = false;
+    var tx = -100, ty = -100, rx = -100, ry = -100, shown = false, tagText = "", cur = "";
+    var tag = d.createElement("div"); tag.className = "cur-tag"; tag.setAttribute("aria-hidden", "true"); d.body.appendChild(tag);
     d.addEventListener("pointermove", function (e) {
       tx = e.clientX; ty = e.clientY;
       if (!shown) { shown = true; rx = tx; ry = ty; root.classList.add("has-cursor"); dot.style.opacity = "1"; ring.style.opacity = "0.25"; }
-      var over = e.target.closest && e.target.closest("a, button, summary, [role=button]");
-      if (!!over !== grow) { grow = !!over; ring.classList.toggle("is-grow", grow); if (typeof kick === "function") kick(); }
+      /* what is under the cursor decides how it looks. The custom dot and ring are only for empty space and pictures.
+         Over buttons, links, text, form fields and strips the normal system cursor is used (buttons get their own light and wobble),
+         and links and strips add a small tag: Open, Mail, Call, Download, Drag. */
+      var t = e.target, st = "", label = "";
+      if (t.closest) {
+        if (t.closest("input, textarea, select, [contenteditable]")) st = "field";
+        else if (t.closest(".marq")) { st = "drag"; label = "Drag"; }
+        else if (t.closest(".btn, button, summary, [role=button]")) st = "btn";
+        else {
+          var a = t.closest("a[href]");
+          if (a) {
+            var h = a.getAttribute("href") || ""; st = "link";
+            label = /^mailto:/i.test(h) ? "Mail" : /^tel:/i.test(h) ? "Call" : (a.hasAttribute("download") || /[.]pdf$/i.test(h)) ? "Download" : a.target === "_blank" ? "Open \u2197" : "";
+          } else if (t.closest("p, li, h1, h2, h3, dd, dt, blockquote")) st = "text";
+        }
+      }
+      if (st !== cur) { cur = st; root.setAttribute("data-cur", st); root.classList.toggle("cur-off", st !== ""); }
+      if (label !== tagText) { tagText = label; if (label) tag.textContent = label; root.classList.toggle("cur-tag-on", !!label); }
     }, { passive: true });
     d.documentElement.addEventListener("pointerleave", function () { dot.style.opacity = "0"; ring.style.opacity = "0"; shown = false; root.classList.remove("has-cursor"); });
     var curRaf = 0;
     function follow() {
       rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
       dot.style.transform = "translate3d(" + tx + "px," + ty + "px,0) translate(-50%,-50%)";
-      ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0) translate(-50%,-50%) scale(" + (grow ? 1.5 : 1) + ")";
+      tag.style.transform = "translate3d(" + tx + "px," + ty + "px,0) translate(14px,14px)";
+      ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0) translate(-50%,-50%)";
       curRaf = (Math.abs(tx - rx) > 0.1 || Math.abs(ty - ry) > 0.1) ? requestAnimationFrame(follow) : 0;   /* stops when the ring has caught up */
     }
     function kick() { if (!curRaf) curRaf = requestAnimationFrame(follow); }
     d.addEventListener("pointermove", kick, { passive: true });
+    d.addEventListener("pointerdown", function () { ring.classList.add("is-press"); }, { passive: true });
+    window.addEventListener("pointerup", function () { ring.classList.remove("is-press"); }, { passive: true });
     kick();
   }
 
@@ -291,4 +311,32 @@
   }
   d.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; last = e; if (!raf) raf = requestAnimationFrame(frame); }, { passive: true });
   d.documentElement.addEventListener('pointerleave', rest);
+})();
+
+/* More interaction: buttons and cards squash a little when pressed and spring back.
+   Skipped under reduced motion. */
+(function () {
+  'use strict';
+  var d = document, w = window;
+  var calm = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !d.documentElement.animate) return;
+  var SPRING = 'cubic-bezier(.34,1.56,.64,1)';
+  var PRESS = '.btn, .tile-link';
+  d.addEventListener('pointerdown', function (e) {
+    var t = e.target.closest && e.target.closest(PRESS); if (!t) return;
+    var down = t.animate([{ scale: 1 }, { scale: 0.955 }], { duration: 120, fill: 'forwards', easing: 'ease-out' });
+    var up = function () {
+      w.removeEventListener('pointerup', up); w.removeEventListener('pointercancel', up);
+      down.cancel(); t.animate([{ scale: 0.955 }, { scale: 1.035 }, { scale: 1 }], { duration: 460, easing: SPRING });
+    };
+    w.addEventListener('pointerup', up); w.addEventListener('pointercancel', up);
+  }, { passive: true });
+
+  /* buttons wobble like jelly when the cursor arrives (the light that follows the cursor is set by the mouse block above) */
+  d.addEventListener('pointerover', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var b = e.target.closest && e.target.closest('.btn'); if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+    if (b.getAnimations().some(function (a) { return a.playState === 'running' && !a.transitionProperty && !a.animationName; })) return;   // a wobble or press already running (not the colour transition)
+    b.animate([{ scale: '1 1' }, { scale: '1.1 .9' }, { scale: '.92 1.08' }, { scale: '1.04 .97' }, { scale: '1 1' }], { duration: 650, easing: 'ease-out' });
+  }, { passive: true });
 })();

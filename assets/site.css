@@ -251,11 +251,6 @@ html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor summ
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1.5rem 1rem; max-width: 46rem; }
 .stats b { display: block; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
 .stats span { display: block; margin-top: 0.35rem; color: var(--mid); font-size: 0.9375rem; }
-.sw-row { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.75rem; max-width: 46rem; }
-.sw-row li { display: grid; gap: 0.15rem; }
-.sw-row i { display: block; height: 3.25rem; border-radius: 8px; border: 1px solid var(--line); }
-.sw-row b { font-weight: 500; font-size: 0.9375rem; }
-.sw-row span { color: var(--mid); font-size: 0.8125rem; }
 .gal { display: grid; gap: var(--pad); grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 40rem) { .gal--phones { grid-template-columns: repeat(3, 1fr); } .gal--two { grid-template-columns: repeat(2, 1fr); max-width: 34rem; } .gal--posters { max-width: 40rem; } }
 .gal figure img { width: 100%; height: auto; border-radius: var(--r); background: var(--tile); }
@@ -450,7 +445,6 @@ html.menu-open { overflow: hidden; }
 .wk { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--bg); }
 .wk-img { position: relative; overflow: hidden; aspect-ratio: 1280 / 550; background: var(--tile); }
 .wk-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-.wk-img--contain img { object-fit: contain; }
 .wk-b { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.85rem 0.95rem 1rem; flex: 1; }
 .wk-n { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.25; }
 .wk-t { margin: 0; font-size: 0.8125rem; line-height: 1.35; color: var(--mid); }
@@ -861,8 +855,6 @@ html { scroll-padding-top: 5.5rem; }
 /* Experience: the hand-written note hangs below the pinned label without adding to its height, so the label can stay pinned
    until the last job reaches it without leaving a big empty space under that job */
 @media (min-width: 48rem) { .stick > .notes { position: absolute; left: 0; right: 0; top: 100%; } }
-.exp-fig { margin: 1.5rem 0 0; }
-.exp-fig img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: var(--r); background: #2b2b2b; }
 /* case-study facts: the links sit on the same line as the other values (the tap area is kept with a hidden extension) */
 .meta .links-col { align-items: flex-start; }
 .meta .links-col .link { min-height: 0; position: relative; font-size: 0.9375rem; line-height: 1.5; }
@@ -1065,4 +1057,52 @@ html.cm-open .cur { opacity: 0 !important; }
   .tile-link .art::after { translate: 0 0; transition: opacity var(--t-fast); }
   .link:hover .ri, .link:focus-visible .ri { translate: 0 0; }
   .art { transition: none; }
+}
+
+/* More motion and interaction */
+:root { --spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* the live dot pulses outward, so "open to work" reads as live */
+.open-dot { position: relative; flex: none; }
+.open-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ink); animation: dot-ping 2.2s var(--ease) infinite; }
+@keyframes dot-ping { 0% { transform: scale(1); opacity: 0.5; } 75%, 100% { transform: scale(3.4); opacity: 0; } }
+
+/* the scrolling strips can be dragged: show it with the cursor */
+.marq { cursor: grab; touch-action: pan-y; }
+.marq.is-drag { cursor: grabbing; }
+.marq.is-drag, .marq.is-drag * { user-select: none; -webkit-user-select: none; }
+
+/* pictures fit on one screen. The first picture of each work page and the About photo are full-width banners, as tall as the
+   two pictures below them (about 85% of the room under the header); the rest are never taller than the window. */
+:root { --fit: min(82vh, calc(100vh - var(--hdr, 4.2rem) - 2.5rem)); --fit: min(82svh, calc(100svh - var(--hdr, 4.2rem) - 2.5rem)); --band: min(42rem, calc(var(--fit) * 0.85)); }
+.cs-art .art { --ar: 1.5; width: min(100%, calc(var(--fit) * var(--ar))); margin-inline: auto; }
+.cs-art .art--big, .about-photo .glitch { width: 100%; height: min(var(--band), 80vw); aspect-ratio: auto; }
+.cs-art .art--big img { width: 100%; height: 100%; object-fit: cover; }
+
+/* the cursor changes with what is under it: a Drag tag over the strips, the normal text cursor over form fields, a smaller ring while pressed */
+.cur-ring { transition: opacity 0.25s, width 0.25s var(--ease), height 0.25s var(--ease); }
+.cur-dot { transition: opacity 0.25s, width 0.2s var(--ease), height 0.2s var(--ease), border-radius 0.2s; }
+.cur-ring.is-press { width: 28px; height: 28px; }
+.cur-tag { position: fixed; left: 0; top: 0; z-index: 101; pointer-events: none; padding: 0.45rem 0.85rem; border-radius: 999px; background: #0b0b0b; color: #fff; font: 600 0.75rem/1 var(--font); letter-spacing: 0.02em; opacity: 0; transition: opacity 0.2s; will-change: transform; }
+html.cur-tag-on .cur-tag { opacity: 1; }
+html.cur-tag-on .cur-ring { opacity: 0 !important; }
+html.cur-off .cur { opacity: 0 !important; }
+html.cur-off { cursor: auto; }
+html.cur-off a, html.cur-off button, html.cur-off summary, html.cur-off [role="button"] { cursor: pointer; }
+html.cur-off .marq, html.cur-off .marq a { cursor: grab; }
+html.cur-off .marq.is-drag, html.cur-off .marq.is-drag * { cursor: grabbing; }
+html[data-cur="field"] { cursor: text; }
+
+/* hover: project cards on the Work page lift and their picture eases in */
+@media (hover: hover) {
+  .wk { transition: transform 0.4s var(--ease), border-color 0.2s; }
+  .wk:hover { transform: translateY(-3px); border-color: #b9b9b9; }
+  .wk-img img { transition: scale 0.5s var(--ease); }
+  .wk:hover .wk-img img { scale: 1.03; }
+  .wk-a .ri { transition: translate 0.25s var(--ease); }
+  .wk-a:hover .ri { translate: 2px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open-dot::after { animation: none; opacity: 0.22; transform: scale(2.2); }
 }

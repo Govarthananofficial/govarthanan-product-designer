@@ -1,12 +1,14 @@
 /* MESK chat: loaded the first time someone clicks the character.
    It answers from the facts in mesk-kb.json (which is built from the same content as the site), so it can only say what the portfolio says.
-   Nothing typed here is sent anywhere or stored, except a message the visitor chooses to leave, which goes through the same form as the Contact popup. */
+   Nothing typed here is sent anywhere. The conversation is kept in this browser tab only (sessionStorage) so it follows the visitor from page to page,
+   and it is gone when the tab closes. A message the visitor chooses to leave goes through the same form as the Contact popup. */
 (function () {
   'use strict';
   var d = document, w = window;
   var ENDPOINT = '/.netlify/functions/send-email';
   var MAIL = 'govarthananselvaganessane@gmail.com';
-  var lastAns = null, kb = null, host = null, panel, log, fitInput = function () {}, input, sendBtn, introShown = false, busy = false, formShown = false, typedOnce = false;
+  var lastAns = null, kb = null, host = null, panel, log, fitInput = function () {}, input, sendBtn, introShown = false, busy = false, formShown = false, typedOnce = false, restoring = false, newBtn = null,
+    KEY = 'mesk-chat', S = { v: 1, open: false, ev: [], chips: null, offer: false, typed: false, last: null, page: '', seen: {} };
 
   /* ── small helpers ── */
   function h(tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
@@ -18,7 +20,26 @@
   function scrollDown() { log.scrollTop = log.scrollHeight; }
 
   /* ── what the visitor sees ── */
-  function bubble(text, who) { var b = h('div', 'mesk-b mesk-b--' + who, text); log.appendChild(b); scrollDown(); return b; }
+  /* the conversation follows the visitor from page to page, in this browser tab only */
+  function save() {
+    if (restoring) return;
+    try { if (S.ev.length > 60) S.ev = S.ev.slice(-60); w.sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  }
+  function loadSaved() {
+    try {
+      var j = JSON.parse(w.sessionStorage.getItem(KEY) || 'null');
+      if (j && j.v === 1 && Array.isArray(j.ev)) { S = j; S.seen = S.seen || {}; typedOnce = !!S.typed; lastAns = S.last || null; return true; }
+    } catch (e) {}
+    return false;
+  }
+  function curPath() { var p = w.location.pathname || '/'; p = p.replace(/[.]html$/, '').replace(/index$/, ''); return p.slice(-1) === '/' ? p : p + '/'; }
+  function setLast(res) { lastAns = { a: res.a, l: res.l || [] }; S.last = lastAns; save(); }
+  function bubble(text, who, lead) {
+    var b = h('div', 'mesk-b mesk-b--' + who + (lead ? ' mesk-b--lead' : ''), text); log.appendChild(b);
+    if (!restoring) { S.ev.push({ k: 'b', w: who, t: text, lead: !!lead }); save(); }
+    if (who === 'me' && newBtn) newBtn.hidden = false;
+    scrollDown(); return b;
+  }
   function links(list) {
     if (!list || !list.length) return;
     var box = h('div', 'mesk-links');
@@ -31,13 +52,13 @@
       a.insertAdjacentHTML('beforeend', ext ? UP : ARROW);
       box.appendChild(a);
     });
-    log.appendChild(box); scrollDown();
+    log.appendChild(box); if (!restoring) { S.ev.push({ k: 'l', l: list }); save(); } scrollDown();
   }
   /* suggestions sit inside the conversation, not in a strip of their own: a "Try asking" grid at the start, small pills after an answer */
-  function clearSugg() { var e = log.querySelector('.mesk-sugg'); if (e) e.remove(); }
+  function clearSugg() { var e = log.querySelector('.mesk-sugg'); if (e) e.remove(); S.chips = null; save(); }
   function chips(list, mode) {
     clearSugg();
-    if (typedOnce || formShown || !list || !list.length) return;   /* they are typing their own questions, or filling in the form */
+    if (formShown || !list || !list.length) return;   /* not while the message form is open */
     var wrap = h('div', 'mesk-sugg mesk-sugg--' + (mode === 'start' ? 'grid' : 'row'));
     if (mode === 'start') wrap.appendChild(h('p', 'mesk-sugg-l', 'Start anywhere'));
     var box = h('div', 'mesk-sq-list');
@@ -48,13 +69,21 @@
       b.addEventListener('click', function () { ask(q); });
       box.appendChild(b);
     });
-    wrap.appendChild(box); log.appendChild(wrap); scrollDown();
+    wrap.appendChild(box); log.appendChild(wrap); S.chips = { list: list.slice(0, 4), mode: mode }; save(); scrollDown();
   }
   function typing(on, label) {
     var t = log.querySelector('.mesk-typing');
     if (on && !t) { t = h('div', 'mesk-typing'); t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<span class="mesk-spin"></span><span class="mesk-think"></span>'; log.appendChild(t); }
     if (on && t) { t.querySelector('.mesk-think').textContent = label || 'Thinking…'; scrollDown(); }
     if (!on && t) t.remove();
+  }
+  /* the buttons under an answer: more on this, two related questions, and a way to leave a message */
+  function moreChips(ans) {
+    var out = [];
+    if (ans.l && ans.l.length && ans.a) out.push('Tell me more');
+    (ans.c || kb.chips || []).forEach(function (q) { if (out.indexOf(q) < 0 && out.length < 3) out.push(q); });
+    if (!ans.open && !ans.form && !formShown && out.indexOf('Leave a message for Gova') < 0) out.push('Leave a message for Gova');
+    return out;
   }
   function reply(ans) {
     busy = true; typing(true, 'Thinking…'); host.state('curious', 2200);
@@ -65,7 +94,7 @@
       if (ans.a) bubble(ans.a, 'bot');
       links(ans.l);
       if (ans.open) showForm(); else if (ans.form) offerForm();
-      chips(ans.c || kb.chips.slice(0, 4), 'row');
+      chips(moreChips(ans), 'row');
       host.state('excited', 700); host.bounce('hover');
       busy = false;
     }, wait);
@@ -162,21 +191,22 @@
     if (!q || busy) return;
     clearSugg(); bubble(q, 'me'); input.value = ''; fitInput();
     if (/leave (him )?a message|message gova|contact form|send (him )?a message/i.test(q)) { reply({ a: 'Sure. Fill this in and it goes straight to Gova by email.', open: true, c: [] }); return; }
-    var res = answer(q); if (res && res.a && !res.form) lastAns = res; reply(res);
+    var res = answer(q); if (res && res.a && !res.form) setLast(res); reply(res);
   }
 
   /* a small button under the answer, instead of a form that pops open on its own */
   function offerForm() {
     if (formShown || log.querySelector('.mesk-offer')) return;
+    S.offer = true; save();
     var row = h('div', 'mesk-links'), b = h('button', 'mesk-link mesk-offer', 'Leave a message for Gova'); b.type = 'button';
     b.insertAdjacentHTML('beforeend', ARROW);
-    b.addEventListener('click', function () { row.remove(); showForm(); });
+    b.addEventListener('click', function () { row.remove(); S.offer = false; save(); showForm(); });
     row.appendChild(b); log.appendChild(row); scrollDown();
   }
 
   /* ── leaving a message: the same endpoint and checks as the Contact popup ── */
   function showForm() {
-    if (formShown) return; formShown = true; clearSugg();
+    if (formShown) return; formShown = true; S.offer = false; clearSugg();
     var f = h('form', 'mesk-msg'); f.noValidate = true;
     var opened = Date.now();
     f.innerHTML = '<label>Your name<input name="name" type="text" autocomplete="name" maxlength="100" required></label>' +
@@ -215,7 +245,10 @@
     tt.appendChild(title); tt.appendChild(sub); idn.appendChild(av); idn.appendChild(tt);
     var x = h('button', 'mesk-x'); x.type = 'button'; x.setAttribute('aria-label', 'Close chat'); x.innerHTML = CLOSE;
     x.addEventListener('click', function () { close(true); });
-    hd.appendChild(idn); hd.appendChild(x);
+    newBtn = h('button', 'mesk-new', 'New chat'); newBtn.type = 'button'; newBtn.hidden = true; newBtn.setAttribute('aria-label', 'Clear this conversation and start again');
+    newBtn.addEventListener('click', function () { resetChat(); });
+    var tools = h('div', 'mesk-tools'); tools.appendChild(newBtn); tools.appendChild(x);
+    hd.appendChild(idn); hd.appendChild(tools);
     log = h('div', 'mesk-log'); log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite'); log.setAttribute('aria-label', 'Conversation with MESK');
     var form = h('form', 'mesk-form'), box = h('div', 'mesk-box');
     input = h('textarea', 'mesk-in'); input.rows = 1; input.maxLength = 300; input.autocomplete = 'off'; input.placeholder = 'Ask about Gova…'; input.setAttribute('aria-label', 'Your question');
@@ -226,30 +259,31 @@
     input.addEventListener('focus', function () { host.look(input); }); input.addEventListener('blur', function () { host.look(null); });
     sendBtn = h('button', 'mesk-send'); sendBtn.type = 'submit'; sendBtn.setAttribute('aria-label', 'Send'); sendBtn.innerHTML = ARROW;
     box.appendChild(input); box.appendChild(sendBtn); form.appendChild(box);
-    form.addEventListener('submit', function (e) { e.preventDefault(); if (input.value.trim()) typedOnce = true; ask(input.value); });
-    var note = h('p', 'mesk-note'); note.innerHTML = 'MESK answers only from what is on this site. Nothing you type is stored. <a href="/privacy/">Privacy</a>';
+    form.addEventListener('submit', function (e) { e.preventDefault(); if (input.value.trim()) { typedOnce = true; S.typed = true; } ask(input.value); });
+    var note = h('p', 'mesk-note'); note.innerHTML = 'MESK answers only from what is on this site. Your chat stays in this browser tab and is gone when you close it. <a href="/privacy/">Privacy</a>';
     panel.appendChild(hd); panel.appendChild(log); panel.appendChild(form); panel.appendChild(note);
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(true); } });
     d.body.appendChild(panel);
   }
   function intro() {
     if (introShown) return; introShown = true;
+    S.page = curPath(); S.seen[S.page] = 1; save();
     busy = true; typing(true);
     var pg = pageProject(), calm = host.reduce();
     if (pg) {
       /* on a project's own page the chat opens with a short summary of Gova's work on it */
       setTimeout(function () {
-        typing(false); bubble('Hi, I’m MESK. You’re on the ' + pg.name + ' page, so here’s the short version.', 'bot').classList.add('mesk-b--lead');
+        typing(false); bubble('Hi, I’m MESK. You’re on the ' + pg.name + ' page, so here’s the short version.', 'bot', true);
         typing(true, 'Reading the case study…');
         setTimeout(function () {
           typing(false); bubble(pg.brief, 'bot'); links(pg.l);
           chips(['What else has Gova built?', 'How does he work?', 'Is he open to work?', 'How do I contact him?'], 'start');
-          lastAns = { a: pg.brief, l: pg.l }; busy = false; host.state('excited', 800); host.bounce('hover');
+          setLast({ a: pg.brief, l: pg.l }); busy = false; host.state('excited', 800); host.bounce('hover');
         }, calm ? 80 : 1100);
       }, calm ? 80 : 450);
       return;
     }
-    setTimeout(function () { typing(false); bubble(kb.intro, 'bot').classList.add('mesk-b--lead'); chips(kb.chips, 'start'); busy = false; host.state('excited', 800); host.bounce('hover'); }, calm ? 80 : 450);
+    setTimeout(function () { typing(false); bubble(kb.intro, 'bot', true); chips(kb.chips, 'start'); busy = false; host.state('excited', 800); host.bounce('hover'); }, calm ? 80 : 450);
   }
   /* the project this page is about, if it is one of the case-study pages */
   function pageProject() {
@@ -259,26 +293,76 @@
     return null;
   }
   function open(fromKeyboard) {
-    panel.hidden = false; host.opened(true);
-    intro();
+    panel.hidden = false; host.opened(true); S.open = true; save();
+    startConversation();
     if (fromKeyboard || w.matchMedia('(pointer: fine)').matches) setTimeout(function () { input.focus(); }, 40);
     scrollDown();
   }
   function close(returnFocus) {
-    panel.hidden = true; host.opened(false); host.look(null);
+    panel.hidden = true; host.opened(false); host.look(null); S.open = false; save();
     if (returnFocus) host.mascot.focus();
+  }
+
+  /* what to show when the panel first appears on this page: the saved conversation if there is one, else the welcome */
+  function startConversation() {
+    if (introShown) return;
+    if (loadSaved() && S.ev.length) { introShown = true; replay(); pageNote(); return; }
+    intro();
+  }
+  function replay() {
+    restoring = true; log.setAttribute('aria-live', 'off');
+    var c = S.chips, off = S.offer;
+    S.ev.forEach(function (e) { if (e.k === 'b') bubble(e.t, e.w, e.lead); else if (e.k === 'l') links(e.l); });
+    if (c) chips(c.list, c.mode);
+    if (off) offerForm();
+    restoring = false; log.setAttribute('aria-live', 'polite'); save(); scrollDown();
+  }
+  /* the visitor moved to another page with the chat going: say what is on this page, once */
+  var PAGES = {
+    '/about/': { a: 'You’re on the About page now. It covers Gova’s experience, skills and education, so I can go deeper on any of them.', c: ['His experience', 'Tools he uses', 'Is he open to work?'] },
+    '/work/': { a: 'You’re on the Work page, where his case studies are listed. Ask me which one fits what you are looking for.', c: ['What has Gova built?', 'Fintech experience?', 'How does he work?'] }
+  };
+  function pageNote() {
+    var p = curPath();
+    if (S.page === p) return;
+    S.page = p;
+    if (S.seen[p]) { save(); return; }
+    S.seen[p] = 1;
+    var pg = pageProject();
+    if (pg) {
+      bubble('You’re now on the ' + pg.name + ' page. Here’s the short version.', 'bot', true); bubble(pg.brief, 'bot'); links(pg.l); setLast({ a: pg.brief, l: pg.l });
+      chips(['Tell me more', 'What else has Gova built?', 'Is he open to work?'], 'row');
+    } else if (PAGES[p]) {
+      bubble(PAGES[p].a, 'bot', true); chips(PAGES[p].c, 'row');
+    }
+    save();
+  }
+  /* New chat: forget everything and start again */
+  function resetChat() {
+    try { w.sessionStorage.removeItem(KEY); } catch (e) {}
+    S = { v: 1, open: true, ev: [], chips: null, offer: false, typed: false, last: null, page: '', seen: {} };
+    log.textContent = ''; introShown = false; typedOnce = false; lastAns = null; formShown = false; busy = false; typing(false);
+    if (newBtn) newBtn.hidden = true;
+    intro(); input.focus();
   }
 
   w.MeskChat = {
     init: function (hostApi) {
       host = hostApi; kb = w.__MESK_KB || null;
       var api = {
+        /* called on every page load when this tab already has a conversation: bring it back, open if it was open */
+        restore: function () {
+          if (!panel) build();
+          var run = function () { startConversation(); if (S.open) { panel.hidden = false; host.opened(true); scrollDown(); } };
+          if (kb) { run(); return; }
+          fetch('/assets/mesk-kb.json' + host.ver).then(function (r) { return r.json(); }).then(function (j) { kb = j; run(); }).catch(function () {});
+        },
         toggle: function (fromKeyboard) {
           if (!panel) build();
           if (!kb) {
             /* the facts load once; the panel opens straight away with a short wait */
             panel.hidden = false; host.opened(true); typing(true);
-            fetch('/assets/mesk-kb.json' + host.ver).then(function (r) { return r.json(); }).then(function (j) { kb = j; typing(false); intro(); if (fromKeyboard || w.matchMedia('(pointer: fine)').matches) setTimeout(function () { input.focus(); }, 40); })
+            fetch('/assets/mesk-kb.json' + host.ver).then(function (r) { return r.json(); }).then(function (j) { kb = j; typing(false); startConversation(); S.open = true; save(); if (fromKeyboard || w.matchMedia('(pointer: fine)').matches) setTimeout(function () { input.focus(); }, 40); })
               .catch(function () { typing(false); bubble('I couldn’t load my notes just now. You can email Gova at ' + MAIL + ' or try again in a moment.', 'bot'); });
             return;
           }

@@ -3,7 +3,8 @@
    - Blocks rise and fade in as they enter (batched, so a row of cards staggers).
    - The one text animation: words start muted and turn to their real colour as you scroll through them (all text).
    - Result numbers count up once; the footer name rises into its frame.
-   - The marquee speeds up with scroll velocity.
+   - The marquee speeds up with scroll velocity, slows on hover and can be dragged.
+   - Parallax: picture frames open as they arrive and the pictures drift inside them; the home hero and the statement layers slide at different speeds.
    Nothing here is required to read the site: under reduced motion, or if any script fails to load, this file
    exits and every block stays visible. If anything throws, everything it hid is put back. */
 (function () {
@@ -19,12 +20,12 @@
     if (window.SplitText) gsap.registerPlugin(window.SplitText);
     ST.config({ ignoreMobileResize: true });
     root.classList.add('gsap-on');
-    setupLenis(); setupReveals(); setupReading(); setupExperience(); setupParallax(); setupCounters(); setupMarquee(); setupFooter(); setupHeader();
+    setupLenis(); setupReveals(); setupReading(); setupExperience(); setupParallax(); setupCounters(); setupMarquee(); setupFooter();
     window.addEventListener('load', function () { ST.refresh(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
   } catch (err) {
     // hand the page back untouched
-    try { gsap.set(hidden, { clearProps: 'opacity,visibility,transform,strokeDashoffset' }); } catch (e) {}
+    try { gsap.set(hidden, { clearProps: 'opacity,visibility,transform,strokeDashoffset,clipPath' }); } catch (e) {}
     try { gsap.set(readWords, { clearProps: 'color' }); } catch (e) {}      // words that were waiting to turn dark go back to normal
     counters.forEach(function (c) { c.el.textContent = c.text; });
     ST.getAll().forEach(function (t) { t.kill(); });
@@ -68,8 +69,15 @@
     var below = items.filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight * 0.92; });
     if (!below.length) return;
     hidden = hidden.concat(below);
-    gsap.set(below, { opacity: 0, y: 18 });
-    function reveal(batch) { gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, overwrite: true }); }
+    var isCard = function (el) { return el.matches('.svc-c, .tile, .cs-art, .next, .meta, .exp-i'); };
+    gsap.set(below, { opacity: 0, y: 24 });
+    gsap.set(below.filter(isCard), { y: 56 });
+    /* cards rise and settle slowly (no bounce); text blocks use the shorter ease-out */
+    function reveal(batch) {
+      var cards = batch.filter(isCard), rest = batch.filter(function (el) { return !isCard(el); });
+      if (rest.length) gsap.to(rest, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, overwrite: true });
+      if (cards.length) gsap.to(cards, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12, overwrite: true });
+    }
     // onLeave as well: a page opened at a deep link has already scrolled past what is above it
     ST.batch(below, { start: 'top 90%', once: true, interval: 0.08, onEnter: reveal, onLeave: reveal });
     // backstop: nothing may stay invisible once it is on screen
@@ -92,8 +100,8 @@
      On the black sections the words start dark grey and turn light; elsewhere they start light grey and turn dark. */
   function setupReading() {
     if (!window.SplitText) return;
-    var READ = '.hero-h, .hero-sub, .page-t, .lead, .stmt-h, .stmt-p, .contact-h > [aria-hidden="true"], .contact-p, .who-h, .who span, .svc-d, .svc-tag, .hiw2-i p, .prose p, .plain-list li, .defs dd, .skills dd, .steps p';
-    var all = gsap.utils.toArray(READ).filter(function (el) { var hid = el.closest('[aria-hidden="true"]'); return !el.closest('.sr') && !(hid && !hid.parentNode.classList.contains('contact-h')) && el.textContent.trim(); });
+    var READ = '.hero-h, .hero-sub, .page-t, .lead, .stmt-h, .stmt-p, .contact-h > [aria-hidden="true"], .contact-p, .who-h, .who span';
+    var all = gsap.utils.toArray(READ).filter(function (el) { var hid = el.closest('[aria-hidden="true"]'); return !el.closest('.sr') && !(hid && !hid.parentNode.classList.contains('contact-h')) && el.textContent.trim() && el.textContent.trim().split(' ').length <= 40; });   // short lines only: long paragraphs stay plain text (hundreds of per-word tweens made pages lag)
     var els = all.filter(function (el) { return !all.some(function (o) { return o !== el && o.contains(el); }); });
     els.forEach(function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight * 0.8) return;   // already on screen when the page opens: it stays fully readable
@@ -173,17 +181,40 @@
 
 
 
-  /* photographs drift against the page; the 1.1 scale keeps the frame filled */
+  /* PARALLAX. Lenis already smooths the scroll, so every scrub here follows it exactly (scrub: true): a second layer of
+     smoothing on top is what made scrolling feel slow and sticky. Only transforms are animated.
+     - pictures drift inside their frames (the scale keeps the frame filled)
+     - on wide screens: the home hero words rise away while the portrait sinks and shrinks; in the black statement the big
+       words and the small text slide past each other */
   function setupParallax() {
-    gsap.utils.toArray('.art--cover img').forEach(function (img) {
-      var box = img.closest('.art, .strip');
-      gsap.fromTo(img, { yPercent: 0, scale: 1 }, {
-        yPercent: 0, scale: 1, ease: "none",
-        scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true }
+    // each big picture opens from a slightly inset frame as its card arrives, then drifts gently while you scroll past
+    gsap.utils.toArray('.art--cover').forEach(function (art) {
+      var img = art.querySelector('img'); if (!img) return;
+      if (art.getBoundingClientRect().top > window.innerHeight * 0.85) {
+        var rad = getComputedStyle(art).borderTopLeftRadius || '8px';
+        gsap.set(art, { clipPath: 'inset(10% 7% 10% 7% round ' + rad + ')' });
+        hidden.push(art);
+        ST.create({ trigger: art, start: 'top 88%', once: true, onEnter: function () { gsap.to(art, { clipPath: 'inset(0% 0% 0% 0% round ' + rad + ')', duration: 1.3, ease: 'expo.out', clearProps: 'clipPath' }); } });
+      }
+      gsap.fromTo(img, { yPercent: -4, scale: 1.1 }, {
+        yPercent: 4, scale: 1.1, ease: 'none',
+        scrollTrigger: { trigger: art, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    });
+    gsap.matchMedia().add('(min-width: 64rem)', function () {
+      var copy = document.querySelector('.hero-copy'), pic = document.querySelector('.hero-img');
+      if (copy && pic) {
+        gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+          .to(copy, { y: -110, opacity: 0.15 }, 0).to(pic, { y: 70, scale: 0.9 }, 0);
+      }
+      gsap.utils.toArray('.stmt').forEach(function (sec) {
+        var h = sec.querySelector('.stmt-h'), p = sec.querySelector('.stmt-p');
+        var st = { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true };
+        if (h) gsap.fromTo(h, { y: 60 }, { y: -60, ease: 'none', scrollTrigger: st });
+        if (p) gsap.fromTo(p, { y: 150 }, { y: -50, ease: 'none', scrollTrigger: st });
       });
     });
   }
-
 
   /* result numbers count up once; the real number stays in the page for screen readers */
   function setupCounters() {
@@ -225,24 +256,43 @@
   function setupMarquee() {
     var all = gsap.utils.toArray('[data-marquee]');
     if (!all.length) return;
-    var tws = [], vel = 0, ts = 1;
+    var tws = [], vel = 0, ts = 1, hold = [], holdTo = [];
     all.forEach(function (m, i) {
       m.style.animation = 'none';
       var rev = m.getAttribute('data-dir') === 'right';
       var tw = rev ? gsap.fromTo(m, { xPercent: -50 }, { xPercent: 0, duration: 40, ease: 'none', repeat: -1 }) : gsap.to(m, { xPercent: -50, duration: 45, ease: 'none', repeat: -1 });
       tws.push(tw);
       ST.create({ trigger: m.parentNode, start: 'top bottom', end: 'bottom top', onToggle: function (s) { tw.paused(!s.isActive); } });
+      /* hover or keyboard focus slows the strip; dragging scrubs it, and a drag never counts as a click */
+      hold[i] = 1; holdTo[i] = 1;
+      var host = m.parentNode, drag = null, moved = 0;
+      host.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') holdTo[i] = 0.12; });
+      host.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !drag) holdTo[i] = 1; });
+      host.addEventListener('focusin', function () { holdTo[i] = 0; });
+      host.addEventListener('focusout', function () { holdTo[i] = 1; });
+      host.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0 || e.pointerType === 'touch') return;
+        drag = { x: e.clientX }; moved = 0;
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        var dx = e.clientX - drag.x; drag.x = e.clientX; moved += Math.abs(dx);
+        if (moved > 6) { host.classList.add('is-drag'); holdTo[i] = 0; hold[i] = 0; }
+        if (host.classList.contains('is-drag')) {
+          var half = m.scrollWidth / 2 || 1, p = tw.progress() + (rev ? 1 : -1) * dx / half;
+          tw.progress(((p % 1) + 1) % 1);
+        }
+      });
+      window.addEventListener('pointerup', function () { if (!drag) return; drag = null; host.classList.remove('is-drag'); holdTo[i] = 1; });
+      host.addEventListener('click', function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
     });
     ST.create({ onUpdate: function (self) { vel = Math.max(vel, Math.abs(self.getVelocity())); } });
     gsap.ticker.add(function () {
       var target = 1 + Math.min(vel / 300, 5);
       ts += (target - ts) * 0.08;
-      tws.forEach(function (tw) { tw.timeScale(ts); });
+      tws.forEach(function (tw, i) { hold[i] += (holdTo[i] - hold[i]) * 0.12; tw.timeScale(ts * hold[i]); });
       vel *= 0.9;
     });
   }
 
-
-  /* the header is a static menu: it stays in view all the way down, nothing to animate */
-  function setupHeader() {}
 })();

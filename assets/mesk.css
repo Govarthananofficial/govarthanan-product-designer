@@ -145,3 +145,10 @@ html.cm-open .mesk, html.cm-open .mesk-panel { visibility: hidden; }
   .mesk-eye, .mesk-zz, .mesk-link, .mesk-sq { transition: none; animation: none; }
   .mesk-log { scroll-behavior: auto; }
 }
+
+/* header tools: New chat and Close sit together */
+.mesk-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+.mesk-new { min-height: 36px; padding: 4px 12px; border: 1px solid var(--p-edge); border-radius: 10px; background: transparent; color: var(--p-ink); font: inherit; font-size: 0.8125rem; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.mesk-new:hover { background: var(--p-btn); color: var(--p-btn-ink); border-color: var(--p-btn); }
+.mesk-new:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
+.mesk-new[hidden] { display: none; }

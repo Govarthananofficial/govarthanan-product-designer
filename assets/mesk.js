@@ -158,10 +158,12 @@
 
   /* ── the chat: its script, styles and facts load on the first click ── */
   function load(src, cb) { var s = d.createElement('script'); s.src = src; s.async = true; s.onload = cb; s.onerror = function () { chatLoading = false; }; d.head.appendChild(s); }
-  function toggle(fromKeyboard) {
-    if (chatApi) { chatApi.toggle(fromKeyboard); return; }
+  var queued = null;
+  /* load the chat once, then run cb. A click that arrives while it is still loading is kept and applied after. */
+  function ensureChat(cb) {
+    if (chatApi) { cb(); return; }
     if (chatLoading) return;
-    chatLoading = true; setState('excited', 500);
+    chatLoading = true;
     load('/assets/mesk-chat.js' + ver, function () {
       chatLoading = false;
       if (!w.MeskChat) return;
@@ -171,8 +173,21 @@
         look: function (node) { lookEl = node || null; kick(); },
         opened: function (on) { openChat = on; el.setAttribute('aria-expanded', on ? 'true' : 'false'); cls('open', on); if (on) { cls('curious', false); activity(); } }
       });
-      chatApi.toggle(fromKeyboard);
+      cb();
+      if (queued !== null) { var q = queued; queued = null; chatApi.toggle(q); }
     });
+  }
+  function toggle(fromKeyboard) {
+    if (chatApi) { chatApi.toggle(fromKeyboard); return; }
+    if (chatLoading) { queued = !!fromKeyboard; return; }
+    setState('excited', 500);
+    ensureChat(function () { chatApi.toggle(fromKeyboard); });
+  }
+  /* a conversation already going in this tab (the visitor came from another page): bring it back */
+  function resumeChat() {
+    var s = null; try { s = w.sessionStorage.getItem('mesk-chat'); } catch (e) {}
+    if (!s) return;
+    ensureChat(function () { chatApi.restore(); });
   }
 
   function build() {
@@ -204,7 +219,7 @@
   function start() {
     var go = function () {
       var l = d.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/mesk.css' + ver;
-      l.onload = build; d.head.appendChild(l);
+      l.onload = function () { build(); resumeChat(); }; d.head.appendChild(l);
     };
     if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200);
   }

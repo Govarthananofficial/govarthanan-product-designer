@@ -1107,9 +1107,12 @@ html[data-cur="field"] { cursor: text; }
   .open-dot::after { animation: none; opacity: 0.22; transform: scale(2.2); }
 }
 
-/* a grid with one card keeps the same card width as the others instead of stretching across the page */
-.wk-grid.wk-grid--solo { grid-template-columns: minmax(0, 26rem); }
-@media (max-width: 35.99rem) { .wk-grid.wk-grid--solo { grid-template-columns: 1fr; } }
+/* a short row of cards keeps the same card width as the others instead of stretching across the page */
+.wk-grid.wk-grid--two { grid-template-columns: 1fr; }
+@media (min-width: 36rem) { .wk-grid.wk-grid--two { grid-template-columns: repeat(2, minmax(0, 26rem)); } }
+
+/* two lines on what each small Work card is */
+.wk-d { margin: 0.45rem 0 0; font-size: 0.875rem; line-height: 1.45; color: var(--ink); opacity: 0.82; }
 
 /* case-study facts: Role, Type, Status and Links, plain text (no boxes), one under another on every screen and every case study */
 dl.meta { display: block; max-width: 46rem; margin: 2rem auto 0; text-align: left; }

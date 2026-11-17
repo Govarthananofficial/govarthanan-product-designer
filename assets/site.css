@@ -1108,8 +1108,8 @@ html[data-cur="field"] { cursor: text; }
 }
 
 /* a short row of cards keeps the same card width as the others instead of stretching across the page */
-.wk-grid.wk-grid--two { grid-template-columns: 1fr; }
-@media (min-width: 36rem) { .wk-grid.wk-grid--two { grid-template-columns: repeat(2, minmax(0, 26rem)); } }
+.wk-grid.wk-grid--few { grid-template-columns: 1fr; }
+@media (min-width: 36rem) { .wk-grid.wk-grid--few { grid-template-columns: repeat(auto-fill, minmax(0, 26rem)); } }
 
 /* two lines on what each small Work card is */
 .wk-d { margin: 0.45rem 0 0; font-size: 0.875rem; line-height: 1.45; color: var(--ink); opacity: 0.82; }

@@ -38,6 +38,7 @@
     var b = h('div', 'mesk-b mesk-b--' + who + (lead ? ' mesk-b--lead' : ''), text); log.appendChild(b);
     if (!restoring) { S.ev.push({ k: 'b', w: who, t: text, lead: !!lead }); save(); }
     if (who === 'me' && newBtn) newBtn.hidden = false;
+    if (who === 'me' && !restoring) dropUndo();
     scrollDown(); return b;
   }
   function links(list) {
@@ -337,13 +338,31 @@
     }
     save();
   }
-  /* New chat: forget everything and start again */
+  /* New chat: forget everything and start again. It is reversible: "Chat cleared · Undo" stays for 8 seconds. */
+  var undoBar = null, undoTimer = 0;
+  function dropUndo() { clearTimeout(undoTimer); if (undoBar && undoBar.parentNode) undoBar.parentNode.removeChild(undoBar); undoBar = null; }
+  function offerUndo(snapshot) {
+    dropUndo();
+    undoBar = h('div', 'mesk-undo'); undoBar.setAttribute('role', 'status');
+    var msg = h('span', '', 'Chat cleared'), btn = h('button', 'mesk-undo-b', 'Undo'); btn.type = 'button';
+    btn.addEventListener('click', function () {
+      dropUndo();
+      try { w.sessionStorage.setItem(KEY, snapshot); } catch (e) {}
+      log.textContent = ''; introShown = false; typedOnce = false; lastAns = null; formShown = false; busy = false; typing(false);
+      startConversation(); input.focus(); scrollDown();
+    });
+    undoBar.appendChild(msg); undoBar.appendChild(btn);
+    log.parentNode.insertBefore(undoBar, log);
+    undoTimer = setTimeout(dropUndo, 8000);
+  }
   function resetChat() {
+    var snapshot = JSON.stringify(S), hadChat = S.ev.some(function (e) { return e.k === 'b' && e.w === 'me'; });
     try { w.sessionStorage.removeItem(KEY); } catch (e) {}
     S = { v: 1, open: true, ev: [], chips: null, offer: false, typed: false, last: null, page: '', seen: {} };
     log.textContent = ''; introShown = false; typedOnce = false; lastAns = null; formShown = false; busy = false; typing(false);
     if (newBtn) newBtn.hidden = true;
     intro(); input.focus();
+    if (hadChat) offerUndo(snapshot);
   }
 
   w.MeskChat = {

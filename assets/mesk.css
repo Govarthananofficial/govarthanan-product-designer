@@ -152,3 +152,8 @@ html.cm-open .mesk, html.cm-open .mesk-panel { visibility: hidden; }
 .mesk-new:hover { background: var(--p-btn); color: var(--p-btn-ink); border-color: var(--p-btn); }
 .mesk-new:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
 .mesk-new[hidden] { display: none; }
+
+/* New chat can be undone for a few seconds */
+.mesk-undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 16px; padding: 4px 6px 4px 14px; border-radius: 10px; background: var(--p-btn); color: var(--p-btn-ink); font-size: 0.875rem; }
+.mesk-undo-b { min-height: 36px; padding: 4px 12px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mesk-undo-b:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

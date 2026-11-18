@@ -81,8 +81,8 @@ Page: https://govarthanan.salkomdesignstudio.com/work/sds-motion-forge/
 Link: https://www.npmjs.com/package/@salkomdesignstudio/sds-motion-forge
 Problem: I kept needing the same CSS animations on different projects, and kept writing them again.
 My role: I designed and developed it, solo, as open source. For the logic I used AI.
-What I designed: 604 CSS animations, one class name each, with a written motion spec, design tokens, per-category bundles and packages for Tailwind, React, Angular and Web Components. Every release has to pass automated checks for compatibility, reduced motion, size and visual changes.
-Result: 1,850+ organic npm downloads. Zero paid marketing.
+What I designed: 617 CSS animations, one class name each, with a written motion spec, design tokens, per-category bundles and packages for Tailwind, React, Angular and Web Components. Every release has to pass automated checks for compatibility, reduced motion, size and visual changes.
+Result: 2,300+ organic npm downloads. Zero paid marketing.
 
 ### FrameStack PDF (Own product · Figma plugin)
 Type: Figma plugin. Status: Live in Figma Community · 7 releases since May 2026.

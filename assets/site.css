@@ -1122,3 +1122,9 @@ dl.meta dt { color: var(--mid); font-size: 0.8125rem; }
 dl.meta dd { margin: 0.2rem 0 0; font-size: 1rem; line-height: 1.45; }
 dl.meta .links-col { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 dl.meta .links-col .link { display: inline-flex; align-items: center; min-height: 2.75rem; white-space: normal; }
+
+/* UNBOND: the engineering notes sit at the end, closed, so the design story comes first */
+.build-notes { max-width: 46rem; }
+.build-notes > summary { display: flex; align-items: center; min-height: 2.75rem; cursor: pointer; font-weight: 600; font-size: 1.0625rem; }
+.build-notes[open] > summary { margin-bottom: 0.75rem; }
+.bn-h { margin: 1.5rem 0 0.5rem; font-size: 1.125rem; font-weight: 600; }

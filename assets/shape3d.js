@@ -1,6 +1,6 @@
 /* Loader for the WebGL pieces: the 3D drawings in the black sections and beside the intro text (.stmt-3d). Nothing is fetched until one of them is about to come into view, so the first screen stays fast.
-   - The first black section shows a Spline scene (data-spline). It is loaded from Spline's own CDN, version pinned. If that
-     cannot load (blocked, offline, no WebGL) or the visitor prefers reduced motion, the self-hosted three.js drawing is used instead.
+   - The first black section shows a Spline scene (data-spline), on phones and desktops alike. It is loaded from Spline's own CDN, version pinned. If that
+     cannot load (blocked, offline, no WebGL), or the visitor prefers reduced motion or Data Saver, the self-hosted three.js drawing is used instead.
    - The other drawings and the footer name come from the self-hosted three.js bundle (assets/shape3d.bundle.js). */
 (function () {
   'use strict';
@@ -16,9 +16,8 @@
     load().then(function (m) { if (el.classList.contains('foot-mark')) m.mountWordmark(el); else m.mount(el); }).catch(function () { /* decorative only */ });
   }
 
-  // Spline is heavy: weaker or battery-saving devices, phones and tablets get the lighter three.js drawing instead
-  var weak = (navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory < 8) ||
-    (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 8) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  // The same Spline scene on every screen, phone included. Only Data Saver mode, reduced motion or a missing WebGL fall back to the lighter three.js drawing.
+  var weak = !!(navigator.connection && navigator.connection.saveData);
   var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 200); };
 
   function spline(box) {

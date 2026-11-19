@@ -1,5 +1,5 @@
 /* Glitch on the portraits (the .glitch boxes): black, white and grey only.
-   It never stops: a low level of tearing runs all the time and a stronger spike comes every second or two. Single columns of
+   The photo is clean most of the time; every few seconds a short, soft glitch burst runs (stronger on hover). Single columns of
    the picture are smeared sideways into long streaks, thin slices jump left and right, a few blocks flip to their negative,
    a broken outline flashes, and grain and dust fall over it. It is drawn on a canvas from the photo itself, so nothing extra
    is downloaded. Off for reduced motion, paused while off screen or in a hidden tab, stronger on hover. */
@@ -78,33 +78,42 @@
     function frame(power) {
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
       ctx.drawImage(gray, 0, 0);
-      var n = Math.round(rnd(16, 34) * power) + 4;
+      var n = Math.round(rnd(9, 20) * power) + 3;
       for (var i = 0; i < n; i++) strip(power);
-      if (Math.random() < 0.5 * power) outline();
+      if (Math.random() < 0.3 * power) outline();
       // film grain and dust
       ctx.save(); ctx.globalAlpha = 0.14; ctx.globalCompositeOperation = 'overlay';
       ctx.translate(-Math.floor(rnd(0, 160)), -Math.floor(rnd(0, 160))); ctx.fillStyle = ctx.createPattern(grain, 'repeat'); ctx.fillRect(0, 0, W + 160, H + 160); ctx.restore();
-      for (var j = 0; j < 14; j++) {
+      for (var j = 0; j < 6; j++) {
         ctx.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)';
         var sp = Math.random() < 0.85 ? rnd(1, 2.5) : rnd(3, 6);
         ctx.fillRect(rnd(0, W), rnd(0, H), sp * rnd(1, 4), sp);
       }
     }
 
-    /* one frame after another, forever: a calm level with a spike every second or two */
+    /* the photo as it is, with a little film grain: what is shown between bursts */
+    function calm() {
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(gray, 0, 0);
+      ctx.save(); ctx.globalAlpha = 0.1; ctx.globalCompositeOperation = 'overlay';
+      ctx.translate(-Math.floor(rnd(0, 160)), -Math.floor(rnd(0, 160))); ctx.fillStyle = ctx.createPattern(grain, 'repeat'); ctx.fillRect(0, 0, W + 160, H + 160); ctx.restore();
+    }
+    /* a short burst of 3 to 6 frames every 4 to 8 seconds (every 1.5 to 3 seconds while the pointer is over it); nothing is drawn in between */
     function loop() {
       if (!running) return;
       var now = Date.now();
-      if (spike <= 0 && now >= nextSpike) { spike = Math.round(rnd(4, 9)); nextSpike = now + (hovering ? rnd(700, 1500) : rnd(1700, 3400)); }
-      var power = spike > 0 ? rnd(0.8, 1) : hovering ? rnd(0.5, 0.75) : rnd(0.3, 0.55);
-      if (spike > 0) spike--;
-      frame(power);
-      box.setAttribute('data-gl-power', power.toFixed(2));
-      timer = setTimeout(loop, rnd(55, 105));
+      if (spike <= 0 && now >= nextSpike) { spike = Math.round(rnd(3, 6)); nextSpike = now + (hovering ? rnd(1500, 3000) : rnd(4000, 8000)); }
+      if (spike > 0) {
+        var power = hovering ? rnd(0.5, 0.75) : rnd(0.3, 0.55);
+        spike--; frame(power); if (spike === 0) calm();   // the burst ends on a clean frame
+        box.setAttribute('data-gl-power', power.toFixed(2));
+        timer = setTimeout(loop, rnd(55, 105)); return;
+      }
+      box.setAttribute('data-gl-power', '0.00');
+      timer = setTimeout(loop, Math.max(150, nextSpike - now));
     }
     function run() {
       if (running || !ready || !onScreen || document.hidden || (reduce && reduce.matches)) return;
-      running = true; box.setAttribute('data-gl', 'burst'); nextSpike = Date.now() + 600; loop();
+      running = true; box.setAttribute('data-gl', 'burst'); calm(); nextSpike = Date.now() + 1200; loop();
     }
     function halt() { running = false; clearTimeout(timer); box.setAttribute('data-gl', 'idle'); }
 

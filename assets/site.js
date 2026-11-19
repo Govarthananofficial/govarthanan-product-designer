@@ -29,18 +29,6 @@
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(fitMark);
   }
 
-  /* clock */
-  var clocks = d.querySelectorAll('[data-clock]');
-  if (clocks.length && window.Intl && Intl.DateTimeFormat) {
-    var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
-    var tick = function () {
-      var p = {}; fmt.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-      var text = p.day + ' ' + String(p.month).toLowerCase().replace('.', '') + ' — ' + p.hour + ':' + p.minute + ' Chennai, IN';
-      [].forEach.call(clocks, function (c) { c.textContent = text; });
-    };
-    tick(); setInterval(tick, 20000);
-  }
-
   /* scroll reveals */
   if (!reduce && 'IntersectionObserver' in window && !window.gsap) {
     var targets = d.querySelectorAll('.row2, .svc-c, .tile, .exp-i, .strip, .contact .wrap > *, .next, .meta, .cs-art, .cs-more');

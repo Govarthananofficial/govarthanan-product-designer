@@ -20,7 +20,7 @@
     if (window.SplitText) gsap.registerPlugin(window.SplitText);
     ST.config({ ignoreMobileResize: true });
     root.classList.add('gsap-on');
-    setupLenis(); setupReveals(); setupReading(); setupExperience(); setupParallax(); setupCounters(); setupMarquee(); setupFooter();
+    setupLenis(); setupReveals(); setupReading(); setupBodyReading(); setupExperience(); setupParallax(); setupCounters(); setupMarquee(); setupFooter();
     window.addEventListener('load', function () { ST.refresh(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
   } catch (err) {
@@ -106,15 +106,31 @@
     var rootStyle = getComputedStyle(document.documentElement);
     function tokenColour(n) { return rootStyle.getPropertyValue(n).trim(); }   // the dim starting colour comes from the design tokens
     els.forEach(function (el) {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.8) return;   // already on screen when the page opens: it stays fully readable
       var dark = !!el.closest('.stmt, .hiw-r--ax');
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.8) { if (!dark && !el.matches('.hero-h, .page-t, .contact-h > [aria-hidden="true"]')) el.classList.add('is-read'); return; }   // already on screen when the page opens: it stays fully readable
       var split = window.SplitText.create(el, { type: 'words', aria: 'none' });
       var finals = split.words.map(function (w) { return getComputedStyle(w).color; });   // the colour each word is meant to have
       readWords = readWords.concat(split.words);
-      gsap.fromTo(split.words, { color: tokenColour(dark ? '--color-dark-muted' : '--color-muted') }, {
-        color: function (i) { return finals[i]; }, ease: 'none', stagger: 0.07,
+      var keepOwn = el.matches('.hero-h, .page-t, .contact-h > [aria-hidden="true"]');   // headlines keep the colours they were designed with
+      if (!dark && !keepOwn) el.classList.add('is-read');
+      gsap.fromTo(split.words, { color: tokenColour(dark ? '--color-dark-muted' : '--color-border-strong') }, {
+        color: function (i) { return (dark || keepOwn) ? finals[i] : tokenColour('--color-text'); }, ease: 'none', stagger: 0.07,
         scrollTrigger: { trigger: el, start: 'top 88%', end: 'top 36%', scrub: true }
       });
+    });
+  }
+
+  /* Body copy on every page: light grey until it has scrolled into view, then it turns near-black. One IntersectionObserver for all blocks, no scroll triggers. */
+  function setupBodyReading() {
+    var BLOCK = 'main p, main li, main dd, main blockquote';
+    var SKIP = '.sr, .hl, .stats, .chips, .hiw2-chips, .kind-l, .stmt, .hiw-ai, .hiw-r--ax, .aipanel, .menu, .cm, .consent, .mesk, .foot, .top, [aria-hidden="true"], details:not([open])';
+    var all = gsap.utils.toArray(BLOCK).filter(function (el) { return !el.closest(SKIP) && !el.classList.contains('is-read') && !el.querySelector(BLOCK) && !el.closest('.lead, .hero-sub, .contact-p, .who span, .hero-h, .page-t, .stmt-p') && el.textContent.trim().length > 1; });
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (!en.isIntersecting) return; en.target.classList.remove('rd-pending'); en.target.classList.add('is-read'); io.unobserve(en.target); });
+    }, { rootMargin: '0px 0px -14% 0px', threshold: 0 }) : null;
+    all.forEach(function (el) {
+      if (!io || el.getBoundingClientRect().top < window.innerHeight * 0.8) { el.classList.add('is-read'); return; }   // already on screen at load: fully readable
+      el.classList.add('rd-pending'); io.observe(el);
     });
   }
 

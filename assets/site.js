@@ -198,21 +198,22 @@
     var bar = d.querySelector(".top"), nav = bar && bar.querySelector("nav");
     if (!bar || !nav) return;
     var ICON = function (n) { return '<svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-' + n + '"></use></svg>'; };
-    var items = [].map.call(nav.querySelectorAll("a"), function (a) { return { label: a.textContent.trim(), href: a.getAttribute("href"), current: a.hasAttribute("aria-current") }; });
-    items.push({ label: "Resume", href: "/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf", download: true });
+    var items = [].map.call(nav.querySelectorAll("a"), function (a) { return { label: a.getAttribute("data-label") || a.textContent.trim(), href: a.getAttribute("href"), current: a.hasAttribute("aria-current"), download: a.hasAttribute("download") }; });
+    items.unshift({ label: "Home", href: "/", current: !!(bar.querySelector(".brand[aria-current]")) });
     var btn = d.createElement("button");
     btn.type = "button"; btn.className = "menu-btn"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "menu");
-    btn.innerHTML = ICON("menu-fill") + '<span class="sr">Menu</span>';
+    btn.innerHTML = ICON("menu-fill") + '<span class="menu-btn-t">Menu</span>';
     bar.appendChild(btn);
     root.classList.add("has-menu");
 
     var ov = d.createElement("div");
     ov.className = "menu"; ov.id = "menu"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Menu"); ov.inert = true;
     var linkHtml = items.map(function (it, i) {
-      return '<li><a href="' + it.href + '"' + (it.current ? ' aria-current="page"' : '') + (it.download ? ' download="Govarthanan-Selvaganessane-Product-Designer-Resume.pdf"' : '') + ' style="--i:' + i + '">' + it.label + (it.download ? '<span class="sr"> (PDF download)</span>' : '') + "</a></li>";
+      return '<li><a href="' + it.href + '"' + (it.current ? ' aria-current="page"' : '') + (it.download ? ' download="Govarthanan-Selvaganessane-Product-Designer-Resume.pdf"' : '') + ' style="--i:' + i + '">' + it.label + (it.download ? '<span class="menu-dl" aria-hidden="true">PDF</span><span class="sr"> (PDF download)</span>' : '') + "</a></li>";
     }).join("");
     ov.innerHTML = '<div class="menu-top"><span class="brand"><img class="fav" src="/images/favicon.png" width="28" height="28" alt="">Govarthanan</span><button type="button" class="menu-btn menu-close">' + ICON("close-fill") + '<span class="sr">Close</span></button></div>' +
       '<nav aria-label="Menu"><ul class="menu-links" role="list">' + linkHtml + "</ul></nav>" +
+      '<a class="btn menu-cta" href="#contact">Get in touch</a>' +
       '<div class="menu-foot"><a class="menu-mail" href="mailto:govarthananselvaganessane@gmail.com">' + ICON("mail-fill") + "govarthananselvaganessane@gmail.com</a>" +
       '<ul class="menu-social" role="list"><li><a href="tel:+919344081006">' + ICON("phone-fill") + "Call</a></li>" +
       '<li><a href="https://www.linkedin.com/in/sgovarthanan/" target="_blank" rel="noopener noreferrer">' + ICON("linkedin-box-fill") + 'LinkedIn<span class="sr"> (opens in new tab)</span></a></li>' +

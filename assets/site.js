@@ -329,3 +329,19 @@
     b.animate([{ scale: '1 1' }, { scale: '1.1 .9' }, { scale: '.92 1.08' }, { scale: '1.04 .97' }, { scale: '1 1' }], { duration: 650, easing: 'ease-out' });
   }, { passive: true });
 })();
+
+/* Story pages: the chapter list follows you down the page, and a thin bar shows how far through the story you are. */
+(function () {
+  var aside = document.querySelector('.st-aside'); if (!aside) return;
+  var links = [].slice.call(aside.querySelectorAll('a')), chs = [].slice.call(document.querySelectorAll('.st-ch')), bar = aside.querySelector('.st-prog i'), tick = false;
+  function update() {
+    tick = false;
+    var line = window.innerHeight * 0.35, cur = 0;
+    chs.forEach(function (c, i) { if (c.getBoundingClientRect().top <= line) cur = i; });
+    links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    var first = chs[0].getBoundingClientRect().top, total = chs[chs.length - 1].getBoundingClientRect().bottom - first;
+    if (bar && total > 0) bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, (line - first) / total)) + ')';
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; window.requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update); update();
+})();

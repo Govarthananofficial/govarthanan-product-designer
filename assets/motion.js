@@ -123,7 +123,7 @@
   /* Body copy on every page: light grey until it has scrolled into view, then it turns near-black. One IntersectionObserver for all blocks, no scroll triggers. */
   function setupBodyReading() {
     var BLOCK = 'main p, main li, main dd, main blockquote';
-    var SKIP = '.sr, .hl, .stats, .chips, .hiw2-chips, .kind-l, .stmt, .hiw-ai, .hiw-r--ax, .aipanel, .menu, .cm, .consent, .mesk, .foot, .top, [aria-hidden="true"], details:not([open])';
+    var SKIP = '.sr, .hl, .stats, .st-aside, .st-n, .st-tag, .st-meta, .st-hero, .st-next, .chips, .hiw2-chips, .kind-l, .stmt, .hiw-ai, .hiw-r--ax, .aipanel, .menu, .cm, .consent, .mesk, .foot, .top, [aria-hidden="true"], details:not([open])';
     var all = gsap.utils.toArray(BLOCK).filter(function (el) { return !el.closest(SKIP) && !el.classList.contains('is-read') && !el.querySelector(BLOCK) && !el.closest('.lead, .hero-sub, .contact-p, .who span, .hero-h, .page-t, .stmt-p') && el.textContent.trim().length > 1; });
     var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (!en.isIntersecting) return; en.target.classList.remove('rd-pending'); en.target.classList.add('is-read'); io.unobserve(en.target); });

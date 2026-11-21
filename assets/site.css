@@ -1,7 +1,7 @@
 /* ============ DESIGN TOKENS: the only place colours, type sizes, radii and spacing are defined ============ */
 :root {
   /* Colour */
-  --color-bg: #ffffff;
+  --color-bg: #fafafa;
   --color-surface: #f3f3f5;
   --color-surface-strong: #ececef;
   --color-text: #141414;
@@ -10,9 +10,9 @@
   --color-border: #e4e7ec;
   --color-border-strong: #c9c9ce;
   --color-accent: #5c4ae1;
-  --color-accent-hover: #4b38de;
+  --color-accent-hover: #4b37de;
   --color-accent-soft: #eeecf5;
-  --color-on-accent: #ffffff;
+  --color-on-accent: #f3f3f5;
   --color-focus: #5c4ae1;
   --color-success: #17804a;
   --color-success-solid: #2fbf71;
@@ -36,7 +36,7 @@
   --color-dark-accent: #9461ff;
   --color-dark-error: #ff8a80;
   /* Card */
-  --card-bg: #ffffff;
+  --card-bg: #fafafa;
   --card-bg-hover: #f3f3f5;
   --card-bg-active: #faf9ff;
   --card-border: #e6e6ea;
@@ -46,10 +46,10 @@
   --card-text: #141414;
   --card-text-muted: #6a6a6f;
   /* Dropdown */
-  --dropdown-trigger-bg: #ffffff;
+  --dropdown-trigger-bg: #fafafa;
   --dropdown-trigger-text: #141414;
   --dropdown-trigger-border: #e6e6ea;
-  --dropdown-bg: #ffffff;
+  --dropdown-bg: #fafafa;
   --dropdown-border: #e4e7ec;
   --dropdown-item-text: #2e3238;
   --dropdown-item-hover: #f3f3f5;
@@ -80,7 +80,6 @@
   /* Fonts, line-height, measure, radius, spacing, icons, motion */
   --font: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --display: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --lh-body: 1.55;
   --lh-heading: 1.15;
   --measure: 70ch;
@@ -735,7 +734,9 @@ html { scroll-padding-top: 5.5rem; }
 /* the Spline scene fills its box; vertical swipes still scroll the page on touch screens */
 .stmt-3d spline-viewer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stmt-3d[data-spline] { touch-action: pan-y; overflow: hidden; }
-.stmt-3d[data-spline][data-source="spline"] { background: #000; }
+.stmt-3d[data-spline][data-source="spline"] { background: var(--color-dark-bg); }
+/* the scene draws pure black: "lighten" blending swaps its black for the section colour */
+.stmt-3d[data-spline] spline-viewer { mix-blend-mode: lighten; }
 /* the Spline orb is shown in the site's own black, white and grey */
 .stmt-3d spline-viewer { filter: grayscale(1) contrast(1.08); }
 
@@ -1326,3 +1327,8 @@ html.menu-open .mesk { opacity: 0; visibility: hidden; pointer-events: none; }
 .cs-ai p { margin-top: var(--space-4); max-width: var(--measure); font-size: var(--fs-body-lg); line-height: var(--lh-body); }
 /* link from a project page to its case study */
 .cs-story { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-6); }
+
+/* ── Hero headline: exactly three lines, one phrase per line, sized to fit the width of its column ── */
+.hero-copy { container-type: inline-size; }
+.hero-h { font-size: min(var(--fs-display), 12.6cqw); max-width: none; }
+.hero-h .k, .hero-h .c { display: block; white-space: nowrap; }

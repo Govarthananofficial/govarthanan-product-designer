@@ -13,7 +13,7 @@
   /* ── small helpers ── */
   function h(tag, cls, text) { var n = d.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  var AVATAR = '<svg viewBox="60 120 505 540" aria-hidden="true" focusable="false"><path d="M78 330C78 215 150 138 300 138C450 138 545 190 545 320C545 400 520 470 455 520C438 535 432 560 440 590L450 636C380 610 300 570 230 548C120 535 78 460 78 330Z" fill="#171717"/><ellipse cx="228" cy="318" rx="30" ry="72" fill="#fff"/><ellipse cx="377" cy="318" rx="30" ry="72" fill="#fff"/><path d="M262 440Q302 470 342 440" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></svg>';
+  var AVATAR = '<svg viewBox="60 120 505 540" aria-hidden="true" focusable="false"><path d="M78 330C78 215 150 138 300 138C450 138 545 190 545 320C545 400 520 470 455 520C438 535 432 560 440 590L450 636C380 610 300 570 230 548C120 535 78 460 78 330Z" fill="#171717"/><ellipse cx="228" cy="318" rx="30" ry="72" fill="#f3f3f5"/><ellipse cx="377" cy="318" rx="30" ry="72" fill="#f3f3f5"/><path d="M262 440Q302 470 342 440" fill="none" stroke="#f3f3f5" stroke-width="14" stroke-linecap="round"/></svg>';
   var UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   var CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>';
   function safeUrl(u) { return /^(\/[^\/]|https:\/\/|mailto:|tel:)/.test(u) || u === '/'; }

@@ -24,7 +24,7 @@ function circPts(cx, cy, r, n = 28) { const p = []; for (let i = 0; i <= n; i++)
 function rrShape(w, h, r) { const s = new Shape(), p = rrPts(0, 0, w, h, r, 8, false); p.forEach((q, i) => i ? s.lineTo(q[0], q[1]) : s.moveTo(q[0], q[1])); s.closePath(); return s; }
 
 const mats = [];                                                     // line materials, so they can learn the canvas size
-function lineMat(width, opacity, color = 0xffffff) { const m = new LineMaterial({ color, linewidth: width, transparent: opacity < 1, opacity, depthWrite: false }); mats.push(m); return m; }
+function lineMat(width, opacity, color = 0xf3f3f5) { const m = new LineMaterial({ color, linewidth: width, transparent: opacity < 1, opacity, depthWrite: false }); mats.push(m); return m; }
 function polyline(pts2, z, width, opacity) {
   const g = new LineGeometry(); g.setPositions(pts2.flatMap(p => [p[0], p[1], z]));
   const l = new Line2(g, lineMat(width, opacity)); l.computeLineDistances(); return l;
@@ -102,7 +102,7 @@ function shootingStars(parent) {
 /* ── scene 3: a dotted world globe. Chennai blinks and sends out rings; one soft arc leaves for the US healthcare product I design for ── */
 function dotTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
-  x.fillStyle = '#fff'; x.beginPath(); x.arc(32, 32, 30, 0, Math.PI * 2); x.fill(); return new CanvasTexture(c);
+  x.fillStyle = '#f3f3f5'; x.beginPath(); x.arc(32, 32, 30, 0, Math.PI * 2); x.fill(); return new CanvasTexture(c);
 }
 function buildGlobe() {
   const root = new Group(), R = 1.5;
@@ -120,7 +120,7 @@ function buildGlobe() {
   for (let lat = -60; lat <= 60; lat += 30) ring(u => ll(lat, u * 360 - 180, R * 1.001));
   for (let lon = 0; lon < 180; lon += 30) ring(u => { const t = u * Math.PI * 2; return new Vector3(R * 1.001 * Math.cos(t) * Math.sin(lon * Math.PI / 180), R * 1.001 * Math.sin(t), R * 1.001 * Math.cos(t) * Math.cos(lon * Math.PI / 180)); });
   const gg = new BufferGeometry(); gg.setAttribute('position', new Float32BufferAttribute(pos, 3));
-  root.add(new LineSegments(gg, new LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.08 })));
+  root.add(new LineSegments(gg, new LineBasicMaterial({ color: 0xf3f3f5, transparent: true, opacity: 0.08 })));
   // the land, as dots (Natural Earth, public domain)
   const lp = new Float32Array(LAND.length / 2 * 3);
   for (let i = 0; i < LAND.length; i += 2) { const v = ll(LAND[i], LAND[i + 1], R * 1.004); lp.set([v.x, v.y, v.z], i / 2 * 3); }
@@ -128,9 +128,9 @@ function buildGlobe() {
   root.add(new Points(lg, new PointsMaterial({ color: 0xf4f1ea, size: 2.6, sizeAttenuation: false, map: dotTexture(), alphaTest: 0.5, transparent: true, opacity: 0.85, depthWrite: false })));
   // Chennai: a bright dot that blinks, and two rings that ripple out over the surface
   const ch = ll(13.08, 80.27, R * 1.006), us = ll(39, -98, R * 1.006), out = ch.clone().multiplyScalar(2);
-  const dot = new Mesh(new SphereGeometry(0.06, 20, 14), new MeshBasicMaterial({ color: 0xffffff, transparent: true })); dot.position.copy(ch); root.add(dot);
-  const rings = [0, 1].map(() => { const m = new Mesh(new RingGeometry(0.085, 0.105, 48), new MeshBasicMaterial({ color: 0xffffff, transparent: true, side: DoubleSide, depthWrite: false })); m.position.copy(ch.clone().multiplyScalar(1.001)); m.lookAt(out); root.add(m); return m; });
-  const dot2 = new Mesh(new SphereGeometry(0.035, 12, 8), new MeshBasicMaterial({ color: 0xffffff })); dot2.position.copy(us); root.add(dot2);
+  const dot = new Mesh(new SphereGeometry(0.06, 20, 14), new MeshBasicMaterial({ color: 0xf3f3f5, transparent: true })); dot.position.copy(ch); root.add(dot);
+  const rings = [0, 1].map(() => { const m = new Mesh(new RingGeometry(0.085, 0.105, 48), new MeshBasicMaterial({ color: 0xf3f3f5, transparent: true, side: DoubleSide, depthWrite: false })); m.position.copy(ch.clone().multiplyScalar(1.001)); m.lookAt(out); root.add(m); return m; });
+  const dot2 = new Mesh(new SphereGeometry(0.035, 12, 8), new MeshBasicMaterial({ color: 0xf3f3f5 })); dot2.position.copy(us); root.add(dot2);
   const mid = ch.clone().add(us).multiplyScalar(0.5).normalize().multiplyScalar(R * 1.55);
   const arc = polyline3(new QuadraticBezierCurve3(ch, mid, us).getPoints(90), 1.4, 0.75); arc.material.dashed = true; arc.material.dashSize = 0.1; arc.material.gapSize = 0.07; arc.computeLineDistances(); arc.material.needsUpdate = true; root.add(arc);
   const yaw = Math.atan2(-ch.x, ch.z);                                    // brings Chennai to the front
@@ -170,7 +170,7 @@ const FRAG = 'precision highp float; uniform sampler2D uTex; uniform float uTime
 export function mountWordmark(box) {
   const span = box.querySelector('span'); if (!span) return false;
   let renderer; try { renderer = new WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' }); } catch (e) { return false; }
-  renderer.setClearColor(0xffffff, 0);
+  renderer.setClearColor(0xf3f3f5, 0);
   const cv = renderer.domElement; cv.className = 'fm-canvas'; cv.setAttribute('aria-hidden', 'true'); box.appendChild(cv);
   const scene = new Scene(), cam = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const u = { uTex: { value: null }, uTime: { value: 0 }, uMouse: { value: new Vector2(0.5, 0.5) }, uVel: { value: 0 }, uProg: { value: reduce || !gsap ? 1 : 0 }, uAspect: { value: 1 } };

@@ -27,25 +27,25 @@
     '<defs>' +
     '<linearGradient id="mesk-g" gradientUnits="userSpaceOnUse" x1="0" y1="138" x2="0" y2="590"><stop offset="0" stop-color="#3b3b3b"/><stop offset=".35" stop-color="#1f1f1f"/><stop offset=".8" stop-color="#0d0d0d"/><stop offset="1" stop-color="#1b1b1b"/></linearGradient>' +
     '<linearGradient id="mesk-t" gradientUnits="userSpaceOnUse" x1="290" y1="530" x2="452" y2="640"><stop offset="0" stop-color="#555" stop-opacity="0"/><stop offset="1" stop-color="#9a9a9a"/></linearGradient>' +
-    '<linearGradient id="mesk-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6e6e6"/></linearGradient>' +
+    '<linearGradient id="mesk-e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f3f5"/><stop offset="1" stop-color="#e6e6e6"/></linearGradient>' +
     '<clipPath id="mesk-c"><path d="' + BUBBLE + '"/></clipPath>' +
     '<filter id="mesk-b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>' +
     '</defs>' +
-    '<ellipse cx="300" cy="652" rx="140" ry="9" fill="#000" opacity=".1"/>' +
+    '<ellipse cx="300" cy="652" rx="140" ry="9" fill="#141414" opacity=".1"/>' +
     '<g class="mesk-body">' +
-    '<path d="' + BUBBLE + '" fill="url(#mesk-g)" stroke="#fff" stroke-opacity=".22" stroke-width="5"/>' +
+    '<path d="' + BUBBLE + '" fill="url(#mesk-g)" stroke="#f3f3f5" stroke-opacity=".22" stroke-width="5"/>' +
     '<path d="' + BUBBLE + '" fill="url(#mesk-t)"/>' +
     '<g clip-path="url(#mesk-c)"><path d="' + BUBBLE + '" fill="none" stroke="#a8a8a8" stroke-width="24" opacity=".5" filter="url(#mesk-b)"/></g>' +
-    '<path d="M122 262C140 188 210 158 292 156" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".2"/>' +
+    '<path d="M122 262C140 188 210 158 292 156" fill="none" stroke="#f3f3f5" stroke-width="15" stroke-linecap="round" opacity=".2"/>' +
     '<g class="mesk-eyes"><ellipse class="mesk-eye" cx="228" cy="318" rx="30" ry="72" fill="url(#mesk-e)"/><ellipse class="mesk-eye" cx="377" cy="318" rx="30" ry="72" fill="url(#mesk-e)"/></g>' +
-    '<g class="mesk-mouth" fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">' +
+    '<g class="mesk-mouth" fill="#f3f3f5" stroke="#f3f3f5" stroke-linecap="round" stroke-linejoin="round">' +
     '<path class="mesk-m mesk-m-smile" d="M262 440Q302 470 342 440" fill="none" stroke-width="14"/>' +
     '<path class="mesk-m mesk-m-grin" d="M250 430Q302 520 354 430Z" stroke-width="8"/>' +
     '<ellipse class="mesk-m mesk-m-o" cx="302" cy="456" rx="17" ry="24" stroke="none"/>' +
     '<path class="mesk-m mesk-m-smirk" d="M270 450Q304 458 340 430" fill="none" stroke-width="14"/>' +
     '<path class="mesk-m mesk-m-rest" d="M276 452Q302 462 328 452" fill="none" stroke-width="11"/>' +
     '</g>' +
-    '<g class="mesk-zz" fill="#fff" stroke="#111" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-family="Manrope, system-ui, sans-serif" font-weight="700"><text x="548" y="176" font-size="96">z</text><text x="590" y="96" font-size="70">z</text><text x="628" y="36" font-size="50">z</text></g>' +
+    '<g class="mesk-zz" fill="#f3f3f5" stroke="#111" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-family="Manrope, system-ui, sans-serif" font-weight="700"><text x="548" y="176" font-size="96">z</text><text x="590" y="96" font-size="70">z</text><text x="628" y="36" font-size="50">z</text></g>' +
     '</g></svg>';
 
   /* ── small helpers ── */

@@ -353,8 +353,8 @@ html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor summ
 .steps li::before { content: counter(st); position: absolute; left: 0; top: 0.1rem; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border: 1px solid var(--color-border); border-radius: 50%; font-size: var(--fs-caption); color: var(--color-muted); }
 .steps b { font-weight: 600; }
 .cs-c .steps p { margin-top: var(--space-1); font-size: var(--fs-body); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: var(--space-6) var(--space-4); max-width: 46rem; }
-.stats b { display: block; font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.03em; line-height: var(--lh-heading); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--space-6) var(--space-4); max-width: 46rem; }
+.stats b { display: block; font-size: var(--fs-h1); font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .stats span { display: block; margin-top: 0.35rem; color: var(--color-muted); font-size: var(--fs-body); }
 .gal { display: grid; gap: var(--pad); grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 40rem) { .gal--phones { grid-template-columns: repeat(3, 1fr); } .gal--two { grid-template-columns: repeat(2, 1fr); max-width: 34rem; } .gal--posters { max-width: var(--measure); } }
@@ -1285,3 +1285,9 @@ html.menu-open .mesk { opacity: 0; visibility: hidden; pointer-events: none; }
 .hero-copy { container-type: inline-size; }
 .hero-h { font-size: min(var(--fs-display), 12.6cqw); max-width: none; }
 .hero-h .k, .hero-h .c { display: block; white-space: nowrap; }
+
+/* Key numbers: a big strip under the title, the same figures as the Result section */
+.hl { padding-block: var(--space-6) var(--space-2); }
+.hl .stats { max-width: none; padding-block: var(--space-6); margin-bottom: 0; border-block: 1px solid var(--color-border); }
+@media (min-width: 64rem) { .hl .stats { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); } }
+.stats b .cnt-real, .stats b .cnt-vis { margin: 0; color: inherit; font-size: inherit; line-height: inherit; }

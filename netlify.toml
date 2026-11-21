@@ -194,3 +194,13 @@
   for = "/assets/shape3d.bundle.js"
   [headers.values]
     Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+[[redirects]]
+  from = "/content/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true

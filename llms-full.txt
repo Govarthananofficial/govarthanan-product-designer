@@ -130,3 +130,28 @@ What I designed: A five-page website (Home, About, Team, Careers and Contact) wi
 - Behance: https://www.behance.net/govarthananuxui
 - GitHub: https://github.com/salkomdesignstudio
 - Book a call (Calendly): https://calendly.com/salkomdesignstudio
+
+## Case studies
+### The App That Restarts Itself When It Gets Stuck (UNBOND)
+Page: https://govarthanan.salkomdesignstudio.com/case-studies/unbond/
+UNBOND tracks an employment bond: days left, exit documents, salary growth. It is live on Google Play, and it learned to rescue itself from a bug I could not reproduce on demand.
+
+### A Dashboard With One User, Built Like It Has a Thousand Attackers (UNBOND Admin)
+Page: https://govarthanan.salkomdesignstudio.com/case-studies/unbond-admin/
+The control room for UNBOND: users, premium, banners, push notifications. Only I can log in, so I made logging in the hardest thing to do.
+
+### I Wrote 617 Animations, Then Wrote a Court to Stop Them Changing (SDS Motion Forge)
+Page: https://govarthanan.salkomdesignstudio.com/case-studies/sds-motion-forge/
+SDS Motion Forge: CSS animations you add with one class name. 2,300+ organic npm downloads, zero paid marketing, and a build that fails if I break anything someone already uses.
+
+### The PDF Whose Words You Can Still Copy (FrameStack PDF)
+Page: https://govarthanan.salkomdesignstudio.com/case-studies/framestack-pdf/
+FrameStack PDF: a Figma plugin that exports many frames as one PDF, picks the settings for you, and keeps the text selectable and in reading order. 49 users and 7 releases since May 2026.
+
+### A Law Firm Website That Refuses to Lie About Your Enquiry (Neethi Law Firm)
+Page: https://govarthanan.salkomdesignstudio.com/case-studies/neethi-law-firm/
+Neethi Law Firm: a five-page site for a Chennai firm of advocates, twelve practice areas explained in plain words, and an enquiry form that is honest about what it can't do yet.
+
+### Teaching AI to Grade a Judgement Call, Without Letting It Be Cheated (UXORA)
+Page: https://govarthanan.salkomdesignstudio.com/case-studies/uxora/
+UXORA is a Flutter app that hands you a realistic product scenario every day, asks you to choose and explain why, and has AI score your reasoning. It is still in development, payments run in Razorpay test mode, and most of the story is about stopping people (including me) from gaming it.

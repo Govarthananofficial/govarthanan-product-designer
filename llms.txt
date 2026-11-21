@@ -37,11 +37,3 @@
 ## Optional
 - [Full text of this site](https://govarthanan.salkomdesignstudio.com/llms-full.txt)
 - [Résumé (PDF)](https://govarthanan.salkomdesignstudio.com/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf)
-
-## Case studies
-- The App That Restarts Itself When It Gets Stuck (UNBOND): https://govarthanan.salkomdesignstudio.com/case-studies/unbond/
-- A Dashboard With One User, Built Like It Has a Thousand Attackers (UNBOND Admin): https://govarthanan.salkomdesignstudio.com/case-studies/unbond-admin/
-- I Wrote 617 Animations, Then Wrote a Court to Stop Them Changing (SDS Motion Forge): https://govarthanan.salkomdesignstudio.com/case-studies/sds-motion-forge/
-- The PDF Whose Words You Can Still Copy (FrameStack PDF): https://govarthanan.salkomdesignstudio.com/case-studies/framestack-pdf/
-- A Law Firm Website That Refuses to Lie About Your Enquiry (Neethi Law Firm): https://govarthanan.salkomdesignstudio.com/case-studies/neethi-law-firm/
-- Teaching AI to Grade a Judgement Call, Without Letting It Be Cheated (UXORA): https://govarthanan.salkomdesignstudio.com/case-studies/uxora/

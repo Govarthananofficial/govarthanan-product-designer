@@ -1,8 +1,0 @@
-[
-  { "slug": "unbond", "file": "unbond.md", "project": "UNBOND", "work": "unbond" },
-  { "slug": "unbond-admin", "file": "unbond-admin.md", "project": "UNBOND Admin", "work": "unbond" },
-  { "slug": "sds-motion-forge", "file": "sds-motion-forge.md", "project": "SDS Motion Forge", "work": "sds-motion-forge" },
-  { "slug": "framestack-pdf", "file": "framestack-pdf.md", "project": "FrameStack PDF", "work": "framestack-pdf" },
-  { "slug": "neethi-law-firm", "file": "neethi-law-firm.md", "project": "Neethi Law Firm", "work": "neethi-law-firm" },
-  { "slug": "uxora", "file": "uxora.md", "project": "UXORA", "work": "uxora" }
-]

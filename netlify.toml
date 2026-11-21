@@ -194,13 +194,40 @@
   for = "/assets/shape3d.bundle.js"
   [headers.values]
     Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# The separate case-study pages were folded into the project pages: old addresses go to the project page (permanent redirect)
 [[redirects]]
-  from = "/content/*"
-  to = "/404.html"
-  status = 404
+  from = "/case-studies/unbond"
+  to = "/work/unbond/"
+  status = 301
   force = true
 [[redirects]]
-  from = "/scripts/*"
-  to = "/404.html"
-  status = 404
+  from = "/case-studies/sds-motion-forge"
+  to = "/work/sds-motion-forge/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/case-studies/framestack-pdf"
+  to = "/work/framestack-pdf/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/case-studies/neethi-law-firm"
+  to = "/work/neethi-law-firm/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/case-studies/uxora"
+  to = "/work/uxora/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/case-studies/unbond-admin"
+  to = "/work/unbond/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/case-studies"
+  to = "/work/"
+  status = 301
   force = true

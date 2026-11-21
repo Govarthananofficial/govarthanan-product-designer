@@ -329,12 +329,3 @@
     b.animate([{ scale: '1 1' }, { scale: '1.1 .9' }, { scale: '.92 1.08' }, { scale: '1.04 .97' }, { scale: '1 1' }], { duration: 650, easing: 'ease-out' });
   }, { passive: true });
 })();
-
-/* Case studies: while the site runs on this computer, on a Netlify preview address, or with ?dev in the address, every
-   unfinished "[add real ... here: ...]" placeholder is highlighted so it cannot be missed. On the live domain it stays plain text. */
-(function () {
-  try {
-    var h = location.hostname, dev = h === 'localhost' || h === '127.0.0.1' || /\.netlify\.app$/.test(h) || /[?&]dev\b/.test(location.search);
-    if (dev) document.documentElement.classList.add('is-dev');
-  } catch (e) { /* highlight is a convenience only */ }
-})();

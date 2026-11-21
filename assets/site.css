@@ -1414,3 +1414,16 @@ main p.rd-pending, main li.rd-pending, main dd.rd-pending, main blockquote.rd-pe
 .st-c .st-rail .gal figure { flex: 0 0 min(15rem, 62vw); scroll-snap-align: start; margin: 0; }
 @media (min-width: 64rem) { .st-qa { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; } }
 .st-ch--dark figcaption, .st-ch--dark .vid figcaption { color: var(--color-dark-muted); }
+
+.st-links { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-2); max-width: var(--measure); }
+.st-links a { display: flex; align-items: center; gap: var(--space-3); min-height: 3.25rem; padding: 0 var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-pill); color: var(--color-text); text-decoration: none; font-weight: 600; transition: border-color var(--t-fast), background var(--t-fast); }
+.st-links a:hover { border-color: var(--color-border-strong); background: var(--color-surface); }
+.st-links a span:first-of-type { flex: 1; }
+.st-links .ri { width: 1.125rem; height: 1.125rem; }
+.st-ch--dark .st-stack div { border-color: var(--color-dark-border); background: var(--color-dark-surface); }
+.st-ch--dark .st-stack b { color: var(--color-dark-text); }
+.st-ch--dark .st-stack span { color: var(--color-dark-muted); }
+.st-ch--dark .st-c .st-h3 { color: var(--color-dark-text); }
+.st-ch--dark .defs.st-tiles > div { border-color: var(--color-dark-border); background: var(--color-dark-surface); }
+.st-ch--dark .defs.st-tiles dt { color: var(--color-dark-text); }
+.st-ch--dark .defs.st-tiles dd { color: var(--color-dark-muted); }

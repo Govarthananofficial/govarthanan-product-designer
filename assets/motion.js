@@ -103,13 +103,15 @@
     var READ = '.hero-h, .hero-sub, .page-t, .lead, .stmt-h, .stmt-p, .contact-h > [aria-hidden="true"], .contact-p, .who-h, .who span';
     var all = gsap.utils.toArray(READ).filter(function (el) { var hid = el.closest('[aria-hidden="true"]'); return !el.closest('.sr') && !(hid && !hid.parentNode.classList.contains('contact-h')) && el.textContent.trim() && el.textContent.trim().split(' ').length <= 40; });   // short lines only: long paragraphs stay plain text (hundreds of per-word tweens made pages lag)
     var els = all.filter(function (el) { return !all.some(function (o) { return o !== el && o.contains(el); }); });
+    var rootStyle = getComputedStyle(document.documentElement);
+    function tokenColour(n) { return rootStyle.getPropertyValue(n).trim(); }   // the dim starting colour comes from the design tokens
     els.forEach(function (el) {
       if (el.getBoundingClientRect().top < window.innerHeight * 0.8) return;   // already on screen when the page opens: it stays fully readable
       var dark = !!el.closest('.stmt, .hiw-r--ax');
       var split = window.SplitText.create(el, { type: 'words', aria: 'none' });
       var finals = split.words.map(function (w) { return getComputedStyle(w).color; });   // the colour each word is meant to have
       readWords = readWords.concat(split.words);
-      gsap.fromTo(split.words, { color: dark ? '#7a7a75' : '#8f8f8f' }, {
+      gsap.fromTo(split.words, { color: tokenColour(dark ? '--color-dark-muted' : '--color-muted') }, {
         color: function (i) { return finals[i]; }, ease: 'none', stagger: 0.07,
         scrollTrigger: { trigger: el, start: 'top 88%', end: 'top 36%', scrub: true }
       });

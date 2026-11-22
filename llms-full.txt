@@ -28,7 +28,7 @@ I like good design, and I like working products more. When something doesn’t w
 - Product design: Why before what. I start with who is stuck and why, then draw the flows, wireframes and a clickable prototype for dashboards, web apps and mobile apps.
 - UI design: Pretty is the bonus. High-fidelity Figma screens built to survive development, responsive from phone to desktop.
 - Design systems: Decide once, reuse often. Reusable components and motion rules that design and development both work from. SDS Motion Forge is the one I publish: 617 animations behind one written spec.
-- Going live: Figma is where it starts. I take designs into HTML, CSS and JavaScript, and build front ends in Angular and Flutter with GSAP for motion: components, routing and modules, not only the screens. AI writes the deeper logic from my spec, so what you approved is what ships.
+- Going live: Figma is where it starts. I take designs into HTML, CSS and JavaScript, and build front ends in Angular and Flutter with GSAP for motion: components, routing and modules, not only the screens. AI writes the logic behind them.
 
 ## Experience
 ### Product Designer, SolvEdge Inc.
@@ -39,7 +39,7 @@ I like good design, and I like working products more. When something doesn’t w
 - Everything goes through a design-review cycle with the team manager and the delivery head.
 Live links:
 - SolvEdge (Live website): https://solvedge.com
-- Practice analysis (Live website): https://rcm.solvedge.com
+- SolvEdge RCM website (Live website): https://rcm.solvedge.com
 
 ### UI/UX Designer, JRK Consulting Services Pvt Ltd
 Mar 2024 – Jul 2026. Chennai · Trainee, then Junior, then UI/UX Designer.
@@ -73,7 +73,7 @@ Link: https://theauraeliteevents.com/
 Problem: A brand-new event needed an identity, an audience and ticket sales on a short runway: River Rumble Blast, a New Year’s Eve event in Pondicherry, with none of it in place.
 My role: Project lead and creative direction, through Salkom Design Studio. I led a three-person team, managed the client, and designed and developed the event website, using AI for the logic.
 What I designed: The event identity, the campaign creatives and the event website, with the campaign run across Instagram, WhatsApp, Meta ads and BookMyShow.
-Result: 1,200+ tickets sold, 200+ of them in the final week, with 2.3M+ total ad reach across five states.
+Result: 1,200+ tickets sold, 200+ of them in the final week, across five states. Four awareness campaigns reached 2.3M+ people between them, counted per campaign.
 
 ### SDS Motion Forge (Own product · Open source)
 Type: Open-source library. Status: Live on npm.

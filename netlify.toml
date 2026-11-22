@@ -59,6 +59,21 @@
   status = 404
   force = true
 
+[[redirects]]
+  from = "/FACTS.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/NEEDS-INPUT.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/RESUME-COPY.md"
+  to = "/404.html"
+  status = 404
+  force = true
 # Security basics on every page
 [[headers]]
   for = "/*"

@@ -4,3 +4,9 @@ node_modules/
 Thumbs.db
 *.log
 .netlify/
+
+# Internal working notes: never commit or deploy
+FACTS.md
+NEEDS-INPUT.md
+RESUME-COPY.md
+.claude/

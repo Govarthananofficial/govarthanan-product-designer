@@ -27,7 +27,7 @@ I like good design, and I like working products more. When something doesn’t w
 ## What I do
 - Product design: Why before what. I start with who is stuck and why, then draw the flows, wireframes and a clickable prototype for dashboards, web apps and mobile apps.
 - UI design: Pretty is the bonus. High-fidelity Figma screens built to survive development, responsive from phone to desktop.
-- Design systems: Decide once, reuse often. Reusable components and motion rules that design and development both work from. SDS Motion Forge is the one I publish: 617 animations behind one written spec.
+- Design systems: Decide once, reuse often. Reusable components and motion rules that design and development both work from. SDS Motion Forge is the one I publish: 629 animations behind one written spec.
 - Going live: Figma is where it starts. I take designs into HTML, CSS and JavaScript, and build front ends in Angular and Flutter with GSAP for motion: components, routing and modules, not only the screens. AI writes the logic behind them.
 
 ## Experience
@@ -81,7 +81,7 @@ Page: https://govarthanan.salkomdesignstudio.com/work/sds-motion-forge/
 Link: https://www.npmjs.com/package/@salkomdesignstudio/sds-motion-forge
 Problem: I kept needing the same CSS animations on different projects, and kept writing them again.
 My role: I designed and developed it, solo, as open source. For the logic I used AI.
-What I designed: 617 CSS animations, one class name each, with a written motion spec, design tokens, per-category bundles and packages for Tailwind, React, Angular and Web Components. Every release has to pass automated checks for compatibility, reduced motion, size and visual changes.
+What I designed: 629 CSS animations, one class name each, with a written motion spec, design tokens, per-category bundles and packages for Tailwind, React, Angular and Web Components. Every release has to pass automated checks for compatibility, reduced motion, size and visual changes.
 Result: 2,300+ organic npm downloads. Zero paid marketing.
 
 ### FrameStack PDF (Own product · Figma plugin)

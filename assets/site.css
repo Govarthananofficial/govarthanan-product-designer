@@ -1427,3 +1427,7 @@ main p.rd-pending, main li.rd-pending, main dd.rd-pending, main blockquote.rd-pe
 .st-ch--dark .defs.st-tiles > div { border-color: var(--color-dark-border); background: var(--color-dark-surface); }
 .st-ch--dark .defs.st-tiles dt { color: var(--color-dark-text); }
 .st-ch--dark .defs.st-tiles dd { color: var(--color-dark-muted); }
+
+
+/* Home hero intro: one step down the type scale so the longer line fits calmly */
+.hero-copy .hero-sub { font-size: var(--fs-body); }

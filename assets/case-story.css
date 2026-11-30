@@ -1,42 +1,35 @@
-/* Aura Elite Events case study: number highlights and a tighter reading typography. Loads after site.min.css. */
+/* Case studies. Uses only the site's design tokens (site.css :root): no colours, sizes or radii of its own. Loads after site.min.css. */
 
-/* Numbers: a soft marker highlight. They stay near-black while the surrounding text is still grey and darkens on scroll. */
+/* Numbers: the same ink and a heavier weight. In text that is still grey and darkens on scroll, the figures are already ink,
+   so they read first. No background, no accent colour. */
 .story mark.num {
+  background: none;
   color: var(--color-text);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
-  background: linear-gradient(transparent 58%, #ffe08a 58%, #ffe08a 92%, transparent 92%);
-  padding: 0 0.12em;
-  margin: 0 -0.04em;
-  border-radius: 2px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
-.st-hook mark.num { font-weight: 700; }
-.defs.st-tiles dd mark.num { color: var(--color-text); }
 
-/* Typography */
-.story .st-title { letter-spacing: -0.045em; line-height: 1.02; text-wrap: balance; }
-.story .st-hook { font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.05rem); line-height: 1.28; letter-spacing: -0.025em; font-weight: 600; max-width: 34ch; }
-.story .st-h2 { font-size: clamp(2.1rem, 1.5rem + 2vw, 3rem); letter-spacing: -0.04em; line-height: 1.05; font-weight: 700; max-width: 18ch; }
-.story .st-n { font-weight: 600; letter-spacing: 0.12em; }
-.story .st-c .lead { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.95rem); line-height: 1.3; letter-spacing: -0.025em; font-weight: 600; max-width: 36ch; text-wrap: balance; }
-.story .st-c p { font-size: 1.0625rem; line-height: 1.7; letter-spacing: -0.003em; text-wrap: pretty; }
-.story .st-c p b { font-weight: 700; letter-spacing: -0.01em; }
-.story .st-h3 { font-size: 1.35rem; letter-spacing: -0.025em; font-weight: 700; }
-.story .st-facts b, .story .stats b { letter-spacing: -0.05em; font-weight: 700; }
-.story .st-facts span, .story .stats span { line-height: 1.5; }
-.story .defs.st-tiles dt { letter-spacing: -0.015em; font-weight: 700; }
-.story .defs.st-tiles dd { line-height: 1.6; }
-.story .steps b { letter-spacing: -0.015em; font-weight: 700; }
-.story .st-qa h3 { font-weight: 700; letter-spacing: -0.02em; }
-.story .st-meta dd { line-height: 1.5; }
-.story figcaption { font-size: 0.875rem; line-height: 1.45; }
+/* Reading text */
+.story .st-c p { line-height: var(--lh-body); text-wrap: pretty; }
+.story .st-c p b { font-weight: 700; }
+.story .st-c .lead { text-wrap: balance; }
+.story .st-meta dd { line-height: var(--lh-body); }
+.story figcaption { line-height: var(--lh-body); }
 
-/* The pass poster: show it whole, not cropped */
-.story .gal--phones img[src*="ticket-price-details"] { height: auto; aspect-ratio: 880 / 1100; object-fit: contain; background: #18191c; }
+/* A poster shown whole, not cropped */
+.story .gal--phones img[src*="ticket-price-details"] { height: auto; aspect-ratio: 880 / 1100; object-fit: contain; background: var(--color-dark-surface); }
 
-@media (max-width: 40rem) {
-  .story .st-c p { font-size: 1rem; line-height: 1.65; }
-}
+/* "The build in depth": folded sections for readers who want the detail */
+.story .st-depth { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
+.story .st-depth > details { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
+.story .st-depth > details > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 3.5rem; padding: 0 var(--space-6); cursor: pointer; list-style: none; font-size: var(--fs-body-lg); font-weight: 600; letter-spacing: -0.02em; transition: background var(--t-fast); }
+.story .st-depth > details > summary::-webkit-details-marker { display: none; }
+.story .st-depth > details > summary::after { content: "+"; flex: none; font-size: var(--fs-h4); font-weight: 500; color: var(--color-muted); line-height: 1; }
+.story .st-depth > details[open] > summary::after { content: "−"; }
+.story .st-depth > details > summary:hover { background: var(--color-surface); border-radius: var(--radius-lg); }
+.story .st-depth > details > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-lg); }
+.story .st-depth > details > .st-depth-body { padding: 0 var(--space-6) var(--space-6); }
+.story .st-depth .st-depth-body > :first-child { margin-top: 0; }
+.story .st-depth .st-more { margin-top: var(--space-4); }
+.story .st-ch .st-depth .st-h3 { margin-top: var(--space-8); }

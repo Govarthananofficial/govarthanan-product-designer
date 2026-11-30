@@ -27,7 +27,7 @@ I like good design, and I like working products more. When something doesn’t w
 ## What I do
 - Product design: Why before what. I start with who is stuck and why, then draw the flows, wireframes and a clickable prototype for dashboards, web apps and mobile apps.
 - UI design: Pretty is the bonus. High-fidelity Figma screens built to survive development, responsive from phone to desktop.
-- Design systems: Decide once, reuse often. Reusable components and motion rules that design and development both work from. SDS Motion Forge is the one I publish: 629 animations behind one written spec.
+- Design systems: Decide once, reuse often. Reusable components and motion rules that design and development both work from. SDS Motion Forge is the one I publish: 617 animations behind one written spec.
 - Going live: Figma is where it starts. I take designs into HTML, CSS and JavaScript, and build front ends in Angular and Flutter with GSAP for motion: components, routing and modules, not only the screens. AI writes the logic behind them.
 
 ## Experience
@@ -52,7 +52,7 @@ Mar 2024 – Jul 2026. Chennai · Trainee, then Junior, then UI/UX Designer.
 
 ### Product Designer, Salkom Design Studio
 Jul 2025 – Present. Puducherry · Founder of my own studio.
-- Aura Elite Events: made the brand, directed a hired team of four and ran a 20-day ticket campaign. The client reported 1,200 tickets sold.
+- Aura Elite Events: made the brand, directed a hired team of four and ran a 20-day ticket campaign for River Rumble Blast at Hotel Puduvai Ashok. The client reported about 1,200 tickets sold.
 - Designed and built websites for clients including Neethi Law Firm and PowerHouse.
 - Designed, built and published my own products: UNBOND, SDS Motion Forge and FrameStack PDF.
 
@@ -70,10 +70,11 @@ Result: Live on Google Play. 12 monthly active devices, a 5.0 average rating and
 Type: Brand and campaign. Status: Client work, Salkom Design Studio.
 Page: https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/
 Link: https://theauraeliteevents.com/
-Problem: A brand-new event needed an identity, an audience and ticket sales on a short runway: River Rumble Blast, a New Year’s Eve event in Pondicherry, with none of it in place.
-My role: Project lead and creative direction, through Salkom Design Studio. I made the brand, directed a hired team of four, and managed the client. A developer I hired built the event website and I reviewed it.
-What I designed: The event identity, the campaign creatives and the event website, with the campaign run across Instagram, WhatsApp, Meta ads and BookMyShow.
-Result: the client reported 1,200 tickets sold; they closed sales by phone, WhatsApp and BookMyShow, and I never saw the sales count. I ran a last-minute push to fill about 200 remaining places; the client told me 100 or more new customers bought tickets in that period. Four awareness campaigns reached 2.3M+ people between them, counted per campaign.
+Problem: Aura Elite Events had a venue, an event name and 30 days, with no brand, no audience and no website. The event was River Rumble Blast, a New Year’s Eve party at Hotel Puduvai Ashok in Pondicherry.
+My role: Project lead and creative director, through Salkom Design Studio, my own studio. I made the logo (concepts with Gemini, finished in Illustrator), the identity, the colour system, the poster direction and the campaign concept. I hired and directed four people (a graphic designer, a video editor, a digital marketer and a website developer) and reviewed every asset. My former colleague built the website; I reviewed its design and ticket flow, bought the domain on GoDaddy (the client paid), pointed the DNS at Netlify and connected GitHub. The marketer ran the Meta ads and wrote the SEO, and I checked the results in Ads Manager myself.
+Research: I watched who visited on two weekends and took Zomato delivery shifts to ask customers where they worked. By my recollection 7 or 8 in 10 worked in IT. I recorded no counts, so this is observation and not a survey.
+What I made: the brand, the posters, sponsor brochures (from the client’s content), vendor pamphlets, ID cards, a stage backdrop, and the campaign videos through the team.
+Result: The client reported about 1,200 tickets sold, their target. They closed sales by phone, WhatsApp and BookMyShow, and I never saw the sales count. The client asked me to push to fill about 200 more places and told me 100 or more new customers bought tickets then. Instagram Insights for 22 Nov to 21 Dec showed 1,897,617 views (93.3% from ads) and 2,084,719 accounts reached. The client’s ad budget was ₹12,000, with about ₹10,000 spent.
 
 ### SDS Motion Forge (Own product · Open source)
 Type: Open-source library. Status: Live on npm.
@@ -81,8 +82,8 @@ Page: https://govarthanan.salkomdesignstudio.com/work/sds-motion-forge/
 Link: https://www.npmjs.com/package/@salkomdesignstudio/sds-motion-forge
 Problem: I kept needing the same CSS animations on different projects, and kept writing them again.
 My role: I designed and developed it, solo, as open source. For the logic I used AI.
-What I designed: 629 CSS animations, one class name each, with a written motion spec, design tokens, per-category bundles and packages for Tailwind, React, Angular and Web Components. Every release has to pass automated checks for compatibility, reduced motion, size and visual changes.
-Result: 2,300+ organic npm downloads. Zero paid marketing.
+What I designed: 617 CSS animations in six categories (text 117, buttons 100, inputs 100, cards 100, loaders 100, scroll 100), one class name each, plus 7 cursor-reactive effects, with a written motion spec, design tokens, per-category bundles and packages for Tailwind, React, Angular and Web Components, and an MCP server so AI tools can use it. Every release has to pass automated checks for compatibility, reduced motion, size and visual changes.
+Result: Published on npm as version 5.1.0. npm counted 1,638 downloads from 1 June to 30 November 2026. That includes installs by build servers and bots. Zero paid marketing.
 
 ### FrameStack PDF (Own product · Figma plugin)
 Type: Figma plugin. Status: Live in Figma Community · 7 releases since May 2026.
@@ -130,3 +131,13 @@ What I designed: A five-page website (Home, About, Team, Careers and Contact) wi
 - Behance: https://www.behance.net/govarthananuxui
 - GitHub: https://github.com/salkomdesignstudio
 - Book a call (Calendly): https://calendly.com/salkomdesignstudio
+
+## Questions people ask
+- Did Gova build the Aura Elite Events website? No. A developer he hired, his former colleague, built it. He reviewed typography, colour, contrast, content, the ticket flow and responsiveness, bought the domain on GoDaddy (the client paid), pointed the DNS at Netlify and connected GitHub. The digital marketer wrote the SEO.
+- How many tickets did the Aura campaign sell? The client reported about 1,200 tickets sold, their target. The client closed sales by phone, WhatsApp and BookMyShow, and Gova never saw the sales count, so he cannot say how many came from his own campaign.
+- Where was the Aura event? Hotel Puduvai Ashok, Opp. Indira Gandhi Stadium, Puducherry, on 31 December 2025.
+- Who ran the Aura ads? The hired digital marketer ran them. Gova reviewed reach and conversions in Ads Manager: four awareness campaigns reached 815.5K, 754.1K, 440.2K and 330.9K people at ₹2.27 to ₹3.02 per 1,000, and the sales reel cost ₹22.19 per conversation started. Those four figures overlap, so they should not be added into one total.
+- Is the Aura logo AI-made? He started with concepts from Gemini and finished the logo in Illustrator.
+- How did Gova research the Aura audience? By observation on two weekends and by asking customers on Zomato delivery shifts where they worked. He recorded no counts.
+- How many animations does SDS Motion Forge have? The published version (5.1.0 on npm) has 617 CSS animations plus 7 cursor-reactive effects. npm counted 1,638 downloads from 1 June to 30 November 2026.
+- Does Gova write code? He designs and develops front ends (HTML, CSS, Angular templates, Flutter UI widgets, basic JavaScript and routing) and decides the stack and deployment. AI, mainly Claude Code, writes the logic and backend, and he says so on every case study.

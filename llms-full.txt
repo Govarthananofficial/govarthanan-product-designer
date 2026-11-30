@@ -52,7 +52,7 @@ Mar 2024 – Jul 2026. Chennai · Trainee, then Junior, then UI/UX Designer.
 
 ### Product Designer, Salkom Design Studio
 Jul 2025 – Present. Puducherry · Founder of my own studio.
-- Aura Elite Events: led a three-person team and sold 1,200+ tickets, 200+ of them in the final week.
+- Aura Elite Events: made the brand, directed a hired team of four and ran a 20-day ticket campaign. The client reported 1,200 tickets sold.
 - Designed and built websites for clients including Neethi Law Firm and PowerHouse.
 - Designed, built and published my own products: UNBOND, SDS Motion Forge and FrameStack PDF.
 
@@ -71,9 +71,9 @@ Type: Brand and campaign. Status: Client work, Salkom Design Studio.
 Page: https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/
 Link: https://theauraeliteevents.com/
 Problem: A brand-new event needed an identity, an audience and ticket sales on a short runway: River Rumble Blast, a New Year’s Eve event in Pondicherry, with none of it in place.
-My role: Project lead and creative direction, through Salkom Design Studio. I led a three-person team, managed the client, and designed and developed the event website, using AI for the logic.
+My role: Project lead and creative direction, through Salkom Design Studio. I made the brand, directed a hired team of four, and managed the client. A developer I hired built the event website and I reviewed it.
 What I designed: The event identity, the campaign creatives and the event website, with the campaign run across Instagram, WhatsApp, Meta ads and BookMyShow.
-Result: 1,200+ tickets sold, 200+ of them in the final week, across five states. Four awareness campaigns reached 2.3M+ people between them, counted per campaign.
+Result: the client reported 1,200 tickets sold; they closed sales by phone, WhatsApp and BookMyShow, and I never saw the sales count. I ran a last-minute push to fill about 200 remaining places. Four awareness campaigns reached 2.3M+ people between them, counted per campaign.
 
 ### SDS Motion Forge (Own product · Open source)
 Type: Open-source library. Status: Live on npm.

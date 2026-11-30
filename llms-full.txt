@@ -73,7 +73,7 @@ Link: https://theauraeliteevents.com/
 Problem: A brand-new event needed an identity, an audience and ticket sales on a short runway: River Rumble Blast, a New Year’s Eve event in Pondicherry, with none of it in place.
 My role: Project lead and creative direction, through Salkom Design Studio. I made the brand, directed a hired team of four, and managed the client. A developer I hired built the event website and I reviewed it.
 What I designed: The event identity, the campaign creatives and the event website, with the campaign run across Instagram, WhatsApp, Meta ads and BookMyShow.
-Result: the client reported 1,200 tickets sold; they closed sales by phone, WhatsApp and BookMyShow, and I never saw the sales count. I ran a last-minute push to fill about 200 remaining places. Four awareness campaigns reached 2.3M+ people between them, counted per campaign.
+Result: the client reported 1,200 tickets sold; they closed sales by phone, WhatsApp and BookMyShow, and I never saw the sales count. I ran a last-minute push to fill about 200 remaining places; the client told me 100 or more new customers bought tickets in that period. Four awareness campaigns reached 2.3M+ people between them, counted per campaign.
 
 ### SDS Motion Forge (Own product · Open source)
 Type: Open-source library. Status: Live on npm.

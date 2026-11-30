@@ -33,3 +33,35 @@
 .story .st-depth .st-depth-body > :first-child { margin-top: 0; }
 .story .st-depth .st-more { margin-top: var(--space-4); }
 .story .st-ch .st-depth .st-h3 { margin-top: var(--space-8); }
+
+/* ---------- Layout: slim chapter bar, two-column chapters, an at-a-glance row ---------- */
+
+/* At a glance: problem, my part, result */
+.story .st-glance { padding-block: var(--space-8) var(--space-2); }
+.story .st-glance-g { display: grid; gap: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
+.story .st-glance-k { margin: 0 0 var(--space-2); color: var(--color-muted); font-size: var(--fs-caption); letter-spacing: 0.06em; text-transform: uppercase; }
+.story .st-glance-g p:not(.st-glance-k) { margin: 0; max-width: 34ch; font-size: var(--fs-body-lg); line-height: var(--lh-heading); letter-spacing: -0.015em; font-weight: 500; color: var(--color-text); }
+@media (min-width: 48rem) { .story .st-glance-g { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-10); } }
+
+/* The chapter list becomes a slim sticky bar that sits under the header, full width, with a progress line */
+.story .st-wrap { display: block; padding-block: 0 var(--space-12); }
+.story .st-aside { position: sticky; top: var(--hdr); z-index: 5; margin-inline: calc(-1 * var(--pad, 0px)); padding: var(--space-3) var(--pad, 0px) 0; background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+.story .st-aside-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.story .st-aside ol { display: flex; flex-direction: row; flex-wrap: nowrap; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-3); }
+.story .st-aside a { padding: 0 var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-pill); white-space: nowrap; align-items: center; min-height: 2.75rem; background: transparent; transition: color var(--t-fast), background var(--t-fast), border-color var(--t-fast); }
+.story .st-aside a[aria-current="true"] { background: var(--color-text); color: var(--color-on-accent); border-color: var(--color-text); font-weight: 600; }
+.story .st-aside a[aria-current="true"]::before { content: none; }
+.story .st-prog { margin: 0 calc(-1 * var(--pad, 0px)); height: 0.125rem; border-radius: 0; }
+
+/* Chapters: a short title on the left that stays in view, the content on the right */
+.story .st-ch { display: grid; gap: var(--space-5); padding-block: var(--space-12); scroll-margin-top: calc(var(--hdr) + 5rem); }
+.story .st-ch:first-child { padding-top: var(--space-12); border-top: 0; }
+.story .st-h2 { max-width: none; margin: 0; font-size: var(--fs-h4); line-height: var(--lh-heading); letter-spacing: -0.03em; font-weight: 600; }
+.story .st-c { margin-top: 0; min-width: 0; }
+@media (min-width: 64rem) {
+  .story .st-ch { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: var(--space-16); }
+  .story .st-ch > .st-h2 { position: sticky; top: calc(var(--hdr) + 6rem); align-self: start; }
+}
+
+/* Tiles: three across at most, so each reads comfortably */
+.story .st-c .defs.st-tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); }

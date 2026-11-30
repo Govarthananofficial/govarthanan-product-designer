@@ -69,3 +69,10 @@
 .story .st-wide img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
 .story .st-wide figcaption { margin-top: var(--space-2); color: var(--color-muted); }
 @media (min-width: 48rem) { .story .st-posters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Sponsor brochures: landscape pages, two across */
+.story .st-docs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-6); }
+.story .st-docs figure { margin: 0; }
+.story .st-docs img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.story .st-docs figcaption { margin-top: var(--space-2); color: var(--color-muted); }
+@media (min-width: 48rem) { .story .st-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

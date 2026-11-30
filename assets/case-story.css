@@ -58,3 +58,14 @@
 
 /* Without a side list, the story uses the full width */
 .story .st-wrap { display: block; padding-block: 0 var(--space-12); }
+
+/* Posters in campaign order */
+.story .st-posters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
+.story .st-posters figure { margin: 0; }
+.story .st-posters img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.story .st-posters figcaption { margin-top: var(--space-2); color: var(--color-muted); }
+.story .st-posters figcaption b { color: var(--color-text); font-weight: 600; }
+.story .st-wide { margin: var(--space-6) 0 0; }
+.story .st-wide img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.story .st-wide figcaption { margin-top: var(--space-2); color: var(--color-muted); }
+@media (min-width: 48rem) { .story .st-posters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

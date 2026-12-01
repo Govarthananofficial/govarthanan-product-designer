@@ -20,6 +20,7 @@
   var hoverEl = null, focusEl = null, lookEl = null;
   var lastInput = Date.now(), sleeping = false, lastReact = 0, glanceTimer = 0, blinkTimer = 0;
   var stateTimers = {};
+  var MOODS = ['curious', 'excited', 'surprised', 'thinking', 'happy', 'error', 'love', 'wink', 'focus', 'star', 'cry', 'meh', 'dizzy'];
 
   /* the character: a soft blue speech bubble with two white eyes. No pupils and no mouth, so every expression is the shape of the eyes. */
   var BUBBLE = 'M78 330C78 215 150 138 300 138C450 138 545 190 545 320C545 400 520 470 455 520C438 535 432 560 440 590L450 636C380 610 300 570 230 548C120 535 78 460 78 330Z';
@@ -31,13 +32,13 @@
     '<clipPath id="mesk-c"><path d="' + BUBBLE + '"/></clipPath>' +
     '<filter id="mesk-b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>' +
     '</defs>' +
-    '<ellipse cx="300" cy="652" rx="140" ry="9" fill="#141414" opacity=".1"/>' +
+    '<ellipse class="mesk-shadow" cx="300" cy="652" rx="140" ry="9" fill="#141414" opacity=".1"/>' +
     '<g class="mesk-body">' +
     '<path d="' + BUBBLE + '" fill="url(#mesk-g)" stroke="#f3f3f5" stroke-opacity=".22" stroke-width="5"/>' +
     '<path d="' + BUBBLE + '" fill="url(#mesk-t)"/>' +
     '<g clip-path="url(#mesk-c)"><path d="' + BUBBLE + '" fill="none" stroke="#a8a8a8" stroke-width="24" opacity=".5" filter="url(#mesk-b)"/></g>' +
     '<path d="M122 262C140 188 210 158 292 156" fill="none" stroke="#f3f3f5" stroke-width="15" stroke-linecap="round" opacity=".2"/>' +
-    '<g class="mesk-eyes"><ellipse class="mesk-eye" cx="228" cy="318" rx="30" ry="72" fill="url(#mesk-e)"/><ellipse class="mesk-eye" cx="377" cy="318" rx="30" ry="72" fill="url(#mesk-e)"/></g>' +
+    '<g class="mesk-eyes"><ellipse class="mesk-eye" cx="228" cy="318" rx="30" ry="72" fill="url(#mesk-e)"/><ellipse class="mesk-eye" cx="377" cy="318" rx="30" ry="72" fill="url(#mesk-e)"/><g transform="translate(228 312) scale(.62)"><path class="mesk-alt mesk-heart" d="M0 -16C-14 -44 -52 -30 -52 2C-52 28 -22 46 0 66C22 46 52 28 52 2C52 -30 14 -44 0 -16Z"/></g><g transform="translate(377 312) scale(.62)"><path class="mesk-alt mesk-heart" d="M0 -16C-14 -44 -52 -30 -52 2C-52 28 -22 46 0 66C22 46 52 28 52 2C52 -30 14 -44 0 -16Z"/></g><path class="mesk-alt mesk-star" transform="translate(228 318) scale(.8)" d="M0 -52L15 -16L54 -14L24 10L34 48L0 26L-34 48L-24 10L-54 -14L-15 -16Z"/><path class="mesk-alt mesk-star" transform="translate(377 318) scale(.8)" d="M0 -52L15 -16L54 -14L24 10L34 48L0 26L-34 48L-24 10L-54 -14L-15 -16Z"/><g transform="translate(214 404)"><path class="mesk-alt mesk-tear" d="M0 0C-10 18 -14 30 0 38C14 30 10 18 0 0Z"/></g><g transform="translate(391 404)"><path class="mesk-alt mesk-tear" d="M0 0C-10 18 -14 30 0 38C14 30 10 18 0 0Z"/></g></g>' +
     '<g class="mesk-mouth" fill="#f3f3f5" stroke="#f3f3f5" stroke-linecap="round" stroke-linejoin="round">' +
     '<path class="mesk-m mesk-m-smile" d="M262 440Q302 470 342 440" fill="none" stroke-width="14"/>' +
     '<path class="mesk-m mesk-m-grin" d="M250 430Q302 520 354 430Z" stroke-width="8"/>' +
@@ -46,6 +47,7 @@
     '<path class="mesk-m mesk-m-frown" d="M268 468Q302 438 336 468" fill="none" stroke-width="12"/>' +
     '<path class="mesk-m mesk-m-rest" d="M276 452Q302 462 328 452" fill="none" stroke-width="11"/>' +
     '</g>' +
+    '<g class="mesk-hat"><g class="mesk-h mesk-h-party"><path d="M300 52L352 150L248 150Z" fill="#7c3aed"/><path d="M268 112L332 112" stroke="#f5c542" stroke-width="12"/><circle cx="300" cy="50" r="13" fill="#f5c542"/></g><g class="mesk-h mesk-h-grad"><path d="M300 92L412 134L300 176L188 134Z" fill="#1f2937" stroke="#f3f3f5" stroke-opacity=".3" stroke-width="4"/><path d="M232 154V190Q300 214 368 190V154" fill="#374151"/><path d="M400 138V196" stroke="#f5c542" stroke-width="7"/><circle cx="400" cy="202" r="9" fill="#f5c542"/></g><g class="mesk-h mesk-h-phones"><path d="M122 300C112 120 488 120 478 300" fill="none" stroke="#374151" stroke-width="18"/><rect x="92" y="268" width="50" height="92" rx="22" fill="#4b5563"/><rect x="458" y="268" width="50" height="92" rx="22" fill="#4b5563"/></g><g class="mesk-h mesk-h-crown"><path d="M222 154L236 84L268 122L300 76L332 122L364 84L378 154Z" fill="#f5c542" stroke="#b7791f" stroke-width="5" stroke-linejoin="round"/><circle cx="300" cy="106" r="7" fill="#dc2626"/></g><g class="mesk-h mesk-h-beanie"><path d="M212 156C210 84 390 84 388 156Z" fill="#dc2626"/><rect x="204" y="146" width="192" height="26" rx="13" fill="#b91c1c"/><circle cx="300" cy="82" r="15" fill="#f3f3f5"/></g><g class="mesk-h mesk-h-chef"><circle cx="252" cy="108" r="36" fill="#f3f3f5"/><circle cx="300" cy="90" r="42" fill="#f3f3f5"/><circle cx="348" cy="108" r="36" fill="#f3f3f5"/><rect x="236" y="116" width="128" height="46" rx="8" fill="#e5e7eb"/></g></g>' +
     '<g class="mesk-zz" fill="#f3f3f5" stroke="#111" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-family="Manrope, system-ui, sans-serif" font-weight="700"><text x="548" y="176" font-size="96">z</text><text x="590" y="96" font-size="70">z</text><text x="628" y="36" font-size="50">z</text></g>' +
     '</g></svg>';
 
@@ -57,22 +59,32 @@
     cls(name, true); clearTimer(name);
     if (ms) stateTimers[name] = setTimeout(function () { cls(name, false); stateTimers[name] = 0; }, ms);
   }
-  function calm() { ['blink', 'curious', 'excited', 'surprised', 'thinking', 'happy', 'error'].forEach(function (n) { clearTimer(n); cls(n, false); }); tx = ty = lx = ly = 0; paint(); }
+  function calm() { MOODS.concat('blink').forEach(function (n) { clearTimer(n); cls(n, false); }); tx = ty = lx = ly = 0; paint(); }
 
   /* a short bounce or squash on the outer wrapper (the web animations API, so it never fights the CSS) */
   var MOVES = {
     hover: { frames: [{ transform: 'translateY(0) scale(1,1)' }, { transform: 'translateY(2px) scale(1.06,.93)', offset: .2 }, { transform: 'translateY(-8px) scale(.95,1.08)', offset: .55 }, { transform: 'translateY(0) scale(1.03,.97)', offset: .82 }, { transform: 'translateY(0) scale(1,1)' }], ms: 560 },
     click: { frames: [{ transform: 'scale(1,1)' }, { transform: 'scale(1.1,.88)', offset: .3 }, { transform: 'scale(.95,1.07)', offset: .65 }, { transform: 'scale(1,1)' }], ms: 380 },
     done: { frames: [{ transform: 'translateY(0) scale(1,1)' }, { transform: 'translateY(0) scale(1.1,.88)', offset: .18 }, { transform: 'translateY(-16px) scale(.94,1.1)', offset: .5 }, { transform: 'translateY(0) scale(1.08,.9)', offset: .8 }, { transform: 'translateY(0) scale(1,1)' }], ms: 620 },
+    nod: { frames: [{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(5px) rotate(-3deg)', offset: .25 }, { transform: 'translateY(-1px) rotate(1deg)', offset: .5 }, { transform: 'translateY(4px) rotate(-2deg)', offset: .75 }, { transform: 'translateY(0) rotate(0)' }], ms: 520 },
+    spin: { frames: [{ transform: 'rotate(0) scale(1,1)' }, { transform: 'rotate(180deg) scale(.88,1.1)', offset: .5 }, { transform: 'rotate(360deg) scale(1,1)' }], ms: 640 },
+    dance: { frames: [{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(-6px,-9px) rotate(-9deg)', offset: .17 }, { transform: 'translate(0,0) rotate(0)', offset: .34 }, { transform: 'translate(6px,-9px) rotate(9deg)', offset: .5 }, { transform: 'translate(0,0) rotate(0)', offset: .67 }, { transform: 'translate(-6px,-9px) rotate(-9deg)', offset: .83 }, { transform: 'translate(0,0) rotate(0)' }], ms: 1200 },
     startle: { frames: [{ transform: 'translateY(0) scale(1,1)' }, { transform: 'translateY(-12px) scale(.92,1.12)', offset: .3 }, { transform: 'translateY(0) scale(1.05,.95)', offset: .62 }, { transform: 'translateY(0) scale(1,1)' }], ms: 520 }
   };
   function move(kind) {
     if (reduce || !fx || !fx.animate) return;
-    var m = MOVES[kind]; fx.animate(m.frames, { duration: m.ms, easing: 'cubic-bezier(.3,.7,.4,1)' });
+    var m = MOVES[kind], o = { duration: m.ms, easing: 'cubic-bezier(.3,.7,.4,1)' }; fx.animate(m.frames, o);
+    /* the shadow shrinks and fades by as much as the character is lifted */
+    var sh = el.querySelector('.mesk-shadow');
+    if (sh && sh.animate) sh.animate(m.frames.map(function (f) { var t = /translateY\((-?[\d.]+)px\)|translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(f.transform), y = t ? parseFloat(t[1] !== undefined ? t[1] : t[3]) : 0, up = Math.max(0, -y), k = { transform: 'scale(' + (1 - Math.min(.45, up / 36)).toFixed(2) + ')', opacity: +(.1 * (1 - Math.min(.5, up / 30))).toFixed(3) }; if (f.offset !== undefined) k.offset = f.offset; return k; }), o);
   }
 
   /* MeskMascot.setState('thinking' | 'happy' | 'error', ms): the same states the chat uses, available to any script on the page */
-  w.MeskMascot = { setState: function (n, ms) { setState(n, ms); if (n === 'happy') move('done'); } };
+  w.MeskMascot = {
+    setState: function (n, ms) { setState(n, ms); if (n === 'happy') move('done'); },
+    play: function (kind) { if (MOVES[kind]) move(kind); },
+    setHat: function (name) { ['party', 'grad', 'phones', 'crown', 'beanie', 'chef'].forEach(function (h) { cls('hat-' + h, false); }); if (name) cls('hat-' + name, true); }
+  };
 
   /* ── where the eyes look ── */
   function measure() { var r = el.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height * 0.45; }
@@ -110,7 +122,7 @@
   }
   function nap() {
     if (reduce || d.hidden || openChat || sleeping) return;
-    if (Date.now() - lastInput > IDLE) { sleeping = true; ['curious', 'excited', 'surprised', 'thinking', 'happy', 'error'].forEach(function (n) { clearTimer(n); cls(n, false); }); cls('sleeping', true); tx = ty = 0; kick(); }
+    if (Date.now() - lastInput > IDLE) { sleeping = true; MOODS.forEach(function (n) { clearTimer(n); cls(n, false); }); cls('sleeping', true); tx = ty = 0; kick(); }
   }
   function blink() {
     clearTimeout(blinkTimer);
@@ -202,6 +214,7 @@
     el.setAttribute('aria-haspopup', 'dialog'); el.setAttribute('aria-expanded', 'false'); el.setAttribute('aria-controls', 'mesk-panel');
     el.innerHTML = '<span class="mesk-fx">' + SVG + '</span>';
     fx = el.firstChild;
+    var hat = d.body.getAttribute('data-mesk-hat'); if (hat) cls('hat-' + hat, true);
     d.body.appendChild(el);
     measure();
     el.addEventListener('click', function (e) { toggle(e.detail === 0); });

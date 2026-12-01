@@ -144,6 +144,7 @@ html.cm-open .mesk, html.cm-open .mesk-panel { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .mesk-svg, .mesk.is-sleeping .mesk-zz text, .mesk-typing i, .mesk-panel, .mesk-think { animation: none; }
   .mesk-eye, .mesk-zz, .mesk-link, .mesk-sq { transition: none; animation: none; }
+  .mesk.is-love .mesk-heart, .mesk.is-cry .mesk-tear, .mesk.is-dizzy .mesk-eyes { animation: none; }
   .mesk-log { scroll-behavior: auto; }
 }
 
@@ -169,3 +170,31 @@ html.cm-open .mesk, html.cm-open .mesk-panel { visibility: hidden; }
 .mesk.is-error .mesk-eye { transform: scale(0.92, 1.12); }
 .mesk.is-error .mesk-m-frown { opacity: 1; }
 .mesk.is-error .mesk-body { transform: rotate(-3deg); }
+
+/* more faces: love, star, wink, focus, meh, cry, dizzy */
+.mesk-alt { opacity: 0; transition: opacity 0.14s; fill: #f3f3f5; }
+.mesk-tear { fill: #f3f3f5; }
+.mesk-shadow { transform-box: fill-box; transform-origin: center; }
+.mesk.is-love .mesk-eye, .mesk.is-star .mesk-eye { opacity: 0; }
+.mesk-eye { transition: transform 0.14s ease-out, opacity 0.14s; }
+.mesk.is-love .mesk-heart { opacity: 1; transform-box: fill-box; transform-origin: center; animation: mesk-beat 0.7s ease-in-out infinite; }
+.mesk.is-star .mesk-star { opacity: 1; }
+.mesk.is-wink .mesk-eyes ellipse:nth-of-type(2) { transform: scaleY(0.08); }
+.mesk.is-focus .mesk-eye { transform: scale(1.1, 0.42); }
+.mesk.is-meh .mesk-eye { transform: scale(1, 0.38); }
+.mesk.is-cry .mesk-eye { transform: scale(0.95, 0.82); }
+.mesk.is-cry .mesk-tear { opacity: 0.85; animation: mesk-tear 1.1s ease-in infinite; }
+.mesk.is-dizzy .mesk-eye { transform: scale(0.8, 0.8); }
+.mesk.is-dizzy .mesk-eyes { animation: mesk-dizzy 0.9s linear infinite; }
+.mesk.is-love .mesk-m-smile, .mesk.is-star .mesk-m-smile, .mesk.is-wink .mesk-m-smile, .mesk.is-focus .mesk-m-smile, .mesk.is-meh .mesk-m-smile, .mesk.is-cry .mesk-m-smile, .mesk.is-dizzy .mesk-m-smile { opacity: 0; }
+.mesk.is-love .mesk-m-grin, .mesk.is-star .mesk-m-grin { opacity: 1; }
+.mesk.is-wink .mesk-m-smirk { opacity: 1; }
+.mesk.is-focus .mesk-m-rest, .mesk.is-meh .mesk-m-rest, .mesk.is-dizzy .mesk-m-rest { opacity: 1; }
+.mesk.is-cry .mesk-m-frown { opacity: 1; }
+@keyframes mesk-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+@keyframes mesk-tear { 0% { transform: translateY(0); opacity: 0.85; } 100% { transform: translateY(34px); opacity: 0; } }
+@keyframes mesk-dizzy { 0% { transform: translate(0.5rem, 0); } 25% { transform: translate(0, 0.5rem); } 50% { transform: translate(-0.5rem, 0); } 75% { transform: translate(0, -0.5rem); } 100% { transform: translate(0.5rem, 0); } }
+
+/* hats: off unless a page or script asks for one */
+.mesk-h { opacity: 0; }
+.mesk.is-hat-party .mesk-h-party, .mesk.is-hat-grad .mesk-h-grad, .mesk.is-hat-phones .mesk-h-phones, .mesk.is-hat-crown .mesk-h-crown, .mesk.is-hat-beanie .mesk-h-beanie, .mesk.is-hat-chef .mesk-h-chef { opacity: 1; }

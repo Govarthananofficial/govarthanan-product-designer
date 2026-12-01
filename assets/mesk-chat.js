@@ -96,7 +96,7 @@
       links(ans.l);
       if (ans.open) showForm(); else if (ans.form) offerForm();
       chips(moreChips(ans), 'row');
-      host.state('thinking', 1); host.state('happy', 900); host.bounce('done');
+      host.state('thinking', 1); host.state(ans.mood || 'happy', 1400); host.bounce(ans.mood === 'love' || ans.mood === 'star' ? 'done' : ans.mood === 'dizzy' ? 'spin' : 'nod');
       busy = false;
     }, wait);
   }
@@ -187,12 +187,22 @@
     return { a: kb.fallback, form: true, c: kb.chips };
   }
 
+  /* the face that fits what was said: thanks is love, a joke is a wink, a compliment is star eyes, a question it cannot answer is a shrug */
+  function moodFor(q, res) {
+    var n = String(q).toLowerCase();
+    if (!/[a-z]/.test(n)) return 'dizzy';
+    if (/\b(thank|thanks|thankyou|thx|tysm|appreciate)\b/.test(n)) return 'love';
+    if (/\b(joke|funny|haha|lol)\b/.test(n)) return 'wink';
+    if (/\b(love|awesome|amazing|beautiful|impressive|stunning|great|nice)\b/.test(n) && /\b(site|portfolio|design|work|page)\b/.test(n)) return 'star';
+    if (res && /^Sorry/.test(res.a || '')) return 'meh';
+    return null;
+  }
   function ask(q) {
     q = String(q || '').trim().slice(0, 300);
     if (!q || busy) return;
     clearSugg(); bubble(q, 'me'); input.value = ''; fitInput();
     if (/leave (him )?a message|message gova|contact form|send (him )?a message/i.test(q)) { reply({ a: 'Sure. Fill this in and it goes straight to Gova by email.', open: true, c: [] }); return; }
-    var res = answer(q); if (res && res.a && !res.form) setLast(res); reply(res);
+    var res = answer(q); if (res && res.a && !res.form) setLast(res); if (res) res.mood = moodFor(q, res); reply(res);
   }
 
   /* a small button under the answer, instead of a form that pops open on its own */
@@ -225,7 +235,7 @@
       fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: v.name, email: v.email, message: v.message, page: location.pathname, source: 'chat', website: String(fd.get('website') || ''), t: opened }) })
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (b) { return { ok: res.ok, b: b }; }); })
         .then(function (r) {
-          if (r.ok && r.b.ok) { f.remove(); formShown = false; bubble('Sent. Gova replies within a day.' + (r.b.confirmed !== false ? ' A copy is on its way to ' + v.email + '.' : ''), 'bot'); chips(kb.chips.slice(0, 4), 'row'); host.state('happy', 1100); host.bounce('done'); return; }
+          if (r.ok && r.b.ok) { f.remove(); formShown = false; bubble('Sent. Gova replies within a day.' + (r.b.confirmed !== false ? ' A copy is on its way to ' + v.email + '.' : ''), 'bot'); chips(kb.chips.slice(0, 4), 'row'); host.state('happy', 1300); host.bounce('dance'); return; }
           throw new Error('x');
         })
         .catch(function () { host.state('error', 2200); btn.disabled = false; btn.textContent = 'Send to Gova'; err.hidden = false; err.textContent = 'That didn’t go through. Your words are still here. Try again, or email ' + MAIL + '.'; });
@@ -275,7 +285,7 @@
       /* on a project's own page the chat opens with a short summary of Gova's work on it */
       setTimeout(function () {
         typing(false); bubble('Hi, I’m MESK. You’re on the ' + pg.name + ' page, so here’s the short version.', 'bot', true);
-        typing(true, 'Reading the case study…');
+        typing(true, 'Reading the case study…'); host.state('focus', 1200);
         setTimeout(function () {
           typing(false); bubble(pg.brief, 'bot'); links(pg.l);
           chips(['What else has Gova built?', 'How does he work?', 'Is he open to work?', 'How do I contact him?'], 'start');
@@ -284,7 +294,7 @@
       }, calm ? 80 : 450);
       return;
     }
-    setTimeout(function () { typing(false); bubble(kb.intro, 'bot', true); chips(kb.chips, 'start'); busy = false; host.state('excited', 800); host.bounce('hover'); }, calm ? 80 : 450);
+    setTimeout(function () { typing(false); bubble(kb.intro, 'bot', true); chips(kb.chips, 'start'); busy = false; host.state('excited', 900); host.bounce('spin'); }, calm ? 80 : 450);
   }
   /* the project this page is about, if it is one of the case-study pages */
   function pageProject() {

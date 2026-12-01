@@ -87,7 +87,7 @@
     return out;
   }
   function reply(ans) {
-    busy = true; typing(true, 'Thinking…'); host.state('curious', 2200);
+    busy = true; typing(true, 'Thinking…'); host.state('thinking', 2400);
     var calm = host.reduce(), wait = calm ? 250 : 1750 + Math.min(450, (ans.a || '').length * 1.5);
     if (!calm) { setTimeout(function () { if (busy) typing(true, 'Searching the site…'); }, 600); setTimeout(function () { if (busy) typing(true, 'Finding the answer…'); }, 1200); }
     setTimeout(function () {
@@ -96,7 +96,7 @@
       links(ans.l);
       if (ans.open) showForm(); else if (ans.form) offerForm();
       chips(moreChips(ans), 'row');
-      host.state('excited', 700); host.bounce('hover');
+      host.state('thinking', 1); host.state('happy', 900); host.bounce('done');
       busy = false;
     }, wait);
   }
@@ -225,10 +225,10 @@
       fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: v.name, email: v.email, message: v.message, page: location.pathname, source: 'chat', website: String(fd.get('website') || ''), t: opened }) })
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (b) { return { ok: res.ok, b: b }; }); })
         .then(function (r) {
-          if (r.ok && r.b.ok) { f.remove(); formShown = false; bubble('Sent. Gova replies within a day.' + (r.b.confirmed !== false ? ' A copy is on its way to ' + v.email + '.' : ''), 'bot'); chips(kb.chips.slice(0, 4), 'row'); host.state('excited', 900); host.bounce('hover'); return; }
+          if (r.ok && r.b.ok) { f.remove(); formShown = false; bubble('Sent. Gova replies within a day.' + (r.b.confirmed !== false ? ' A copy is on its way to ' + v.email + '.' : ''), 'bot'); chips(kb.chips.slice(0, 4), 'row'); host.state('happy', 1100); host.bounce('done'); return; }
           throw new Error('x');
         })
-        .catch(function () { btn.disabled = false; btn.textContent = 'Send to Gova'; err.hidden = false; err.textContent = 'That didn’t go through. Your words are still here. Try again, or email ' + MAIL + '.'; });
+        .catch(function () { host.state('error', 2200); btn.disabled = false; btn.textContent = 'Send to Gova'; err.hidden = false; err.textContent = 'That didn’t go through. Your words are still here. Try again, or email ' + MAIL + '.'; });
     });
     f.querySelector('.mesk-cancel').addEventListener('click', function () { f.remove(); formShown = false; chips(kb.chips.slice(0, 4), 'row'); input.focus(); });
     log.appendChild(f); log.scrollTop = Math.max(0, f.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 12);
@@ -382,7 +382,7 @@
             /* the facts load once; the panel opens straight away with a short wait */
             panel.hidden = false; host.opened(true); typing(true);
             fetch('/assets/mesk-kb.json' + host.ver).then(function (r) { return r.json(); }).then(function (j) { kb = j; typing(false); startConversation(); S.open = true; save(); if (fromKeyboard || w.matchMedia('(pointer: fine)').matches) setTimeout(function () { input.focus(); }, 40); })
-              .catch(function () { typing(false); bubble('I couldn’t load my notes just now. You can email Gova at ' + MAIL + ' or try again in a moment.', 'bot'); });
+              .catch(function () { host.state('error', 2500); typing(false); bubble('I couldn’t load my notes just now. You can email Gova at ' + MAIL + ' or try again in a moment.', 'bot'); });
             return;
           }
           if (panel.hidden) open(fromKeyboard); else close(!!fromKeyboard);

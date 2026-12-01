@@ -43,6 +43,7 @@
     '<path class="mesk-m mesk-m-grin" d="M250 430Q302 520 354 430Z" stroke-width="8"/>' +
     '<ellipse class="mesk-m mesk-m-o" cx="302" cy="456" rx="17" ry="24" stroke="none"/>' +
     '<path class="mesk-m mesk-m-smirk" d="M270 450Q304 458 340 430" fill="none" stroke-width="14"/>' +
+    '<path class="mesk-m mesk-m-frown" d="M268 468Q302 438 336 468" fill="none" stroke-width="12"/>' +
     '<path class="mesk-m mesk-m-rest" d="M276 452Q302 462 328 452" fill="none" stroke-width="11"/>' +
     '</g>' +
     '<g class="mesk-zz" fill="#f3f3f5" stroke="#111" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-family="Manrope, system-ui, sans-serif" font-weight="700"><text x="548" y="176" font-size="96">z</text><text x="590" y="96" font-size="70">z</text><text x="628" y="36" font-size="50">z</text></g>' +
@@ -56,18 +57,22 @@
     cls(name, true); clearTimer(name);
     if (ms) stateTimers[name] = setTimeout(function () { cls(name, false); stateTimers[name] = 0; }, ms);
   }
-  function calm() { ['blink', 'curious', 'excited', 'surprised'].forEach(function (n) { clearTimer(n); cls(n, false); }); tx = ty = lx = ly = 0; paint(); }
+  function calm() { ['blink', 'curious', 'excited', 'surprised', 'thinking', 'happy', 'error'].forEach(function (n) { clearTimer(n); cls(n, false); }); tx = ty = lx = ly = 0; paint(); }
 
   /* a short bounce or squash on the outer wrapper (the web animations API, so it never fights the CSS) */
   var MOVES = {
     hover: { frames: [{ transform: 'translateY(0) scale(1,1)' }, { transform: 'translateY(2px) scale(1.06,.93)', offset: .2 }, { transform: 'translateY(-8px) scale(.95,1.08)', offset: .55 }, { transform: 'translateY(0) scale(1.03,.97)', offset: .82 }, { transform: 'translateY(0) scale(1,1)' }], ms: 560 },
     click: { frames: [{ transform: 'scale(1,1)' }, { transform: 'scale(1.1,.88)', offset: .3 }, { transform: 'scale(.95,1.07)', offset: .65 }, { transform: 'scale(1,1)' }], ms: 380 },
+    done: { frames: [{ transform: 'translateY(0) scale(1,1)' }, { transform: 'translateY(0) scale(1.1,.88)', offset: .18 }, { transform: 'translateY(-16px) scale(.94,1.1)', offset: .5 }, { transform: 'translateY(0) scale(1.08,.9)', offset: .8 }, { transform: 'translateY(0) scale(1,1)' }], ms: 620 },
     startle: { frames: [{ transform: 'translateY(0) scale(1,1)' }, { transform: 'translateY(-12px) scale(.92,1.12)', offset: .3 }, { transform: 'translateY(0) scale(1.05,.95)', offset: .62 }, { transform: 'translateY(0) scale(1,1)' }], ms: 520 }
   };
   function move(kind) {
     if (reduce || !fx || !fx.animate) return;
     var m = MOVES[kind]; fx.animate(m.frames, { duration: m.ms, easing: 'cubic-bezier(.3,.7,.4,1)' });
   }
+
+  /* MeskMascot.setState('thinking' | 'happy' | 'error', ms): the same states the chat uses, available to any script on the page */
+  w.MeskMascot = { setState: function (n, ms) { setState(n, ms); if (n === 'happy') move('done'); } };
 
   /* ── where the eyes look ── */
   function measure() { var r = el.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height * 0.45; }
@@ -105,7 +110,7 @@
   }
   function nap() {
     if (reduce || d.hidden || openChat || sleeping) return;
-    if (Date.now() - lastInput > IDLE) { sleeping = true; ['curious', 'excited', 'surprised'].forEach(function (n) { clearTimer(n); cls(n, false); }); cls('sleeping', true); tx = ty = 0; kick(); }
+    if (Date.now() - lastInput > IDLE) { sleeping = true; ['curious', 'excited', 'surprised', 'thinking', 'happy', 'error'].forEach(function (n) { clearTimer(n); cls(n, false); }); cls('sleeping', true); tx = ty = 0; kick(); }
   }
   function blink() {
     clearTimeout(blinkTimer);

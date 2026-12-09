@@ -1431,3 +1431,5 @@ main p.rd-pending, main li.rd-pending, main dd.rd-pending, main blockquote.rd-pe
 
 /* Home hero intro: one step down the type scale so the longer line fits calmly */
 .hero-copy .hero-sub { font-size: var(--fs-body); }
+
+.hero-copy > .hero-open:first-child{margin:0 0 var(--space-4)}.hero-proof{margin-top:var(--space-8);max-width:none;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:var(--space-5) var(--space-4)}.hero-proof b{font-size:var(--fs-h2)}.hero-proof span{font-size:var(--fs-caption)}

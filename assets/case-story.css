@@ -76,3 +76,52 @@
 .story .st-docs img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
 .story .st-docs figcaption { margin-top: var(--space-2); color: var(--color-muted); }
 @media (min-width: 48rem) { .story .st-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Next story: one large card, image left, arrow top right */
+.story .st-next { padding-block: clamp(2rem, 5vw, 3.5rem) 0; }
+.story .st-next a.nx { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg); text-decoration: none; color: inherit; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.story .st-next a.nx:hover { border-color: var(--color-text); box-shadow: 0 10px 30px rgba(20, 20, 20, .08); transform: translateY(-2px); }
+.story .st-next a.nx:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.story .st-next .nx-media { display: block; overflow: hidden; background: #17171a; aspect-ratio: 3 / 2; }
+.story .st-next .nx-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.story .st-next a.nx:hover .nx-media img { transform: scale(1.03); }
+.story .st-next .nx-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-5) var(--space-5) var(--space-6); }
+.story .st-next .nx-k { color: var(--color-muted); font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: .08em; }
+.story .st-next .nx-body strong { margin: 0; font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.story .st-next a.nx:hover strong { text-decoration: none; }
+.story .st-next .nx-kind { padding: .2rem .7rem; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-muted); font-size: var(--fs-caption); }
+.story .st-next .nx-body em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: var(--space-1) 0 0; max-width: 36rem; color: var(--color-muted); font-style: normal; font-size: var(--fs-body); line-height: var(--lh-body); }
+.story .st-next .nx-i { position: absolute; top: var(--space-4); right: var(--space-4); display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-bg); color: var(--color-text); transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.story .st-next .nx-i .ri { width: 1.375rem; height: 1.375rem; margin: 0; color: inherit; fill: currentColor; vertical-align: 0; transition: transform .2s ease; }
+.story .st-next a.nx:hover .nx-i, .story .st-next a.nx:focus-visible .nx-i { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+.story .st-next a.nx:hover .nx-i .ri { transform: translate(2px, -2px); }
+.story .st-next .nx-all { margin: var(--space-3) 0 0; }
+.story .st-next .nx-all a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; padding-inline: var(--space-2); margin-left: calc(var(--space-2) * -1); border: 0; color: var(--color-muted); font-size: var(--fs-body); text-decoration: none; }
+.story .st-next .nx-all a:hover { color: var(--color-text); text-decoration: underline; text-underline-offset: .2em; }
+@media (min-width: 48rem) {
+  .story .st-next a.nx { grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr); }
+  .story .st-next .nx-media { aspect-ratio: auto; min-height: 100%; }
+  .story .st-next .nx-body { justify-content: center; padding: var(--space-6) calc(var(--space-6) + 3rem) var(--space-6) var(--space-6); }
+}
+@media (prefers-reduced-motion: reduce) { .story .st-next a.nx, .story .st-next .nx-media img, .story .st-next .nx-i, .story .st-next .nx-i .ri { transition: none; } .story .st-next a.nx:hover, .story .st-next a.nx:hover .nx-media img, .story .st-next a.nx:hover .nx-i .ri { transform: none; } }
+
+/* Three versions of the RCM site: small cards that open a scrollable full view */
+.story .st-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-6); }
+.story .st-step { margin: 0; }
+.story .st-step-b { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: none; cursor: zoom-in; }
+.story .st-step-b img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3.6; object-fit: cover; object-position: top; }
+.story .st-step-n { position: absolute; top: var(--space-3); left: var(--space-3); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-text); color: var(--color-bg); font-size: var(--fs-caption); font-weight: 600; }
+.story .st-step-b:hover, .story .st-step-b:focus-visible { border-color: var(--color-text); }
+.story .st-step figcaption { margin-top: var(--space-2); color: var(--color-muted); }
+.story .st-step figcaption b { color: var(--color-text); font-weight: 600; }
+@media (min-width: 48rem) { .story .st-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.st-shot { width: min(72rem, 94vw); max-width: none; height: 92vh; max-height: none; margin: auto; padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--color-bg); color: var(--color-text); overflow: hidden; }
+.st-shot[open] { display: flex; flex-direction: column; }
+.st-shot::backdrop { background: rgba(10, 10, 12, .72); }
+.st-shot-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); }
+.st-shot-t { margin: 0; font-weight: 600; }
+.st-shot-x { display: inline-flex; align-items: center; gap: var(--space-2); padding: .5rem 1rem; border: 1px solid var(--color-border); border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.st-shot-x:hover, .st-shot-x:focus-visible { background: var(--color-text); color: var(--color-bg); }
+.st-shot-sc { flex: 1; overflow: auto; overscroll-behavior: contain; background: var(--color-surface, #f2f2f2); }
+.st-shot-sc img { display: block; width: 100%; height: auto; }
+.st-shot-x svg { width: 1rem; height: 1rem; fill: currentColor; flex: none; }

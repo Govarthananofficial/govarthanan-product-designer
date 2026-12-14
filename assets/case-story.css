@@ -125,3 +125,106 @@
 .st-shot-sc { flex: 1; overflow: auto; overscroll-behavior: contain; background: var(--color-surface, #f2f2f2); }
 .st-shot-sc img { display: block; width: 100%; height: auto; }
 .st-shot-x svg { width: 1rem; height: 1rem; fill: currentColor; flex: none; }
+
+/* Tighter rhythm: less empty space between and inside chapters */
+.story .st-hero { padding-block: clamp(1.25rem, 3vw, 2.5rem) 0; gap: var(--space-6); }
+.story .st-hook { margin-top: var(--space-4); }
+.story .st-meta { margin-top: var(--space-6); padding-top: var(--space-4); }
+.story .st-glance { padding-block: var(--space-6) 0; }
+.story .st-glance-g { gap: var(--space-4); padding-top: var(--space-4); }
+.story .hl { padding-block: var(--space-4) 0; }
+.story .st-wrap { padding-block: 0 var(--space-6); }
+.story .st-ch { gap: var(--space-3); padding-block: var(--space-8); }
+.story .st-ch:first-child { padding-top: var(--space-8); }
+.story .st-c p + p, .story .st-c .lead + p { margin-top: var(--space-3); }
+.story .st-c .defs, .story .st-c .plain-list { margin-top: var(--space-3); }
+.story .st-c .gal, .story .st-c .st-wide, .story .st-steps, .story .st-docs, .story .st-posters { margin-top: var(--space-4); }
+@media (min-width: 64rem) {
+  .story .st-ch { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: var(--space-8); }
+  .story .st-hero { gap: var(--space-8); }
+}
+.story .st-next { padding-block: var(--space-6) 0; }
+.story .st-next .nx-all { margin-top: var(--space-2); }
+@media (min-width: 40rem) { .story .st-c .defs.st-regions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* No empty column: chapter titles sit above the text on every screen, and hero facts sit two by two */
+.story .st-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-6); }
+.story .st-meta > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 64rem) {
+  .story .st-ch { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .story .st-ch > .st-h2 { position: static; }
+}
+.story .st-c p { max-width: 64rem; }
+
+/* Last chapter, page body and next card: no stacked padding, a card without a dead right half */
+.story .st-ch { padding-block: var(--space-6); }
+.story .st-ch:first-child { padding-top: var(--space-6); }
+.story .st-wrap .st-body > .st-ch:last-child { padding-bottom: 0; }
+.story .st-wrap { padding-block: 0; }
+.story .st-next { padding-block: var(--space-6) 0; }
+.story .st-next .nx-body { padding: var(--space-5) calc(var(--space-5) + 3.5rem) var(--space-5) var(--space-5); gap: var(--space-1); }
+.story .st-next .nx-body em { max-width: none; -webkit-line-clamp: 2; }
+@media (min-width: 48rem) {
+  .story .st-next a.nx { grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr); }
+  .story .st-next .nx-body { padding: var(--space-5) calc(var(--space-5) + 3.5rem) var(--space-5) var(--space-6); }
+}
+
+/* Design pass: one dominant line per chapter, orientation on a long page, and consistent states */
+.story .st-body { counter-reset: ch; }
+.story .st-ch > .st-h2 { display: flex; align-items: baseline; gap: var(--space-3); font-size: var(--fs-caption); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--color-muted); }
+.story .st-ch > .st-h2::before { counter-increment: ch; content: counter(ch, decimal-leading-zero); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.story .st-ch--dark > .st-h2, .story .st-ch--dark > .st-h2::before { color: var(--color-dark-muted); }
+.story .st-step-b:focus-visible, .story .st-shot-x:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.story .st-meta a, .story .st-meta .link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.story summary { min-height: 2.75rem; }
+.story .hl { padding-block: var(--space-6) 0; }
+.story .st-wrap .st-body > .st-ch:first-child { padding-top: var(--space-8); }
+
+/* Wide screens: the lead sits on the left and the text that follows it on the right, so no side of the page is left empty.
+   Tiles, lists and images still run full width underneath. */
+@media (min-width: 64rem) {
+  .story .st-c:has(> .lead + p) { display: flow-root; }
+  .story .st-c:has(> .lead + p) > .lead { float: left; width: calc(48% - 1.25rem); max-width: none; margin: 0; }
+  .story .st-c:has(> .lead + p) > .lead + p,
+  .story .st-c:has(> .lead + p) > .lead + p + p,
+  .story .st-c:has(> .lead + p) > .lead + p + p + p,
+  .story .st-c:has(> .lead + p) > .lead + p + p + p + p,
+  .story .st-c:has(> .lead + p) > .lead + p + p + p + p + p,
+  .story .st-c:has(> .lead + p) > .lead + p + p + p + p + p + p { margin-left: calc(48% + 1.25rem); max-width: none; }
+  .story .st-c:has(> .lead + p) > .lead + p { margin-top: 0; }
+  .story .st-c:has(> .lead + p) > :not(p):not(.lead) { clear: both; margin-top: var(--space-5); }
+}
+
+/* Next story, final design: a header row (where you are, plus All work) and one dark card as the closing element */
+.story .st-next { padding-block: var(--space-8) 0; }
+.story .st-next .ns-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-3); }
+.story .st-next .ns-pos { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--color-muted); font-size: var(--fs-caption); letter-spacing: .08em; text-transform: uppercase; }
+.story .st-next .ns-dots { display: flex; gap: 4px; }
+.story .st-next .ns-dots i { display: block; width: 1.25rem; height: 4px; border-radius: 2px; background: var(--color-border); }
+.story .st-next .ns-dots i.on { background: var(--color-text); }
+.story .st-next a.ns-all { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--space-4); border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text); font-size: var(--fs-body); text-decoration: none; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.story .st-next a.ns-all:hover, .story .st-next a.ns-all:focus-visible { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+.story .st-next a.ns-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; padding: 0; border: 1px solid var(--color-dark-border); border-radius: var(--radius-xl); background: var(--color-dark-bg); color: var(--color-dark-text); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.story .st-next a.ns-card:hover { transform: translateY(-2px); border-color: var(--color-dark-muted); box-shadow: 0 14px 36px rgba(20, 20, 20, .16); }
+.story .st-next a.ns-card:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.story .st-next .ns-media { display: block; order: -1; position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: #17171a; }
+.story .st-next .ns-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.story .st-next a.ns-card:hover .ns-media img { transform: scale(1.03); }
+.story .st-next .ns-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-6); }
+.story .st-next .ns-body strong { display: block; margin: 0; font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; color: var(--color-dark-text); }
+.story .st-next a.ns-card:hover .ns-body strong { text-decoration: none; }
+.story .st-next .ns-kind { display: inline-block; padding: .2rem .75rem; border: 1px solid var(--color-dark-border); border-radius: 999px; color: var(--color-dark-muted); font-size: var(--fs-caption); }
+.story .st-next .ns-body em { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0; max-width: 34rem; color: var(--color-dark-muted); font-style: normal; font-size: var(--fs-body); line-height: var(--lh-body); }
+.story .st-next .ns-cta { display: inline-block; margin-top: var(--space-2); font-weight: 600; color: var(--color-dark-text); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .3em; text-decoration-thickness: 2px; transition: text-decoration-color .2s ease; }
+.story .st-next a.ns-card:hover .ns-cta, .story .st-next a.ns-card:focus-visible .ns-cta { text-decoration-color: currentColor; }
+.story .st-next .ns-i { position: absolute; top: var(--space-4); right: var(--space-4); z-index: 2; display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid transparent; border-radius: 50%; background: var(--color-bg); color: var(--color-text); transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.story .st-next .ns-i .ri { width: 1.375rem; height: 1.375rem; margin: 0; color: inherit; fill: currentColor; vertical-align: 0; transition: transform .2s ease; }
+.story .st-next a.ns-card:hover .ns-i, .story .st-next a.ns-card:focus-visible .ns-i { background: var(--color-dark-bg); color: var(--color-dark-text); border-color: var(--color-dark-text); }
+.story .st-next a.ns-card:hover .ns-i .ri { transform: translate(2px, -2px); }
+@media (min-width: 48rem) {
+  .story .st-next a.ns-card { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .story .st-next .ns-media { order: 0; aspect-ratio: auto; min-height: 17rem; }
+  .story .st-next .ns-body { justify-content: center; padding: var(--space-8); }
+  .story .st-next .ns-body strong { font-size: var(--fs-h1); }
+}
+@media (prefers-reduced-motion: reduce) { .story .st-next a.ns-card, .story .st-next .ns-media img, .story .st-next .ns-i, .story .st-next .ns-i .ri, .story .st-next .ns-cta, .story .st-next a.ns-all { transition: none; } .story .st-next a.ns-card:hover, .story .st-next a.ns-card:hover .ns-media img, .story .st-next a.ns-card:hover .ns-i .ri { transform: none; } }

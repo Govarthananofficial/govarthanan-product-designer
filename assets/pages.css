@@ -1,0 +1,21 @@
+/* Work, About, Privacy and Accessibility: less dead space, clearer reading order */
+
+/* Work: a card that sits alone in its group runs side by side, so half the row is not left empty */
+@media (min-width: 48rem) {
+  .tiles:has(> .tile:only-child) { grid-template-columns: minmax(0, 1fr); }
+  .tiles > .tile:only-child .tile-link { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: var(--space-8); align-items: start; }
+  .tiles > .tile:only-child .art { grid-column: 1; grid-row: 1 / span 5; }
+  .tiles > .tile:only-child .tile-t { grid-column: 2; grid-row: 2; margin-top: 0; font-size: var(--fs-h3); }
+  .tiles > .tile:only-child .tile-s { grid-column: 2; grid-row: 3; margin-top: var(--space-1); }
+  .tiles > .tile:only-child .tile-d { grid-column: 2; grid-row: 4; margin-top: var(--space-3); max-width: 38rem; }
+}
+
+/* About and the legal pages: tighter section rhythm, a shorter portrait */
+main > .sec:not(.contact):not(.sec--tight) { padding-block: clamp(2rem, 4vw, 3rem); }
+.sec--tight { padding-block: var(--space-4); }
+.about-photo .glitch { height: clamp(15rem, 34vw, 28rem); aspect-ratio: auto; overflow: hidden; }
+.about-photo .glitch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* Row labels line up with the first line of their text */
+.row2 > .prose > :first-child, .row2 > .cs-c > :first-child { margin-top: 0; }
+.row2 > .lab { margin-top: 0; line-height: 1.4; }
+.row2 > .prose.cs-c { padding-top: 0.15rem; }

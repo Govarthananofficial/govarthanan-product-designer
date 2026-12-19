@@ -2,7 +2,7 @@
    One idea: type does the work. Large display type, hairline rules, a numbered index, one signal colour. */
 
 :root {
-  --ed-signal: #ff4d1c;
+  --ed-signal: var(--color-text);
   --ed-rule: var(--color-text);
   --ed-label: 0.75rem;
 }

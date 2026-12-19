@@ -27,6 +27,15 @@
   to = "/work/"
   status = 301
 
+[[redirects]]
+  from = "/builds"
+  to = "/work/#live-t"
+  status = 301
+[[redirects]]
+  from = "/builds/"
+  to = "/work/#live-t"
+  status = 301
+
 # Own products moved from /work/ to /builds/ (permanent redirects); the SolvEdge RCM case study was removed
 [[redirects]]
   from = "/work/unbond/"

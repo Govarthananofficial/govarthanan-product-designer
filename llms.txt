@@ -14,8 +14,9 @@
 ## Pages
 - [Home](https://govarthanan.salkomdesignstudio.com/): what I do and featured work
 - [About](https://govarthanan.salkomdesignstudio.com/about/): experience, skills and education
-- [Builds](https://govarthanan.salkomdesignstudio.com/builds/): my own products
-- [Work](https://govarthanan.salkomdesignstudio.com/work/): client and employer work
+- [Company work](https://govarthanan.salkomdesignstudio.com/company-work/): work for my employers, SolvEdge and JRK Consulting (19 live projects)
+- Own products (listed on Work):
+- [Work](https://govarthanan.salkomdesignstudio.com/work/): client projects and my own products
 - [UNBOND](https://govarthanan.salkomdesignstudio.com/builds/unbond/): Own product · 0 to 1. Android app. Live on Google Play.
 - [Aura Elite Events](https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/): Client project · 0 to 1. Brand and campaign. Client work, Salkom Design Studio.
 - [SDS Motion Forge](https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/): Own product · Open source. Open-source library. Live on npm.

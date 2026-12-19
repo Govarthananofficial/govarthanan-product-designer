@@ -1,0 +1,136 @@
+/* Body layout: one column, full width, even spacing.
+   No label-left / content-right rows, no sticky side text, no empty side panels.
+   Loaded last on every page. The hero and the footer are not touched. */
+
+:root { --flow-gap: clamp(2rem, 4vw, 3.25rem); --flow-card: var(--color-surface); }
+
+/* Section rhythm */
+main > .sec, main > section.sec { padding-block: var(--flow-gap); }
+main > .sec.sec--tight { padding-block: clamp(1rem, 2vw, 1.5rem); }
+main .wrap:has(> h2.lab) { padding-top: var(--flow-gap); padding-bottom: 0; border-top: 0; }
+
+/* Label + content rows become heading above content */
+.row2, .row2.row2--head { display: block; }
+.row2 > .lab, .row2 > .stick, h2.lab {
+  position: static !important; top: auto; margin: 0 0 var(--space-5); text-transform: none; letter-spacing: -0.03em;
+  font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.1; color: var(--color-text);
+}
+.row2 > .prose, .row2 > .cs-c, .row2 > div { max-width: none; }
+
+/* Info, Skills, How I work: one wide column */
+.info-grid, .info-grid--solo { display: block; }
+.info-grid .lead { max-width: 60ch; margin-bottom: var(--space-6); }
+.stmt-3d, .stmt-3d.globe { display: none; }
+.stmt-in { display: block; }
+
+/* Lists of rows become even cards */
+.who { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding: 0; margin: var(--space-6) 0 0; list-style: none; }
+.who li { display: block; background: var(--flow-card); padding: 1.25rem 1.5rem; border: 0; min-height: 0; }
+.who li b { display: block; margin-bottom: 0.35rem; font-size: 1.125rem; font-weight: 700; }
+.who li span { display: block; max-width: 70ch; }
+@media (min-width: 48rem) {
+  .who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .who li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Project tiles: equal cards that always fill the row */
+.tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--flow-gap) var(--space-6); margin-top: var(--space-6); }
+@media (min-width: 48rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .tiles:has(> :nth-child(3)):not(:has(> :nth-child(4))) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tiles .art { aspect-ratio: 3 / 2; }
+.tiles .art img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Page titles: one column */
+.page-h { display: block; }
+.page-h .lead { max-width: 52ch; margin-top: var(--space-5); }
+
+/* Statement band: text only, sized to its content */
+.stmt, .stmt--dark { height: auto !important; min-height: 0 !important; padding-block: clamp(2.5rem, 5vw, 4rem); }
+.stmt-in { display: block; }
+.stmt-h { font-size: clamp(2.25rem, 7vw, 5.5rem); line-height: 0.98; max-width: 16ch; }
+.stmt-h .ln.ind { padding-left: 0; }
+.stmt-p { font-family: var(--font); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); max-width: 48ch; margin-top: var(--space-6); }
+.stmt--dark .stmt-p { color: #c9c9ce; }
+
+/* Three layers: three equal cards, no side illustration */
+.hiw2-body { display: block; }
+.hiw2-stack { display: none !important; }
+.hiw2-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; margin-top: var(--space-6); }
+@media (min-width: 64rem) { .hiw2-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hiw2-i, .hiw2-i:first-child { display: block; background: var(--flow-card); border: 0; padding: 1.5rem; min-height: 0; }
+.hiw2-n { display: block; margin-bottom: var(--space-3); font-size: 0.875rem; }
+.hiw2-i h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); margin-bottom: var(--space-3); }
+.hiw2-i p { max-width: none; }
+.hiw2[data-active] .hiw2-i h3 { color: var(--color-text); }
+.stmt-h { max-width: none; font-size: clamp(2.25rem, 6vw, 5.25rem); }
+.stmt-h .ln, .stmt-h .ln.ind { display: inline; padding: 0; overflow: visible; }
+.stmt-h .ln > span { display: inline; }
+.who, .who:first-of-type { border-top: 0 !important; }
+@media (min-width: 64rem) { .who:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .who:has(> :nth-child(3):last-child) li:last-child:nth-child(odd) { grid-column: auto; } }
+
+/* ---- Everything below: remove remaining side-by-side and sticky layouts on inner pages ---- */
+.wrap:has(> h2.lab) { display: block; }
+.wrap:has(> h2.lab) > h2.lab { position: static; grid-row: auto; }
+.story .st-ch, .story .st-ch:has(> .st-h2) { display: block; grid-template-columns: minmax(0, 1fr); }
+.story .st-ch > .st-h2 { position: static; margin-bottom: var(--space-5); }
+.story .st-hero-text { display: block; }
+.story .st-c:has(> .lead + p), .story .st-c:has(> .stats):not(:has(> .lead)) { display: block; max-width: none; }
+.prose:has(> p.lead) { max-width: none; }
+.story .st-c > .lead { max-width: 60ch; }
+.tiles > .tile:only-child .tile-link { display: block; }
+.page-h, .page-h:has(.page-t.xl) { display: block; }
+.page-h:has(.page-t.xl) .page-t, .page-h:has(.page-t.xl) .lead { grid-column: auto; grid-row: auto; }
+
+/* Handwritten margin notes and arrows: keep the words, drop the empty arrow space */
+.arrow, .note-c .arrow, .note .arrow { display: none; }
+
+/* About: tools, skills, experience, AI panel as even grids */
+.tu li { display: block; }
+.tu b { display: block; margin-bottom: 0.2rem; }
+.tu span { display: block; }
+.hiw-ai-top { display: block; }
+.hiw-ai-top > * + * { margin-top: var(--space-6); }
+@media (min-width: 48rem) {
+  .skills, .tu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .skills > div:last-child:nth-child(odd), .tu li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.skills > div, .tu li { background: var(--flow-card); border: 0; padding: 1.25rem 1.5rem; }
+.skills > div:first-child, .tu li:first-child { padding-top: 1.25rem; }
+.exp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+@media (min-width: 64rem) { .exp:has(> :nth-child(3)):not(:has(> :nth-child(4))) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.exp-i, .exp-i:first-child { background: var(--flow-card); border: 0; padding: 1.5rem; }
+.exp-i ul { padding-left: 1.1rem; }
+@media (min-width: 64rem) {
+  .prose:has(> p.lead) { display: block; column-count: 2; column-gap: var(--space-8); }
+  .prose:has(> p.lead) > p.lead, .prose:has(> p.lead) > :not(p), .prose:has(> p.lead) > .pg-cta { column-span: all; }
+  .prose:has(> p.lead) > p { break-inside: avoid-column; }
+}
+
+/* Work: a lone project card keeps the wide image ratio instead of towering */
+.wk-grid > .wk:only-child .wk-img { aspect-ratio: 1280 / 550; }
+.wk-grid > .wk:only-child { max-width: none; }
+
+/* Case studies: space under chapter titles, comfortable but fuller text measure */
+.story .st-ch > .st-h2 { margin-bottom: var(--space-5) !important; }
+.story .st-c > p, .story .st-c > .plain-list, .story .st-c > ol, .story .st-c > ul { max-width: 80ch; }
+.story .st-c > .lead { max-width: 64ch; }
+
+.wrap > h2.lab, .row2 > .lab { margin-bottom: var(--space-4); }
+.row2 { padding-block: 0; }
+main .wrap.row2:has(> h2.lab) { padding-top: 0; }
+.page-h .page-t { padding-bottom: 0.12em; }
+.page-h .lead { margin-top: var(--space-6); }
+.story .st-title { padding-bottom: 0.1em; }
+.story .st-hook { margin-top: var(--space-5); max-width: 40ch; }
+.story .st-h2 { max-width: none; }
+.story .st-hook { margin-bottom: var(--space-6); }
+
+/* ---- Polish: sentence-case labels, sentence-case labels ---- */
+:root { --ed-label: 0.9375rem; }
+.wrap > h2.lab, .row2 > .lab, .tile-s, .wk-t, .mini-sub, .hiw2-n,
+.story .st-meta dt, .story .hl .stats > div > span, .story .st-h2, .story .kind-l, .story .defs.st-tiles dd > b,
+.story .hyp-d dt, .story .st-tbl thead th, .story .st-tbl td[data-l]::before, .story .st-glance-k, .story .st-next .nx-k {
+  text-transform: none; letter-spacing: 0;
+}
+main > .sec, main > section.sec { padding-block: calc(var(--flow-gap) * 0.75); }
+.exp-now { display: none; }

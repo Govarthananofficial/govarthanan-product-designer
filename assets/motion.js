@@ -20,7 +20,7 @@
     if (window.SplitText) gsap.registerPlugin(window.SplitText);
     ST.config({ ignoreMobileResize: true });
     root.classList.add('gsap-on');
-    setupLenis(); setupReveals(); setupReading(); setupBodyReading(); setupExperience(); setupParallax(); setupCounters(); setupMarquee(); setupFooter();
+    setupLenis(); setupReveals(); setupExperience(); setupParallax(); setupCounters(); setupMarquee(); setupFooter();
     window.addEventListener('load', function () { ST.refresh(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
   } catch (err) {
@@ -63,13 +63,13 @@
   /* blocks rise 18px and fade in, in batches */
   function setupReveals() {
     // (the featured frames are not here: the zoom scenes own their size, and a reveal with overwrite would cancel it)
-    var all = gsap.utils.toArray('.row2, .svc-c, .tile, .contact .wrap > *, .next, .meta, .cs-art, .exp-i');
+    var all = gsap.utils.toArray('.row2 > .lab, .row2 .lead, .row2 .prose > p, .who li, .skills > div, .tu li, .hiw2-i, .svc-c, .tile, .wk, .contact .wrap > *, .next, .meta, .cs-art, .exp-i, .stats > *, .story .st-ch > .st-h2, .story .st-c > *, .page-h .lead');
     // outermost blocks only, so a child never fades inside a parent that is already fading
     var items = all.filter(function (el) { return !all.some(function (o) { return o !== el && o.contains(el); }); });
     var below = items.filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight * 0.92; });
     if (!below.length) return;
     hidden = hidden.concat(below);
-    var isCard = function (el) { return el.matches('.svc-c, .tile, .cs-art, .next, .meta, .exp-i'); };
+    var isCard = function (el) { return el.matches('.svc-c, .tile, .cs-art, .next, .meta, .exp-i, .who li, .skills > div, .tu li, .hiw2-i, .wk'); };
     gsap.set(below, { opacity: 0, y: 24 });
     gsap.set(below.filter(isCard), { y: 56 });
     /* cards rise and settle slowly (no bounce); text blocks use the shorter ease-out */
@@ -139,6 +139,8 @@
   function setupExperience() {
     var now = document.querySelector('.exp-now'), items = gsap.utils.toArray('.exp .exp-i');
     if (!items.length) return;
+    var pinCol = document.getElementById('exp-t');
+    if (!pinCol || getComputedStyle(pinCol.parentNode).position !== 'sticky') return;   // the list is a plain grid now: nothing to follow
     var labels = items.map(function (it) {
       var org = it.querySelector('h3').textContent.split(', ').slice(1).join(', ');
       var whenEl = it.querySelector('.exp-when');                     // a job may have no dates line
@@ -225,12 +227,6 @@
         gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
           .to(copy, { y: -110, opacity: 0.15 }, 0).to(pic, { y: 70, scale: 0.9 }, 0);
       }
-      gsap.utils.toArray('.stmt').forEach(function (sec) {
-        var h = sec.querySelector('.stmt-h'), p = sec.querySelector('.stmt-p');
-        var st = { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true };
-        if (h) gsap.fromTo(h, { y: 60 }, { y: -60, ease: 'none', scrollTrigger: st });
-        if (p) gsap.fromTo(p, { y: 150 }, { y: -50, ease: 'none', scrollTrigger: st });
-      });
     });
   }
 

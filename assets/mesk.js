@@ -190,7 +190,7 @@
   function lift(e) {
     var r = el.getBoundingClientRect();
     /* remember how far from the bottom it normally sits (it clears the Netlify badge and the cookie bar) */
-    if (!dr.hb) dr.hb = Math.max(8, parseFloat(w.getComputedStyle(el).bottom) || 8);
+    var cs0 = w.getComputedStyle(el); dr.hb = Math.max(8, parseFloat(cs0.bottom) || 8); dr.hr = Math.max(4, parseFloat(cs0.right) || 8);
     dr.on = true; dr.mode = 'held';
     el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.transformOrigin = '47.5% 0';
     dr.x = r.left; dr.y = r.top; dr.ang = 0; dr.vx = dr.vy = 0; dr.lt = performance.now(); dr.lx = e.clientX; dr.ly = e.clientY;
@@ -206,9 +206,12 @@
   function land(hard) {
     dr.y = groundY(); dr.vx = dr.vy = 0; dr.ang = 0; dr.mode = '';
     if (dr.chute) chuteOpen(false);
-    el.style.transform = ''; place();
-    /* sit on the bottom edge itself, so it stays down when the browser bars slide away */
-    el.style.top = 'auto'; el.style.bottom = dr.hb + 'px';
+    place();
+    /* back to its own corner: hand the position back to the stylesheet and hop the last bit */
+    var before = el.getBoundingClientRect();
+    el.style.left = el.style.top = el.style.right = el.style.bottom = el.style.transform = el.style.transformOrigin = '';
+    var after = el.getBoundingClientRect(), hx = before.left - after.left, hy = before.top - after.top;
+    if (Math.hypot(hx, hy) > 2 && el.animate) el.animate([{ transform: 'translate(' + hx + 'px,' + hy + 'px)' }, { transform: 'translate(' + hx * 0.5 + 'px,' + (hy * 0.5 - 18) + 'px)', offset: 0.5 }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.3,.7,.4,1)' });
     mood('happy'); move('done'); burst('dust');
     setTimeout(function () { if (!dr.on && !dr.down) cls('happy', false); }, 1800);
     dr.on = false;
@@ -235,7 +238,7 @@
     } else if (dr.mode === 'chute') {
       var tc = (now - dr.t0) / 1000;
       dr.vy += (120 - dr.vy) * Math.min(1, 5 * dt); dr.vx *= (1 - 2.2 * dt);
-      dr.x += dr.vx * dt + Math.sin(tc * 1.9) * 26 * dt; dr.y += dr.vy * dt;
+      var homeX = w.innerWidth - mw() - dr.hr; dr.x += (homeX - dr.x) * Math.min(1, 1.7 * dt) + dr.vx * dt + Math.sin(tc * 1.9) * 26 * dt; dr.y += dr.vy * dt;
       var sway = Math.sin(tc * 1.9 + 1.2) * 11 * Math.min(1, tc * 2);
       dr.ang += (sway - dr.ang) * Math.min(1, 8 * dt);
       if (dr.y >= groundY()) land(false);

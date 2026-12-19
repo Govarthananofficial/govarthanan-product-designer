@@ -261,3 +261,33 @@ main .wrap > h2.lab::after { content: ""; flex: 1; height: 1px; background: var(
 @media (min-width: 64rem) {
   main .wrap.mini-sec > ul:not(.mini-h + ul) { grid-column: 1 / -1 !important; border-top: 0; padding-top: 0; }
 }
+
+/* ===== About: portrait beside the intro, numbers strip ===== */
+@media (min-width: 64rem) {
+  .page-h--about.wrap:has(> .lead) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto auto; align-items: start; border-bottom: 0; padding-bottom: 0; }
+  .page-h--about .page-t { grid-column: 1; grid-row: 1; }
+  .page-h--about > .lead { grid-column: 1; grid-row: 2; max-width: 36ch; margin-top: var(--space-5); font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.25; align-self: start; }
+  .page-h--about > .pg-cta { grid-column: 1; grid-row: 3; align-self: start; }
+  .page-h--about > .about-photo { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: stretch; }
+  .page-h--about .about-photo .glitch { aspect-ratio: auto; max-height: none; height: 100%; min-height: 28rem; border-radius: 1.5rem; }
+  .page-h--about .about-photo img { object-position: 50% 30%; }
+}
+@media (max-width: 63.99rem) { .page-h--about .about-photo { margin-top: var(--space-5); } .page-h--about .about-photo .glitch { aspect-ratio: 4 / 3; } }
+.about-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: var(--space-7) 0 0; border-top: 1px solid var(--hair); }
+@media (min-width: 48rem) { .about-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.about-stats > div { padding: var(--space-5) var(--space-4) var(--space-5) 0; border-bottom: 1px solid var(--hair); }
+.about-stats dd { margin: 0; font-size: clamp(2.25rem, 4.5vw, 4rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; order: 1; }
+.about-stats > div { display: flex; flex-direction: column; gap: var(--space-2); }
+.about-stats dt { order: 2; font-size: 0.9375rem; color: var(--color-text-secondary); }
+
+/* Education list as two-column rows */
+@media (min-width: 48rem) { ul.plain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); } }
+ul.plain { list-style: none; padding: 0; }
+ul.plain li { padding: 0.75rem 0; border-top: 1px solid var(--hair); font-size: 1.0625rem; color: var(--color-text); }
+.about-stats-wrap { padding-top: var(--space-6); }
+.about-stats { margin-top: 0; }
+
+/* Icons on About */
+.about-stats dt, .defs dt { display: flex; align-items: center; gap: 0.5rem; }
+.ri.ic { flex: none; width: 1.125rem; height: 1.125rem; color: var(--color-text-secondary); fill: currentColor; }
+ul.plain li { display: flex; align-items: center; gap: 0.75rem; }

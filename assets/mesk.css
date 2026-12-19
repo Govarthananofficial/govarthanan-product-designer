@@ -204,7 +204,7 @@ html.cm-open .mesk, html.cm-open .mesk-panel { visibility: hidden; }
 .mesk.is-held { cursor: grabbing; }
 .mesk.is-held .mesk-svg { animation: none; }
 .mesk.is-held .mesk-shadow { opacity: 0; }
-.mesk-chute { position: absolute; left: 50%; bottom: calc(100% - 0.55rem); width: 8.5rem; pointer-events: none; transform: translateX(-50%) scale(0.1); transform-origin: 50% 100%; opacity: 0; transition: transform 0.5s cubic-bezier(0.2, 1.5, 0.4, 1), opacity 0.12s; }
+.mesk-chute { position: absolute; left: 47.5%; bottom: calc(100% - 0.2rem); width: 8.5rem; pointer-events: none; transform: translateX(-50%) scale(0.1); transform-origin: 50% 100%; opacity: 0; transition: transform 0.5s cubic-bezier(0.2, 1.5, 0.4, 1), opacity 0.12s; }
 .mesk-chute svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18)); }
 .mesk-chute.is-open { transform: translateX(-50%) scale(1); opacity: 1; }
 .mesk-chute.is-landing { transform: translateX(-50%) translateY(1.25rem) scale(1.08, 0.18); opacity: 0; transition: transform 0.45s ease-in, opacity 0.45s ease-in; }

@@ -174,7 +174,7 @@
   function onResize() { measure(); kick(); }
 
   /* ── pick it up, let go and it falls: a parachute opens, it sways down and lands ── */
-  var CHUTE = '<svg viewBox="0 0 220 150" focusable="false"><path d="M8 88C8 36 54 4 110 4C166 4 212 36 212 88Q194 72 177 88Q144 70 110 88Q76 70 43 88Q26 72 8 88Z" fill="#1b1b1d" stroke="#f3f3f5" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/><path d="M43 88Q60 20 110 4Q76 28 76 79ZM177 88Q160 20 110 4Q144 28 144 79Z" fill="#f3f3f5" opacity=".9"/><path d="M110 4V88" stroke="#f3f3f5" stroke-opacity=".5" stroke-width="3"/><g stroke="#8d8d93" stroke-width="2.5" stroke-linecap="round"><path d="M10 88L108 148"/><path d="M43 88L108 148"/><path d="M110 88V148"/><path d="M177 88L112 148"/><path d="M210 88L112 148"/></g></svg>';
+  var CHUTE = '<svg viewBox="0 0 220 150" focusable="false"><path d="M8 88C8 36 54 4 110 4C166 4 212 36 212 88Q194 72 177 88Q144 70 110 88Q76 70 43 88Q26 72 8 88Z" fill="#1b1b1d" stroke="#f3f3f5" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/><path d="M43 88Q60 20 110 4Q76 28 76 79ZM177 88Q160 20 110 4Q144 28 144 79Z" fill="#f3f3f5" opacity=".9"/><path d="M110 4V88" stroke="#f3f3f5" stroke-opacity=".5" stroke-width="3"/><g stroke="#8d8d93" stroke-width="2.5" stroke-linecap="round"><path d="M10 88L110 150"/><path d="M43 88L110 150"/><path d="M110 88V150"/><path d="M177 88L110 150"/><path d="M210 88L110 150"/></g></svg>';
   var dr = { down: false, on: false, mode: '', sx: 0, sy: 0, ox: 0, oy: 0, x: 0, y: 0, vx: 0, vy: 0, lt: 0, lx: 0, ly: 0, ang: 0, t0: 0, chute: false, skipClick: false, last: 0, raf: 0, bounced: false };
   function mw() { return el.offsetWidth; }
   function mh() { return el.offsetHeight; }
@@ -190,7 +190,7 @@
   function lift(e) {
     var r = el.getBoundingClientRect();
     dr.on = true; dr.mode = 'held';
-    el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.transformOrigin = '50% 0';
+    el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.transformOrigin = '47.5% 0';
     dr.x = r.left; dr.y = r.top; dr.ang = 0; dr.vx = dr.vy = 0; dr.lt = performance.now(); dr.lx = e.clientX; dr.ly = e.clientY;
     cls('held', true); mood('surprised'); chuteOpen(false);
     dr.last = performance.now(); if (!dr.raf) dr.raf = requestAnimationFrame(tick);

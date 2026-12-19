@@ -220,7 +220,7 @@
       '<li><a href="https://www.behance.net/govarthananuxui" target="_blank" rel="noopener noreferrer">' + ICON("behance-fill") + 'Behance<span class="sr"> (opens in new tab)</span></a></li>' +
       '<li><a href="https://github.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer">' + ICON("github-fill") + 'GitHub<span class="sr"> (opens in new tab)</span></a></li>' +
       '<li><a href="https://calendly.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer">' + ICON("calendar-fill") + 'Book a call<span class="sr"> (Calendly, opens in new tab)</span></a></li></ul>' +
-      '<p class="menu-status">UI/UX Designer at SolvEdge, Chennai · Reviewing new product roles</p></div>';
+      '<p class="menu-status">Product Designer at SolvEdge, Chennai · Reviewing new product roles</p></div>';
     d.body.appendChild(ov);
 
     var closeBtn = ov.querySelector(".menu-close"), open = false, last = null;

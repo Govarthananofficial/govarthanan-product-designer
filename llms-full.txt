@@ -1,24 +1,24 @@
-# Govarthanan Selvaganessane, UI/UX Designer
+# Govarthanan Selvaganessane, Product Designer
 
-> UI/UX Designer in Chennai, India, moving into product management. 2 years 7 months of experience, 19 live projects across fintech, retail and healthcare. I find the problem first, decide what to build, ship it and measure it.
+> Product Designer in Chennai, India, moving into product management. 2 years 7 months of experience, 19 live projects across fintech, retail and healthcare. I find the problem first, decide what to build, ship it and measure it.
 
 Site: https://govarthanan.salkomdesignstudio.com/
 
 ## Key facts
-- Role: UI/UX Designer, moving into product management
+- Role: Product Designer, moving into product management
 - Based in: Chennai, India
 - Experience: 2 years 7 months
 - Shipped: 19 live projects across fintech, retail and healthcare
-- Now: UI/UX Designer at SolvEdge Inc., working on product design (US healthcare product company), Chennai
+- Now: Product Designer at SolvEdge Inc., working on product design (US healthcare product company), Chennai
 - Own studio: Salkom Design Studio, Puducherry, since July 2025
 - Email: govarthananselvaganessane@gmail.com
 
 ## About
-I’m Govarthanan, a UI/UX Designer in Chennai, moving into product management. I’m the person who asks why we need the button before anyone argues about its colour.
+I’m Govarthanan, a Product Designer in Chennai, moving into product management. I’m the person who asks why we need the button before anyone argues about its colour.
 
 I started in computer science, studied UI/UX and front-end development in 2023, and joined JRK Consulting Services as a trainee in March 2024. I left in July 2026 as a UI/UX Designer, after designing the DigiGold savings app, building e-commerce platforms for jewellery and retail brands, and mentoring 6+ developers on UI work. Working beside developers taught me that a design isn’t finished until it can be built.
 
-Since September 2026 I’m a UI/UX Designer at SolvEdge, a US healthcare product company, working on product design: dashboards, web applications and websites. Clinical data is dense by nature, so most of the job is making it readable. Figma is where things start. I also take pages live in HTML, CSS and JavaScript.
+Since September 2026 I’m a Product Designer at SolvEdge, a US healthcare product company, working on product design: dashboards, web applications and websites. Clinical data is dense by nature, so most of the job is making it readable. Figma is where things start. I also take pages live in HTML, CSS and JavaScript.
 
 I also run Salkom Design Studio in Puducherry: branding, UI/UX, websites and product development for clients such as Aura Elite Events, Neethi Law Firm and PowerHouse. It is also where my own products come from: UNBOND, SDS Motion Forge, FrameStack PDF and, in progress, UXORA.
 
@@ -31,7 +31,7 @@ I like good design, and I like working products more. When something doesn’t w
 - Going live: Figma is where it starts. I take designs into HTML, CSS and JavaScript, and build front ends in Angular and Flutter with GSAP for motion: components, routing and modules, not only the screens. AI writes the logic behind them.
 
 ## Experience
-### UI/UX Designer, SolvEdge Inc.
+### Product Designer, SolvEdge Inc.
 . Chennai · US healthcare product company, on-site.
 - Designing for a US healthcare product: dashboards, web applications and websites, all in Figma.
 - The surgeon performance dashboard is the clearest example. Clinical data is dense by nature, and the job was to turn it into an interface people can read without a guide.

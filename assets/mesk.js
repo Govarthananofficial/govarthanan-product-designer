@@ -205,7 +205,7 @@
     dr.y = groundY(); dr.vx = dr.vy = 0; dr.ang = 0; dr.mode = '';
     if (dr.chute) chuteOpen(false);
     el.style.transform = ''; place();
-    mood('happy'); move('done');
+    mood('happy'); move('done'); burst('dust');
     setTimeout(function () { if (!dr.on && !dr.down) cls('happy', false); }, 1800);
     dr.on = false;
   }
@@ -247,10 +247,12 @@
     dr.down = true; dr.sx = e.clientX; dr.sy = e.clientY;
     var r = el.getBoundingClientRect(); dr.ox = e.clientX - r.left; dr.oy = e.clientY - r.top;
     try { el.setPointerCapture(e.pointerId); } catch (x) {}
+    hideHint(true); clearTimeout(pressTimer);
+    pressTimer = setTimeout(function () { if (dr.down && !dr.on) { dr.lp = true; pet(); } }, 650);
   }
   function onPtrMove(e) {
     if (!dr.down) return;
-    if (!dr.on) { if (Math.hypot(e.clientX - dr.sx, e.clientY - dr.sy) < 7) return; lift(e); }
+    if (!dr.on) { if (Math.hypot(e.clientX - dr.sx, e.clientY - dr.sy) < 7) return; clearTimeout(pressTimer); lift(e); }
     var now = performance.now(), dt = Math.max(1, now - dr.lt) / 1000;
     var nvx = (e.clientX - dr.lx) / dt, nvy = (e.clientY - dr.ly) / dt;
     dr.vx = dr.vx * 0.6 + nvx * 0.4; dr.vy = dr.vy * 0.6 + nvy * 0.4;
@@ -261,7 +263,8 @@
   }
   function onPtrUp(e) {
     if (!dr.down) return;
-    dr.down = false; try { el.releasePointerCapture(e.pointerId); } catch (x) {}
+    dr.down = false; clearTimeout(pressTimer); try { el.releasePointerCapture(e.pointerId); } catch (x) {}
+    if (dr.lp) { setTimeout(function () { dr.lp = false; }, 120); }
     if (!dr.on) return;
     dr.skipClick = true; setTimeout(function () { dr.skipClick = false; }, 60);
     /* a pointer that stopped before letting go carries no speed */
@@ -276,6 +279,75 @@
       el.style.top = groundY() + 'px';
     }
   }
+
+  /* ── more life: particles, idle tricks, scroll reactions, a one-time hint, petting ── */
+  var HEART = '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8.5A5 5 0 0 1 12 6.6A5 5 0 0 1 22 8.5C22 12 19 15.5 12 21Z" fill="#e5484d"/></svg>';
+  var SPARK = '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M12 1L14.6 9.4L23 12L14.6 14.6L12 23L9.4 14.6L1 12L9.4 9.4Z" fill="#f5c542"/></svg>';
+  function burst(kind) {
+    if (reduce || !el || !d.body.animate) return;
+    var r = el.getBoundingClientRect(), n = kind === 'dust' ? 9 : kind === 'heart' ? 6 : 8, i;
+    for (i = 0; i < n; i++) {
+      var p = d.createElement('i'), a, dx, dy, dur;
+      p.className = 'mesk-p mesk-p-' + kind; p.setAttribute('aria-hidden', 'true');
+      if (kind === 'heart') p.innerHTML = HEART; else if (kind === 'spark') p.innerHTML = SPARK;
+      var x0 = r.left + r.width * (kind === 'dust' ? 0.2 + 0.6 * (i / (n - 1)) : 0.3 + Math.random() * 0.4), y0 = kind === 'dust' ? r.bottom - 6 : r.top + 8;
+      p.style.left = x0 + 'px'; p.style.top = y0 + 'px';
+      d.body.appendChild(p);
+      if (kind === 'dust') { dx = (i - (n - 1) / 2) * 9 + (Math.random() * 6 - 3); dy = -(6 + Math.random() * 12); dur = 620 + Math.random() * 200; }
+      else if (kind === 'heart') { dx = (Math.random() - 0.5) * 70; dy = -(50 + Math.random() * 50); dur = 1100 + Math.random() * 500; }
+      else { a = Math.random() * Math.PI * 2; dx = Math.cos(a) * (38 + Math.random() * 26); dy = Math.sin(a) * (38 + Math.random() * 26) - 14; dur = 800 + Math.random() * 300; }
+      (function (p) { p.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(calc(-50% + ' + dx * 0.4 + 'px), calc(-50% + ' + dy * 0.5 + 'px)) scale(1)', opacity: 1, offset: 0.25 }, { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(' + (kind === 'dust' ? 1.6 : 0.6) + ')', opacity: 0 }], { duration: dur, easing: 'cubic-bezier(.2,.7,.3,1)', delay: i * 18, fill: 'both' }).onfinish = function () { if (p.parentNode) p.parentNode.removeChild(p); }; })(p);
+    }
+  }
+  function pet() {
+    if (sleeping || dr.on) return;
+    mood('excited'); setState('love', 1900); move('dance'); burst('heart');
+    setTimeout(function () { if (!dr.on) cls('excited', false); }, 400);
+  }
+  /* now and then, when nothing is going on, it does something on its own */
+  var anticTimer = 0, lastAntic = 0;
+  var ANTICS = [
+    function () { move('dance'); setState('happy', 1300); },
+    function () { move('spin'); setState('excited', 700); },
+    function () { setState('wink', 900); move('nod'); },
+    function () { setState('star', 1300); move('hover'); },
+    function () { move('startle'); setState('surprised', 500); },
+    function () { setState('love', 1400); burst('heart'); move('nod'); },
+    function () { setState('thinking', 1400); move('nod'); }
+  ];
+  function antic() {
+    clearTimeout(anticTimer);
+    if (!reduce && !d.hidden && !sleeping && !openChat && !dr.on && !dr.down && !chatLoading) { lastAntic = Date.now(); ANTICS[Math.floor(Math.random() * ANTICS.length)](); }
+    anticTimer = setTimeout(antic, 14000 + Math.random() * 14000);
+  }
+  /* it reacts to how you scroll: dizzy when you fly, happy when you reach the end */
+  var sy = 0, st = 0, lastDizzy = 0, scrollEnd = 0;
+  function onScrollReact() {
+    if (reduce || dr.on || !el) return;
+    var now = performance.now(), y = w.scrollY, v = Math.abs(y - sy) / Math.max(1, now - st) * 1000; sy = y; st = now;
+    if (v > 3400 && now - lastDizzy > 9000 && !sleeping && !openChat) { lastDizzy = now; setState('dizzy', 1200); move('spin'); }
+    clearTimeout(scrollEnd);
+    scrollEnd = setTimeout(function () {
+      var max = d.documentElement.scrollHeight - w.innerHeight;
+      if (max > 900 && y >= max - 6 && !sleeping && !openChat && !dr.on && Date.now() - lastAntic > 4000) { lastAntic = Date.now(); setState('happy', 1500); move('done'); burst('spark'); }
+    }, 260);
+  }
+  /* a one-time hint that tells people they can pick it up */
+  var hintEl = null, hintTimer = 0;
+  function hideHint(remember) {
+    clearTimeout(hintTimer);
+    if (hintEl) { hintEl.classList.remove('is-on'); var h = hintEl; hintEl = null; setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 400); }
+    if (remember) { try { w.sessionStorage.setItem('mesk-hint', '1'); } catch (e) {} }
+  }
+  function showHint() {
+    try { if (w.sessionStorage.getItem('mesk-hint')) return; } catch (e) {}
+    if (reduce || openChat || sleeping || dr.on || !el) return;
+    hintEl = d.createElement('span'); hintEl.className = 'mesk-hint'; hintEl.setAttribute('aria-hidden', 'true'); hintEl.textContent = 'Pick me up, then let go';
+    el.appendChild(hintEl); void hintEl.offsetWidth; hintEl.classList.add('is-on');
+    setState('wink', 900); move('hover');
+    hintTimer = setTimeout(function () { hideHint(true); }, 7000);
+  }
+  var pressTimer = 0, hoverTimer = 0, lastPet = 0;
 
   /* ── the chat: its script, styles and facts load on the first click ── */
   function load(src, cb) { var s = d.createElement('script'); s.src = src; s.async = true; s.onload = cb; s.onerror = function () { chatLoading = false; }; d.head.appendChild(s); }
@@ -321,9 +393,12 @@
     var hat = d.body.getAttribute('data-mesk-hat'); if (hat) cls('hat-' + hat, true);
     d.body.appendChild(el);
     measure();
-    el.addEventListener('click', function (e) { if (dr.skipClick) { e.preventDefault(); e.stopPropagation(); return; } toggle(e.detail === 0); });
+    el.addEventListener('click', function (e) { if (dr.skipClick || dr.lp) { e.preventDefault(); e.stopPropagation(); return; } toggle(e.detail === 0); });
     el.addEventListener('mousedown', function (e) { if (!reduce) e.preventDefault(); });
     el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse' || reduce) return; clearTimeout(hoverTimer); hoverTimer = setTimeout(function () { if (Date.now() - lastPet > 12000 && !dr.on && !openChat) { lastPet = Date.now(); pet(); } }, 1800); });
+    el.addEventListener('pointerleave', function () { clearTimeout(hoverTimer); });
+    w.addEventListener('scroll', onScrollReact, { passive: true });
     el.addEventListener('pointerdown', onPtrDown);
     el.addEventListener('pointermove', onPtrMove);
     el.addEventListener('pointerup', onPtrUp);
@@ -341,7 +416,7 @@
     w.addEventListener('resize', onResize, pass);
     d.addEventListener('visibilitychange', function () { if (!d.hidden) { activity(); } });
     setInterval(nap, 1000);
-    if (!reduce) { blinkTimer = setTimeout(blink, 1800); glanceTimer = setTimeout(glance, 6000); }
+    if (!reduce) { blinkTimer = setTimeout(blink, 1800); glanceTimer = setTimeout(glance, 6000); anticTimer = setTimeout(antic, 11000); sy = w.scrollY; st = performance.now(); setTimeout(function () { setState('excited', 900); move('dance'); }, 700); setTimeout(showHint, 5500); }
   }
 
   /* start once the page has finished loading, and only when the browser is idle, so it never competes with the page itself */

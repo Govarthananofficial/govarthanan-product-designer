@@ -349,3 +349,33 @@ main .wrap > h2.lab::before { color: var(--color-muted); }
   .story .st-c > p:not(.lead):first-of-type { margin-top: 0; }
 }
 .story .hl .stats b .cnt-vis, .story .hl .stats b .cnt-real { color: #fff !important; -webkit-text-fill-color: #fff; }
+
+/* ===== Icons and the AI tools panel ===== */
+.jump { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-5); }
+.jump a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--hair); border-radius: 999px; color: var(--color-text); text-decoration: none; font-weight: 500; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.jump a:hover, .jump a:focus-visible { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+.jump .ri { width: 1.125rem; height: 1.125rem; fill: currentColor; }
+@media (min-width: 64rem) { .page-h > .jump { grid-row: 3; grid-column: 1 / -1; } }
+
+.skills dt, .tu li > b { display: flex; align-items: center; gap: 0.6rem; }
+.tu li > b .ri.ic, .skills dt .ri.ic { width: 1.25rem; height: 1.25rem; color: var(--color-text); }
+.tu { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--space-7); }
+@media (min-width: 48rem) { .tu { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tu > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.tu li > span { display: block; padding-left: 1.85rem; }
+
+/* AI tools as one dark panel */
+.aipanel { padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 1.5rem; background: #0b0b0d; color: #fff; }
+.aipanel .hiw-ai-e, .aipanel .hiw-ai-t h4, .aipanel .hiw-ai-t p, .aipanel h4 { color: #fff; }
+.aipanel .hiw-ai-t p { color: rgba(255, 255, 255, 0.72); }
+.aipanel .hiw-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: var(--space-5); }
+@media (min-width: 48rem) { .aipanel .hiw-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .aipanel .hiw-tools { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.aipanel .hiw-tools li { display: flex !important; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1rem !important; border: 1px solid rgba(255, 255, 255, 0.16) !important; border-radius: 1rem; color: #fff; font-weight: 500; }
+.aipanel .hiw-tools .ai-ic { width: 1.75rem; height: 1.75rem; color: #fff; fill: currentColor; }
+.aipanel .hiw-ai-d { margin-top: var(--space-5); border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.aipanel .hiw-ai-c { color: rgba(255, 255, 255, 0.78); border-top: 0 !important; }
+.aipanel .hiw-ai-c strong, .aipanel .hiw-ai-c h5, .aipanel .hiw-ai-c b, .aipanel .hiw-ai-c [class*="-t"] { color: #fff; }
+.aipanel .hiw-ai-i { background: #fff !important; color: #0b0b0d !important; }
+.aipanel .hiw-ai-i svg { fill: #0b0b0d; }
+@media (min-width: 48rem) { .tu > li:last-child:nth-child(odd) { grid-column: 1 / -1 !important; } }
+.tu > li, .tu > li:first-child { border-top: 1px solid var(--hair) !important; }

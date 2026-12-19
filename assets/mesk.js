@@ -173,6 +173,110 @@
   function onFocusOut() { focusEl = null; kick(); }
   function onResize() { measure(); kick(); }
 
+  /* ── pick it up, let go and it falls: a parachute opens, it sways down and lands ── */
+  var CHUTE = '<svg viewBox="0 0 220 150" focusable="false"><path d="M8 88C8 36 54 4 110 4C166 4 212 36 212 88Q194 72 177 88Q144 70 110 88Q76 70 43 88Q26 72 8 88Z" fill="#1b1b1d" stroke="#f3f3f5" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"/><path d="M43 88Q60 20 110 4Q76 28 76 79ZM177 88Q160 20 110 4Q144 28 144 79Z" fill="#f3f3f5" opacity=".9"/><path d="M110 4V88" stroke="#f3f3f5" stroke-opacity=".5" stroke-width="3"/><g stroke="#8d8d93" stroke-width="2.5" stroke-linecap="round"><path d="M10 88L108 148"/><path d="M43 88L108 148"/><path d="M110 88V148"/><path d="M177 88L112 148"/><path d="M210 88L112 148"/></g></svg>';
+  var dr = { down: false, on: false, mode: '', sx: 0, sy: 0, ox: 0, oy: 0, x: 0, y: 0, vx: 0, vy: 0, lt: 0, lx: 0, ly: 0, ang: 0, t0: 0, chute: false, skipClick: false, last: 0, raf: 0, bounced: false };
+  function mw() { return el.offsetWidth; }
+  function mh() { return el.offsetHeight; }
+  function groundY() { return w.innerHeight - mh() - 16; }
+  function place() { el.style.left = dr.x.toFixed(1) + 'px'; el.style.top = dr.y.toFixed(1) + 'px'; el.style.transform = 'rotate(' + dr.ang.toFixed(2) + 'deg)'; }
+  function mood(n) { ['surprised', 'happy', 'excited', 'curious'].forEach(function (m) { clearTimer(m); cls(m, false); }); if (n) cls(n, true); }
+  function chuteOpen(on) {
+    var c = el.querySelector('.mesk-chute');
+    if (on) { if (!c) { c = d.createElement('span'); c.className = 'mesk-chute'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = CHUTE; el.appendChild(c); } c.classList.remove('is-landing'); void c.offsetWidth; c.classList.add('is-open'); }
+    else if (c) { c.classList.add('is-landing'); c.classList.remove('is-open'); setTimeout(function () { if (c.parentNode && !dr.chute) c.parentNode.removeChild(c); }, 600); }
+    dr.chute = on;
+  }
+  function lift(e) {
+    var r = el.getBoundingClientRect();
+    dr.on = true; dr.mode = 'held';
+    el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.transformOrigin = '50% 0';
+    dr.x = r.left; dr.y = r.top; dr.ang = 0; dr.vx = dr.vy = 0; dr.lt = performance.now(); dr.lx = e.clientX; dr.ly = e.clientY;
+    cls('held', true); mood('surprised'); chuteOpen(false);
+    dr.last = performance.now(); if (!dr.raf) dr.raf = requestAnimationFrame(tick);
+  }
+  function drop() {
+    cls('held', false);
+    dr.mode = 'fall'; dr.t0 = performance.now(); dr.bounced = false;
+    mood('surprised');
+    if (dr.y > groundY() - 60) { dr.mode = 'fall'; } /* too close to the ground for a parachute */
+  }
+  function land(hard) {
+    dr.y = groundY(); dr.vx = dr.vy = 0; dr.ang = 0; dr.mode = '';
+    if (dr.chute) chuteOpen(false);
+    el.style.transform = ''; place();
+    mood('happy'); move('done');
+    setTimeout(function () { if (!dr.on && !dr.down) cls('happy', false); }, 1800);
+    dr.on = false;
+  }
+  function tick(now) {
+    dr.raf = 0;
+    var dt = Math.min(0.04, (now - dr.last) / 1000); dr.last = now;
+    if (dr.mode === 'held') {
+      /* it dangles from the pointer: the body swings the way the pointer moves */
+      var target = Math.max(-28, Math.min(28, dr.vx * 0.022));
+      dr.ang += (target - dr.ang) * Math.min(1, 10 * dt);
+      place();
+    } else if (dr.mode === 'fall') {
+      var tf = (now - dr.t0) / 1000;
+      dr.vy += 1900 * dt; dr.vx *= (1 - 0.6 * dt);
+      dr.x += dr.vx * dt; dr.y += dr.vy * dt;
+      dr.ang += ((dr.vx * 0.012) - dr.ang) * Math.min(1, 6 * dt);
+      var gy = groundY();
+      if (!dr.chute && tf > 0.32 && dr.vy > 380 && gy - dr.y > 110) { chuteOpen(true); mood('happy'); dr.mode = 'chute'; dr.t0 = now; }
+      if (dr.y >= gy) {
+        if (!dr.bounced && dr.vy > 500) { dr.bounced = true; dr.y = gy; dr.vy *= -0.32; dr.vx *= 0.6; move('startle'); }
+        else land(true);
+      }
+    } else if (dr.mode === 'chute') {
+      var tc = (now - dr.t0) / 1000;
+      dr.vy += (120 - dr.vy) * Math.min(1, 5 * dt); dr.vx *= (1 - 2.2 * dt);
+      dr.x += dr.vx * dt + Math.sin(tc * 1.9) * 26 * dt; dr.y += dr.vy * dt;
+      var sway = Math.sin(tc * 1.9 + 1.2) * 11 * Math.min(1, tc * 2);
+      dr.ang += (sway - dr.ang) * Math.min(1, 8 * dt);
+      if (dr.y >= groundY()) land(false);
+    }
+    /* keep it on screen */
+    var maxX = w.innerWidth - mw() - 4;
+    if (dr.x < 4) { dr.x = 4; dr.vx = Math.abs(dr.vx) * 0.4; } else if (dr.x > maxX) { dr.x = maxX; dr.vx = -Math.abs(dr.vx) * 0.4; }
+    if (dr.y < 4) { dr.y = 4; if (dr.vy < 0) dr.vy = 0; }
+    if (dr.mode) { place(); measure(); dr.raf = requestAnimationFrame(tick); }
+  }
+  function onPtrDown(e) {
+    if (reduce || openChat || e.button > 0) return;
+    dr.down = true; dr.sx = e.clientX; dr.sy = e.clientY;
+    var r = el.getBoundingClientRect(); dr.ox = e.clientX - r.left; dr.oy = e.clientY - r.top;
+    try { el.setPointerCapture(e.pointerId); } catch (x) {}
+  }
+  function onPtrMove(e) {
+    if (!dr.down) return;
+    if (!dr.on) { if (Math.hypot(e.clientX - dr.sx, e.clientY - dr.sy) < 7) return; lift(e); }
+    var now = performance.now(), dt = Math.max(1, now - dr.lt) / 1000;
+    var nvx = (e.clientX - dr.lx) / dt, nvy = (e.clientY - dr.ly) / dt;
+    dr.vx = dr.vx * 0.6 + nvx * 0.4; dr.vy = dr.vy * 0.6 + nvy * 0.4;
+    dr.lt = now; dr.lx = e.clientX; dr.ly = e.clientY;
+    dr.x = e.clientX - dr.ox; dr.y = e.clientY - dr.oy;
+    var maxX = w.innerWidth - mw() - 4; dr.x = Math.max(4, Math.min(maxX, dr.x)); dr.y = Math.max(4, Math.min(w.innerHeight - mh() - 4, dr.y));
+    if (dr.mode === 'held' && !dr.raf) { dr.last = performance.now(); dr.raf = requestAnimationFrame(tick); }
+  }
+  function onPtrUp(e) {
+    if (!dr.down) return;
+    dr.down = false; try { el.releasePointerCapture(e.pointerId); } catch (x) {}
+    if (!dr.on) return;
+    dr.skipClick = true; setTimeout(function () { dr.skipClick = false; }, 60);
+    /* a pointer that stopped before letting go carries no speed */
+    if (performance.now() - dr.lt > 90) { dr.vx = 0; dr.vy = 0; }
+    dr.vx = Math.max(-650, Math.min(650, dr.vx * 0.45)); dr.vy = Math.max(-500, Math.min(700, dr.vy * 0.45));
+    drop(); dr.last = performance.now(); if (!dr.raf) dr.raf = requestAnimationFrame(tick);
+  }
+  function onResizeDrag() {
+    if (!dr.on && el.style.left) {
+      var maxX = w.innerWidth - mw() - 4;
+      el.style.left = Math.max(4, Math.min(maxX, parseFloat(el.style.left))) + 'px';
+      el.style.top = groundY() + 'px';
+    }
+  }
+
   /* ── the chat: its script, styles and facts load on the first click ── */
   function load(src, cb) { var s = d.createElement('script'); s.src = src; s.async = true; s.onload = cb; s.onerror = function () { chatLoading = false; }; d.head.appendChild(s); }
   var queued = null;
@@ -217,7 +321,14 @@
     var hat = d.body.getAttribute('data-mesk-hat'); if (hat) cls('hat-' + hat, true);
     d.body.appendChild(el);
     measure();
-    el.addEventListener('click', function (e) { toggle(e.detail === 0); });
+    el.addEventListener('click', function (e) { if (dr.skipClick) { e.preventDefault(); e.stopPropagation(); return; } toggle(e.detail === 0); });
+    el.addEventListener('mousedown', function (e) { if (!reduce) e.preventDefault(); });
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    el.addEventListener('pointerdown', onPtrDown);
+    el.addEventListener('pointermove', onPtrMove);
+    el.addEventListener('pointerup', onPtrUp);
+    el.addEventListener('pointercancel', onPtrUp);
+    w.addEventListener('resize', onResizeDrag, { passive: true });
 
     var pass = { passive: true };
     d.addEventListener('pointermove', onMove, pass);

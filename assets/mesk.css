@@ -198,3 +198,14 @@ html.cm-open .mesk, html.cm-open .mesk-panel { visibility: hidden; }
 /* hats: off unless a page or script asks for one */
 .mesk-h { opacity: 0; }
 .mesk.is-hat-party .mesk-h-party, .mesk.is-hat-grad .mesk-h-grad, .mesk.is-hat-phones .mesk-h-phones, .mesk.is-hat-crown .mesk-h-crown, .mesk.is-hat-beanie .mesk-h-beanie, .mesk.is-hat-chef .mesk-h-chef { opacity: 1; }
+
+/* ── drag it, let go, and it falls with a parachute ── */
+.mesk { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+.mesk.is-held { cursor: grabbing; }
+.mesk.is-held .mesk-svg { animation: none; }
+.mesk.is-held .mesk-shadow { opacity: 0; }
+.mesk-chute { position: absolute; left: 50%; bottom: calc(100% - 0.55rem); width: 8.5rem; pointer-events: none; transform: translateX(-50%) scale(0.1); transform-origin: 50% 100%; opacity: 0; transition: transform 0.5s cubic-bezier(0.2, 1.5, 0.4, 1), opacity 0.12s; }
+.mesk-chute svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18)); }
+.mesk-chute.is-open { transform: translateX(-50%) scale(1); opacity: 1; }
+.mesk-chute.is-landing { transform: translateX(-50%) translateY(1.25rem) scale(1.08, 0.18); opacity: 0; transition: transform 0.45s ease-in, opacity 0.45s ease-in; }
+@media (prefers-reduced-motion: reduce) { .mesk { cursor: pointer; } }

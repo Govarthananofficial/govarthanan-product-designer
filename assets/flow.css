@@ -390,3 +390,12 @@ main [aria-label="Work at SolvEdge Inc."] > .wk{grid-column:auto!important;displ
 
 /* Long page titles stay on one line */
 .page-h.wrap .page-t--long{font-size:clamp(2.5rem,7.2vw,6.5rem)!important;white-space:nowrap}
+
+/* Case studies: balanced text columns, breathing room under stats */
+@media (min-width: 64rem) {
+  .story .st-c:not(:has(ol, ul, dl, table, .stats)) p { break-inside: auto !important; orphans: 3; widows: 3; }
+  .story .st-c > .stats { margin-bottom: var(--space-7) !important; }
+  .story .st-c > .stats + p { margin-top: 0 !important; }
+  .story .st-ch > .st-h2 { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+}
+@media (min-width: 64rem) { .story .st-ch { grid-template-columns: minmax(0, 2fr) minmax(0, 10fr) !important; } }

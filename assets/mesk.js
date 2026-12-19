@@ -178,7 +178,7 @@
   var dr = { down: false, on: false, mode: '', sx: 0, sy: 0, ox: 0, oy: 0, x: 0, y: 0, vx: 0, vy: 0, lt: 0, lx: 0, ly: 0, ang: 0, t0: 0, chute: false, skipClick: false, last: 0, raf: 0, bounced: false };
   function mw() { return el.offsetWidth; }
   function mh() { return el.offsetHeight; }
-  function groundY() { return w.innerHeight - mh() - 16; }
+  function groundY() { return w.innerHeight - mh() - (dr.hb || 8); }
   function place() { el.style.left = dr.x.toFixed(1) + 'px'; el.style.top = dr.y.toFixed(1) + 'px'; el.style.transform = 'rotate(' + dr.ang.toFixed(2) + 'deg)'; }
   function mood(n) { ['surprised', 'happy', 'excited', 'curious'].forEach(function (m) { clearTimer(m); cls(m, false); }); if (n) cls(n, true); }
   function chuteOpen(on) {
@@ -189,6 +189,8 @@
   }
   function lift(e) {
     var r = el.getBoundingClientRect();
+    /* remember how far from the bottom it normally sits (it clears the Netlify badge and the cookie bar) */
+    if (!dr.hb) dr.hb = Math.max(8, parseFloat(w.getComputedStyle(el).bottom) || 8);
     dr.on = true; dr.mode = 'held';
     el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.transformOrigin = '47.5% 0';
     dr.x = r.left; dr.y = r.top; dr.ang = 0; dr.vx = dr.vy = 0; dr.lt = performance.now(); dr.lx = e.clientX; dr.ly = e.clientY;
@@ -205,6 +207,8 @@
     dr.y = groundY(); dr.vx = dr.vy = 0; dr.ang = 0; dr.mode = '';
     if (dr.chute) chuteOpen(false);
     el.style.transform = ''; place();
+    /* sit on the bottom edge itself, so it stays down when the browser bars slide away */
+    el.style.top = 'auto'; el.style.bottom = dr.hb + 'px';
     mood('happy'); move('done'); burst('dust');
     setTimeout(function () { if (!dr.on && !dr.down) cls('happy', false); }, 1800);
     dr.on = false;
@@ -276,7 +280,6 @@
     if (!dr.on && el.style.left) {
       var maxX = w.innerWidth - mw() - 4;
       el.style.left = Math.max(4, Math.min(maxX, parseFloat(el.style.left))) + 'px';
-      el.style.top = groundY() + 'px';
     }
   }
 

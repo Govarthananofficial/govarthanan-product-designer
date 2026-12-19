@@ -221,13 +221,6 @@
         scrollTrigger: { trigger: art, start: 'top bottom', end: 'bottom top', scrub: true }
       });
     });
-    gsap.matchMedia().add('(min-width: 64rem)', function () {
-      var copy = document.querySelector('.hero-copy'), pic = document.querySelector('.hero-img');
-      if (copy && pic) {
-        gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
-          .to(copy, { y: -110, opacity: 0.15 }, 0).to(pic, { y: 70, scale: 0.9 }, 0);
-      }
-    });
   }
 
   /* result numbers count up once; the real number stays in the page for screen readers */

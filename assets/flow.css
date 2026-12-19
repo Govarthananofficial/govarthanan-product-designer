@@ -139,3 +139,43 @@ main > .sec, main > section.sec { padding-block: calc(var(--flow-gap) * 0.75); }
 /* Tighter chapter and closing spacing */
 .story .st-ch { padding-block: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.5rem, 3vw, 2.25rem); }
 section.sec.contact { padding-block: calc(var(--flow-gap) * 0.75) 0.75rem; }
+
+/* ---- Calm pass: fewer boxes, less empty space, no handwritten margin notes ---- */
+:root { --hair: color-mix(in srgb, var(--color-text) 12%, transparent); }
+.note, .notes, .note-c { display: none !important; }
+
+/* Page titles: sized to the content, not the screen */
+.page-h .page-t, .page-h .page-t.xl { font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: 0.98; letter-spacing: -0.045em; }
+.page-h { padding-block: clamp(1.5rem, 3vw, 2.5rem) 0; }
+.page-h .lead { max-width: 64ch; margin-top: var(--space-4); font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.4; }
+.about-photo { margin-top: var(--space-6); }
+.about-photo .glitch { aspect-ratio: 3 / 1; max-height: 24rem; overflow: hidden; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+
+/* Boxes become plain rows with a hairline above */
+.who li, .skills > div, .tu li, .exp-i, .exp-i:first-child, .hiw2-i { background: transparent; padding: 1rem 0; border: 0; border-top: 1px solid var(--hair); }
+.skills > div:first-child, .tu li:first-child { padding-top: 1rem; }
+.who, .skills, .tu, .exp { gap: 0 var(--space-8); }
+@media (min-width: 64rem) { .exp:has(> :nth-child(3)):not(:has(> :nth-child(4))) { column-gap: var(--space-7); } }
+
+/* Section dividers and gaps */
+main > .sec, main > section { border-top-color: var(--hair); }
+main > .sec, main > section.sec { padding-block: clamp(1.5rem, 3vw, 2.25rem); }
+main > section.sec { border-top-color: var(--hair) !important; }
+.page-h .lead { max-width: 80ch; }
+
+/* AI tools: one tidy row of names with icons, no boxes */
+.hiw-tools { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; padding: 0; margin: var(--space-4) 0 0; list-style: none; }
+.hiw-tools li { display: inline-flex; align-items: center; gap: 0.5rem; border: 0 !important; background: transparent !important; padding: 0 !important; min-height: 0 !important; aspect-ratio: auto !important; }
+.hiw-tools .ai-ic { width: 1.25rem; height: 1.25rem; }
+
+/* Work: a lone employer project sits image-left, text-right instead of a full-width banner */
+@media (min-width: 64rem) {
+  .wk-grid > .wk:only-child { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-6); align-items: center; }
+  .tiles > .tile:only-child .tile-link { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--space-6); align-items: center; }
+  .tiles > .tile:only-child .tile-link > .art { grid-column: 1; grid-row: 1 / span 8; }
+  .tiles > .tile:only-child .tile-link > :not(.art) { grid-column: 2; }
+}
+
+/* Shorter project images so more of the list is visible at once */
+.tiles .art { aspect-ratio: 16 / 9; }

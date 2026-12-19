@@ -209,18 +209,18 @@
     var ov = d.createElement("div");
     ov.className = "menu"; ov.id = "menu"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Menu"); ov.inert = true;
     var linkHtml = items.map(function (it, i) {
-      return '<li><a href="' + it.href + '"' + (it.current ? ' aria-current="page"' : '') + (it.download ? ' download="Govarthanan-Selvaganessane-Product-Designer-Resume.pdf"' : '') + ' style="--i:' + i + '">' + it.label + (it.download ? '<span class="menu-dl" aria-hidden="true">PDF</span><span class="sr"> (PDF download)</span>' : '') + "</a></li>";
+      return '<li><a href="' + it.href + '"' + (it.current ? ' aria-current="page"' : '') + (it.download ? ' download="Govarthanan-Selvaganessane-Product-Designer-Resume.pdf"' : '') + ' style="--i:' + i + '">' + '<span class="mi" aria-hidden="true">' + (i < 9 ? "0" : "") + (i + 1) + '</span><span class="ml">' + it.label + "</span>" + (it.download ? '<span class="menu-dl" aria-hidden="true">PDF</span><span class="sr"> (PDF download)</span>' : '') + '<span class="mar" aria-hidden="true">' + ICON(it.download ? "file-pdf-2-fill" : "arrow-right-up-line") + "</span></a></li>";
     }).join("");
     ov.innerHTML = '<div class="menu-top"><span class="brand"><img class="fav" src="/images/favicon.png" width="28" height="28" alt="">Govarthanan</span><button type="button" class="menu-btn menu-close">' + ICON("close-fill") + '<span class="sr">Close</span></button></div>' +
       '<nav aria-label="Menu"><ul class="menu-links" role="list">' + linkHtml + "</ul></nav>" +
-      '<a class="btn menu-cta" href="#contact">Get in touch</a>' +
+      '<div class="menu-acts"><a class="btn menu-cta" href="#contact">Get in touch</a><a class="btn btn-ghost" href="https://calendly.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer">Book a call<span class="sr"> (Calendly, opens in new tab)</span></a></div>' +
       '<div class="menu-foot"><a class="menu-mail" href="mailto:govarthananselvaganessane@gmail.com">' + ICON("mail-fill") + "govarthananselvaganessane@gmail.com</a>" +
-      '<ul class="menu-social" role="list"><li><a href="tel:+919344081006">' + ICON("phone-fill") + "Call</a></li>" +
-      '<li><a href="https://www.linkedin.com/in/sgovarthanan/" target="_blank" rel="noopener noreferrer">' + ICON("linkedin-box-fill") + 'LinkedIn<span class="sr"> (opens in new tab)</span></a></li>' +
-      '<li><a href="https://www.behance.net/govarthananuxui" target="_blank" rel="noopener noreferrer">' + ICON("behance-fill") + 'Behance<span class="sr"> (opens in new tab)</span></a></li>' +
-      '<li><a href="https://github.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer">' + ICON("github-fill") + 'GitHub<span class="sr"> (opens in new tab)</span></a></li>' +
-      '<li><a href="https://calendly.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer">' + ICON("calendar-fill") + 'Book a call<span class="sr"> (Calendly, opens in new tab)</span></a></li></ul>' +
-      '<p class="menu-status">Product Designer at SolvEdge, Chennai · Reviewing new product roles</p></div>';
+      '<ul class="menu-social" role="list"><li><a href="tel:+919344081006">' + ICON("phone-fill") + '<span class="sr">Call</span></a></li>' +
+      '<li><a href="https://www.linkedin.com/in/sgovarthanan/" target="_blank" rel="noopener noreferrer">' + ICON("linkedin-box-fill") + '<span class="sr">LinkedIn (opens in new tab)</span></a></li>' +
+      '<li><a href="https://www.behance.net/govarthananuxui" target="_blank" rel="noopener noreferrer">' + ICON("behance-fill") + '<span class="sr">Behance (opens in new tab)</span></a></li>' +
+      '<li><a href="https://github.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer">' + ICON("github-fill") + '<span class="sr">GitHub (opens in new tab)</span></a></li>' +
+      '</ul>' +
+      '<p class="menu-status"><i aria-hidden="true"></i>Product Designer at SolvEdge, Chennai · Reviewing new product roles</p></div>';
     d.body.appendChild(ov);
 
     var closeBtn = ov.querySelector(".menu-close"), open = false, last = null;

@@ -399,3 +399,33 @@ main [aria-label="Work at SolvEdge Inc."] > .wk{grid-column:auto!important;displ
   .story .st-ch > .st-h2 { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
 }
 @media (min-width: 64rem) { .story .st-ch { grid-template-columns: minmax(0, 2fr) minmax(0, 10fr) !important; } }
+
+/* ===== Mobile menu ===== */
+.menu { background: var(--color-bg) !important; }
+.menu-links { margin-top: clamp(1.5rem, 5dvh, 3rem) !important; }
+.menu-links li { border-top: 1px solid var(--hair) !important; }
+.menu-links li:last-child { border-bottom: 1px solid var(--hair) !important; }
+.menu-links a, .menu-links a[aria-current] { gap: 1rem; min-height: clamp(4.25rem, 10.5dvh, 6rem) !important; background: none !important; font-size: clamp(2rem, 9vw, 2.75rem) !important; padding-inline: 0; }
+.menu-links a[aria-current]::after { display: none !important; }
+.menu-links .mi { flex: none; width: 1.75rem; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.menu-links .ml { flex: 1 1 auto; min-width: 0; }
+.menu-links .menu-dl { margin-left: 0; }
+.menu-links .mar { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-left: auto; border: 1px solid var(--hair); border-radius: 50%; color: var(--color-text); transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.menu-links .mar .ri { width: 1.125rem; height: 1.125rem; fill: currentColor; color: inherit; }
+.menu-links a[aria-current] .mar { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+.menu-links a[aria-current] .ml::after { content: "You are here"; margin-left: 0.75rem; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; color: var(--color-muted); vertical-align: middle; }
+.menu-links a:hover .mar, .menu-links a:focus-visible .mar { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+.menu-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: var(--space-6); }
+.menu-acts .btn { margin: 0; justify-content: center; white-space: nowrap; }
+.menu-foot { padding-top: var(--space-6) !important; gap: var(--space-4) !important; }
+.menu-mail { font-weight: 500; }
+.menu-social { gap: 0.75rem !important; }
+.menu-social a { justify-content: center; width: 3rem; height: 3rem; min-height: 3rem !important; border: 1px solid var(--hair); border-radius: 50%; color: var(--color-text) !important; }
+.menu-social a:hover { background: var(--color-text); color: var(--color-bg) !important; border-color: var(--color-text); }
+.menu-social .ri { width: 1.25rem; height: 1.25rem; }
+.menu-status { display: flex; align-items: center; gap: 0.6rem; margin: 0 !important; }
+.menu-status i { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-text); }
+
+/* Mobile menu: cover the whole screen, also when the browser bars show or hide */
+.menu { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100vh; height: 100lvh !important; min-height: 100dvh; overscroll-behavior: contain; background-clip: border-box; }
+html.menu-open, html.menu-open body { background: var(--color-bg); overscroll-behavior: none; }

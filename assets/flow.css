@@ -20,6 +20,7 @@ main .wrap:has(> h2.lab) { padding-top: var(--flow-gap); padding-bottom: 0; bord
 /* Info, Skills, How I work: one wide column */
 .info-grid, .info-grid--solo { display: block; }
 .info-grid .lead { max-width: 60ch; margin-bottom: var(--space-6); }
+@media (min-width: 64rem) { .row2 .lead, .info-grid .lead { max-width: none; font-size: clamp(1.6rem, 2.1vw, 2.25rem); line-height: 1.25; text-wrap: pretty; } }
 .stmt-3d, .stmt-3d.globe { display: none; }
 .stmt-in { display: block; }
 

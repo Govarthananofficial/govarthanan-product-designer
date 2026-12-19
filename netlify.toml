@@ -8,15 +8,15 @@
 # Old page URLs go to their new homes (permanent redirects)
 [[redirects]]
   from = "/unbond-case-study.html"
-  to = "/work/unbond/"
+  to = "/builds/unbond/"
   status = 301
 [[redirects]]
   from = "/framestack-pdf.html"
-  to = "/work/framestack-pdf/"
+  to = "/builds/framestack-pdf/"
   status = 301
 [[redirects]]
   from = "/sds-motion-forge.html"
-  to = "/work/sds-motion-forge/"
+  to = "/builds/sds-motion-forge/"
   status = 301
 [[redirects]]
   from = "/river-rumble-blast-case-study.html"
@@ -24,6 +24,28 @@
   status = 301
 [[redirects]]
   from = "/amazon-tracking-redesign.html"
+  to = "/work/"
+  status = 301
+
+# Own products moved from /work/ to /builds/ (permanent redirects); the SolvEdge RCM case study was removed
+[[redirects]]
+  from = "/work/unbond/"
+  to = "/builds/unbond/"
+  status = 301
+[[redirects]]
+  from = "/work/sds-motion-forge/"
+  to = "/builds/sds-motion-forge/"
+  status = 301
+[[redirects]]
+  from = "/work/framestack-pdf/"
+  to = "/builds/framestack-pdf/"
+  status = 301
+[[redirects]]
+  from = "/work/uxora/"
+  to = "/builds/uxora/"
+  status = 301
+[[redirects]]
+  from = "/work/solvedge-rcm/"
   to = "/work/"
   status = 301
 
@@ -213,17 +235,17 @@
 # The separate case-study pages were folded into the project pages: old addresses go to the project page (permanent redirect)
 [[redirects]]
   from = "/case-studies/unbond"
-  to = "/work/unbond/"
+  to = "/builds/unbond/"
   status = 301
   force = true
 [[redirects]]
   from = "/case-studies/sds-motion-forge"
-  to = "/work/sds-motion-forge/"
+  to = "/builds/sds-motion-forge/"
   status = 301
   force = true
 [[redirects]]
   from = "/case-studies/framestack-pdf"
-  to = "/work/framestack-pdf/"
+  to = "/builds/framestack-pdf/"
   status = 301
   force = true
 [[redirects]]
@@ -233,12 +255,12 @@
   force = true
 [[redirects]]
   from = "/case-studies/uxora"
-  to = "/work/uxora/"
+  to = "/builds/uxora/"
   status = 301
   force = true
 [[redirects]]
   from = "/case-studies/unbond-admin"
-  to = "/work/unbond/"
+  to = "/builds/unbond/"
   status = 301
   force = true
 [[redirects]]

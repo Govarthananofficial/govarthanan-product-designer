@@ -1433,3 +1433,8 @@ main p.rd-pending, main li.rd-pending, main dd.rd-pending, main blockquote.rd-pe
 .hero-copy .hero-sub { font-size: var(--fs-body); }
 
 .hero-copy > .hero-open:first-child{margin:0 0 var(--space-4)}.hero-proof{margin-top:var(--space-8);max-width:none;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:var(--space-5) var(--space-4)}.hero-proof b{font-size:var(--fs-h2)}.hero-proof span{font-size:var(--fs-caption)}
+
+/* Hero headline: sized to its column so it never runs under the portrait */
+@media (min-width: 60rem) { .hero-h { font-size: clamp(2.5rem, 9.2cqi, 5.2rem); } }
+
+@media (max-width: 59.99rem) { .hero-h .k, .hero-h .c { white-space: normal; } }

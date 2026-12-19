@@ -1,30 +1,30 @@
-# Govarthanan Selvaganessane, Product Designer
+# Govarthanan Selvaganessane, UI/UX Designer
 
-> Product Designer in Chennai, India. 2 years 7 months of experience, 20+ live products across fintech, retail and healthcare. I find the problem first, design the fix and ship it live.
+> UI/UX Designer in Chennai, India, moving into product management. 2 years 7 months of experience, 19 live projects across fintech, retail and healthcare. I find the problem first, decide what to build, ship it and measure it.
 
 ## Key facts
-- Role: Product Designer
+- Role: UI/UX Designer, moving into product management
 - Based in: Chennai, India
 - Experience: 2 years 7 months
-- Shipped: 20+ live products across fintech, retail and healthcare
-- Now: Product Designer at SolvEdge Inc. (US healthcare product company), Chennai
+- Shipped: 19 live projects across fintech, retail and healthcare
+- Now: UI/UX Designer at SolvEdge Inc., working on product design (US healthcare product company), Chennai
 - Own studio: Salkom Design Studio, Puducherry, since July 2025
 - Email: govarthananselvaganessane@gmail.com
 
 ## Pages
 - [Home](https://govarthanan.salkomdesignstudio.com/): what I do and featured work
 - [About](https://govarthanan.salkomdesignstudio.com/about/): experience, skills and education
-- [Work](https://govarthanan.salkomdesignstudio.com/work/): products and client work
-- [UNBOND](https://govarthanan.salkomdesignstudio.com/work/unbond/): Own product · 0 to 1. Android app. Live on Google Play.
+- [Builds](https://govarthanan.salkomdesignstudio.com/builds/): my own products
+- [Work](https://govarthanan.salkomdesignstudio.com/work/): client and employer work
+- [UNBOND](https://govarthanan.salkomdesignstudio.com/builds/unbond/): Own product · 0 to 1. Android app. Live on Google Play.
 - [Aura Elite Events](https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/): Client project · 0 to 1. Brand and campaign. Client work, Salkom Design Studio.
-- [SDS Motion Forge](https://govarthanan.salkomdesignstudio.com/work/sds-motion-forge/): Own product · Open source. Open-source library. Live on npm.
-- [FrameStack PDF](https://govarthanan.salkomdesignstudio.com/work/framestack-pdf/): Own product · Figma plugin. Figma plugin. Live in Figma Community · 7 releases since May 2026.
-- [UXORA](https://govarthanan.salkomdesignstudio.com/work/uxora/): Own product · In development. Flutter app. In development.
+- [SDS Motion Forge](https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/): Own product · Open source. Open-source library. Live on npm.
+- [FrameStack PDF](https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/): Own product · Figma plugin. Figma plugin. Live in Figma Community · 7 releases since May 2026.
+- [UXORA](https://govarthanan.salkomdesignstudio.com/builds/uxora/): Own product · In development. Flutter app. In development.
 - [Neethi Law Firm](https://govarthanan.salkomdesignstudio.com/work/neethi-law-firm/): Client project · Website. Website. Client work, Salkom Design Studio.
-- [SolvEdge RCM website](https://govarthanan.salkomdesignstudio.com/work/solvedge-rcm/): Employer work · Website. AI-generated pages redesigned in Angular with the content kept word for word; live-site Lighthouse baseline, new site awaiting approval.
 
 ## Experience
-- Product Designer, SolvEdge Inc. (US healthcare product company), Chennai. Sep 2026 to present.
+- UI/UX Designer, SolvEdge Inc. (US healthcare product company), Chennai. Sep 2026 to present.
 - UI/UX Designer, JRK Consulting Services Pvt Ltd, Chennai. Mar 2024 to Jul 2026.
 - Product Designer, Salkom Design Studio (own studio), Puducherry. Jul 2025 to present.
 

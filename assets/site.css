@@ -1438,3 +1438,7 @@ main p.rd-pending, main li.rd-pending, main dd.rd-pending, main blockquote.rd-pe
 @media (min-width: 60rem) { .hero-h { font-size: clamp(2.5rem, 9.2cqi, 5.2rem); } }
 
 @media (max-width: 59.99rem) { .hero-h .k, .hero-h .c { white-space: normal; } }
+
+@media (min-width: 60rem) { .info-grid.info-grid--solo { grid-template-columns: minmax(0, 1fr); } }
+
+.contact { padding-top: clamp(2rem, 3.5vw, 3rem); }

@@ -24,7 +24,7 @@
 
 /* ---------- Work: numbered index ---------- */
 main { counter-reset: grp; }
-.wrap:has(> h2.lab) { border-top: 1px solid var(--ed-rule); padding-top: var(--space-5); margin-top: var(--space-2); }
+.wrap:has(> h2.lab) { border-top: 1px solid var(--ed-rule); padding-top: var(--space-5); padding-bottom: clamp(2rem, 3.5vw, 3rem); margin-top: var(--space-2); }
 .wrap > h2.lab { counter-increment: grp; font-size: var(--ed-label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text); display: flex; align-items: baseline; gap: 0.9rem; margin: 0; }
 .wrap > h2.lab::before { content: counter(grp, decimal-leading-zero); font-variant-numeric: tabular-nums; color: var(--ed-signal); }
 @media (min-width: 64rem) {
@@ -44,8 +44,8 @@ main { counter-reset: grp; }
 .tile-d { margin-top: var(--space-2); }
 @media (min-width: 48rem) {
   .tiles:has(> .tile:nth-child(2)) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .tiles > .tile:nth-child(1):not(:only-child) { grid-column: 1 / span 7; }
-  .tiles > .tile:nth-child(2) { grid-column: 8 / span 5; margin-top: clamp(3rem, 9vw, 8rem); }
+  .tiles > .tile:nth-child(1):not(:only-child) { grid-column: 1 / span 6; }
+  .tiles > .tile:nth-child(2) { grid-column: 7 / span 6; }
 }
 
 /* Employer work: a ruled list, not a wall of boxes */
@@ -264,8 +264,8 @@ main > .sec:not(.contact) h2, main > .sec:not(.contact) h3 { letter-spacing: -0.
 @media (min-width: 64rem) {
   .tiles > .tile:nth-child(2) { margin-top: 0; }
   .tiles:has(> .tile:nth-child(2)) { align-items: start; }
-  .tiles:has(> .tile:nth-child(2)) .tile-link .art { height: clamp(19rem, 30vw, 28rem); aspect-ratio: auto; background: #0e0e10; }
-  .tiles:has(> .tile:nth-child(2)) .tile-link .art img { width: 100%; height: 100%; object-fit: contain; }
+  .tiles:has(> .tile:nth-child(2)) .tile-link .art { aspect-ratio: 3 / 2; height: auto; background: #0e0e10; }
+  .tiles:has(> .tile:nth-child(2)) .tile-link .art img { width: 100%; height: 100%; object-fit: cover; }
   .tiles > .tile:only-child .tile-link { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-6); align-items: end; }
   .tiles > .tile:only-child .tile-link .art { grid-row: 1 / span 3; }
   .tiles > .tile:only-child .tile-link > :not(.art) { grid-column: 2; }
@@ -295,4 +295,21 @@ main > .sec:not(.contact) h2, main > .sec:not(.contact) h3 { letter-spacing: -0.
   .story .st-c:has(> .lead):not(:has(> .lead + p)) > .hyps,
   .story .st-c:has(> .lead):not(:has(> .lead + p)) > .st-tbl-w,
   .story .st-c:has(> .lead):not(:has(> .lead + p)) > .st-tbl { grid-column: 1 / -1; width: 100%; }
+}
+
+/* Space pass: tighter contact block, same on every page */
+.contact { padding-top: clamp(2rem, 3.5vw, 3rem); }
+
+/* Small project rows: three cards share one row instead of leaving a lone card with dead space */
+@media (min-width: 64rem) {
+  .wk-grid.wk-grid--few:has(> li:nth-child(3)):not(:has(> li:nth-child(4))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Wider lead column on large screens, so a longer intro does not stack into a tall narrow strip */
+@media (min-width: 80rem) {
+  .page-h:has(.page-t.xl) { grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); }
+  .page-h:has(.page-t.xl) .lead { max-width: 46ch; }
+}
+@media (max-width: 63.99rem) {
+  .wk-grid.wk-grid--few { grid-template-columns: minmax(0, 1fr); }
 }

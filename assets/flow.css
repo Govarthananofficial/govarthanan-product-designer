@@ -379,3 +379,11 @@ main .wrap > h2.lab::before { color: var(--color-muted); }
 .aipanel .hiw-ai-i svg { fill: #0b0b0d; }
 @media (min-width: 48rem) { .tu > li:last-child:nth-child(odd) { grid-column: 1 / -1 !important; } }
 .tu > li, .tu > li:first-child { border-top: 1px solid var(--hair) !important; }
+
+/* Work: employer cards */
+main [aria-label="Work at SolvEdge Inc."]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+main [aria-label="Work at SolvEdge Inc."] > .wk{grid-column:auto!important;display:block!important}
+.wk-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;aspect-ratio:1280/550;background:#0b0b0d;color:#fff;border-radius:inherit}
+.wk-ph .ri{width:3rem;height:3rem;fill:currentColor}
+.wk-ph span{font-size:1.25rem;font-weight:700;letter-spacing:-.02em}
+@media (min-width:64rem){#jrk-g0.grp-h + ul.wk-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}

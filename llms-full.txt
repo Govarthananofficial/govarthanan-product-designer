@@ -1,24 +1,24 @@
-# Govarthanan Selvaganessane, Product Designer
+# Govarthanan Selvaganessane, UI/UX Designer
 
-> Product Designer in Chennai, India. 2 years 7 months of experience, 20+ live products across fintech, retail and healthcare. I find the problem first, design the fix and ship it live.
+> UI/UX Designer in Chennai, India, moving into product management. 2 years 7 months of experience, 19 live projects across fintech, retail and healthcare. I find the problem first, decide what to build, ship it and measure it.
 
 Site: https://govarthanan.salkomdesignstudio.com/
 
 ## Key facts
-- Role: Product Designer
+- Role: UI/UX Designer, moving into product management
 - Based in: Chennai, India
 - Experience: 2 years 7 months
-- Shipped: 20+ live products across fintech, retail and healthcare
-- Now: Product Designer at SolvEdge Inc. (US healthcare product company), Chennai
+- Shipped: 19 live projects across fintech, retail and healthcare
+- Now: UI/UX Designer at SolvEdge Inc., working on product design (US healthcare product company), Chennai
 - Own studio: Salkom Design Studio, Puducherry, since July 2025
 - Email: govarthananselvaganessane@gmail.com
 
 ## About
-I’m Govarthanan, a Product Designer in Chennai. I’m the person who asks why we need the button before anyone argues about its colour.
+I’m Govarthanan, a UI/UX Designer in Chennai, moving into product management. I’m the person who asks why we need the button before anyone argues about its colour.
 
 I started in computer science, studied UI/UX and front-end development in 2023, and joined JRK Consulting Services as a trainee in March 2024. I left in July 2026 as a UI/UX Designer, after designing the DigiGold savings app, building e-commerce platforms for jewellery and retail brands, and mentoring 6+ developers on UI work. Working beside developers taught me that a design isn’t finished until it can be built.
 
-Since September 2026 I’m a Product Designer at SolvEdge, a US healthcare product company, designing dashboards, web applications and websites. Clinical data is dense by nature, so most of the job is making it readable. Figma is where things start. I also take pages live in HTML, CSS and JavaScript.
+Since September 2026 I’m a UI/UX Designer at SolvEdge, a US healthcare product company, working on product design: dashboards, web applications and websites. Clinical data is dense by nature, so most of the job is making it readable. Figma is where things start. I also take pages live in HTML, CSS and JavaScript.
 
 I also run Salkom Design Studio in Puducherry: branding, UI/UX, websites and product development for clients such as Aura Elite Events, Neethi Law Firm and PowerHouse. It is also where my own products come from: UNBOND, SDS Motion Forge, FrameStack PDF and, in progress, UXORA.
 
@@ -31,7 +31,7 @@ I like good design, and I like working products more. When something doesn’t w
 - Going live: Figma is where it starts. I take designs into HTML, CSS and JavaScript, and build front ends in Angular and Flutter with GSAP for motion: components, routing and modules, not only the screens. AI writes the logic behind them.
 
 ## Experience
-### Product Designer, SolvEdge Inc.
+### UI/UX Designer, SolvEdge Inc.
 . Chennai · US healthcare product company, on-site.
 - Designing for a US healthcare product: dashboards, web applications and websites, all in Figma.
 - The surgeon performance dashboard is the clearest example. Clinical data is dense by nature, and the job was to turn it into an interface people can read without a guide.
@@ -39,7 +39,6 @@ I like good design, and I like working products more. When something doesn’t w
 - Everything goes through a design-review cycle with the team manager and the delivery head.
 Live links:
 - SolvEdge (Live website): https://solvedge.com
-- SolvEdge RCM website (Live website): https://rcm.solvedge.com
 
 ### UI/UX Designer, JRK Consulting Services Pvt Ltd
 Mar 2024 – Jul 2026. Chennai · Trainee, then Junior, then UI/UX Designer.
@@ -59,7 +58,7 @@ Jul 2025 – Present. Puducherry · Founder of my own studio.
 ## Projects
 ### UNBOND (Own product · 0 to 1)
 Type: Android app. Status: Live on Google Play.
-Page: https://govarthanan.salkomdesignstudio.com/work/unbond/
+Page: https://govarthanan.salkomdesignstudio.com/builds/unbond/
 Link: https://play.google.com/store/apps/details?id=com.salkom.unbond
 Problem: People serving an employment bond had nowhere of their own to track days left, exit documents and salary growth, so I built it.
 My role: I designed the app and developed its Flutter interface, and published it to Google Play. For the logic (sign-in, the database and purchase checks) I used AI, to a stack I specified.
@@ -74,29 +73,29 @@ Problem: Aura Elite Events had a venue, an event name and 30 days, with no brand
 My role: Project lead and creative director, through Salkom Design Studio, my own studio. I made the logo (concepts with Gemini, finished in Illustrator), the identity, the colour system, the poster direction and the campaign concept. I hired and directed four people (a graphic designer, a video editor, a digital marketer and a website developer) and reviewed every asset. My former colleague built the website; I reviewed its design and ticket flow, bought the domain on GoDaddy (the client paid), pointed the DNS at Netlify and connected GitHub. The marketer ran the Meta ads and wrote the SEO, and I checked the results in Ads Manager myself.
 Research: I watched who visited on two weekends and took Zomato delivery shifts to ask customers where they worked. By my recollection 7 or 8 in 10 worked in IT. I recorded no counts, so this is observation and not a survey.
 What I made: the brand, the posters, sponsor brochures (from the client’s content), vendor pamphlets, ID cards, a stage backdrop, and the campaign videos through the team.
-Result: The client reported about 1,200 tickets sold, their target. They closed sales by phone, WhatsApp and BookMyShow, and I never saw the sales count. The client asked me to push to fill about 200 more places and told me 100 or more new customers bought tickets then. Instagram Insights for 22 Nov to 21 Dec showed 1,897,617 views (93.3% from ads) and 2,084,719 accounts reached. The client’s ad budget was ₹12,000, with about ₹10,000 spent.
+Result: The client reported about 1,200 tickets sold, their target. They closed sales by phone, WhatsApp and BookMyShow, and I never saw the sales count. The client asked me to push to fill about 200 more places and told me 100 or more new customers bought tickets then. Instagram Insights for the 30 days to 21 Dec showed 1,897,617 views (93.3% from ads) and 2,084,719 accounts reached. The client’s ad budget was ₹12,000, with about ₹10,000 spent.
 
 ### SDS Motion Forge (Own product · Open source)
 Type: Open-source library. Status: Live on npm.
-Page: https://govarthanan.salkomdesignstudio.com/work/sds-motion-forge/
+Page: https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/
 Link: https://www.npmjs.com/package/@salkomdesignstudio/sds-motion-forge
 Problem: I kept needing the same CSS animations on different projects, and kept writing them again.
 My role: I designed and developed it, solo, as open source. For the logic I used AI.
 What I designed: 617 CSS animations in six categories (text 117, buttons 100, inputs 100, cards 100, loaders 100, scroll 100), one class name each, plus 7 cursor-reactive effects, with a written motion spec, design tokens, per-category bundles and packages for Tailwind, React, Angular and Web Components, and an MCP server so AI tools can use it. Every release has to pass automated checks for compatibility, reduced motion, size and visual changes.
-Result: Published on npm as version 5.1.0. npm counted 1,638 downloads from 1 June to 30 November 2026. That includes installs by build servers and bots. Zero paid marketing.
+Result: Published on npm as version 5.1.0. npm counted 2,856 downloads from 20 May to 19 December 2026. That includes installs by build servers and bots. Zero paid marketing.
 
 ### FrameStack PDF (Own product · Figma plugin)
 Type: Figma plugin. Status: Live in Figma Community · 7 releases since May 2026.
-Page: https://govarthanan.salkomdesignstudio.com/work/framestack-pdf/
+Page: https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/
 Link: https://www.figma.com/community/plugin/1638543298157640831/framestack-pdf
 Problem: Exporting many Figma frames into one PDF meant choosing page size, compression and padding every single time, and wondering whether the text would survive.
 My role: I designed the plugin and developed its interface, and published it to Figma Community. For the logic I used AI.
 What I designed: A plugin that reads the shape of your pages and picks the page size, quality and file-size limit for you. A4-shaped pages become a job-application PDF under 2 MB. The text stays selectable and in reading order, links keep working, and a cover page, page numbers and a password are optional.
-Result: 49 users and 7 releases since May 2026.
+Result: 50 users and 7 releases since May 2026.
 
 ### UXORA (Own product · In development)
 Type: Flutter app. Status: In development.
-Page: https://govarthanan.salkomdesignstudio.com/work/uxora/
+Page: https://govarthanan.salkomdesignstudio.com/builds/uxora/
 Problem: People learning UX need realistic scenarios to practise on.
 My role: Own product. I designed it and developed the screens. For the logic (scenario generation, scoring, payments and the database rules) I used AI.
 What I designed: A Flutter app that gives you a realistic product scenario each day, asks you to choose and explain your reasoning, then has AI score the reasoning and give feedback. Progress feeds a skill map, 28-day cycles, streaks and a certification. Payments run through Razorpay in test mode.
@@ -124,6 +123,7 @@ What I designed: A five-page website (Home, About, Team, Careers and Contact) wi
 - Certificate: C-Tech GWDC
 - Certificate: Meta Principles of UX/UI Design
 - Certificate: Google Foundations of UX
+- Learning: NextLeap Product Manager Fellowship (16 weeks, starting 2027)
 
 ## Contact
 - Email: govarthananselvaganessane@gmail.com
@@ -139,6 +139,6 @@ What I designed: A five-page website (Home, About, Team, Careers and Contact) wi
 - Who ran the Aura ads? The hired digital marketer ran them. Gova reviewed reach and conversions in Ads Manager: four awareness campaigns reached 815.5K, 754.1K, 440.2K and 330.9K people at ₹2.27 to ₹3.02 per 1,000, and the sales reel cost ₹22.19 per conversation started. Those four figures overlap, so they should not be added into one total.
 - Is the Aura logo AI-made? He started with concepts from Gemini and finished the logo in Illustrator.
 - How did Gova research the Aura audience? By observation on two weekends and by asking customers on Zomato delivery shifts where they worked. He recorded no counts.
-- How many animations does SDS Motion Forge have? The published version (5.1.0 on npm) has 617 CSS animations plus 7 cursor-reactive effects. npm counted 1,638 downloads from 1 June to 30 November 2026.
+- How many animations does SDS Motion Forge have? The published version (5.1.0 on npm) has 617 CSS animations plus 7 cursor-reactive effects. npm counted 2,856 downloads from 20 May to 19 December 2026.
 - Does Gova write code? He designs and develops front ends (HTML, CSS, Angular templates, Flutter UI widgets, basic JavaScript and routing) and decides the stack and deployment. AI, mainly Claude Code, writes the logic and backend, and he says so on every case study.
 - What is unique about Gova? He goes to the people first (for Aura Elite Events he watched visitors and took Zomato delivery shifts to ask customers where they worked; for UNBOND he held 42 conversations), ships his own products (UNBOND on Google Play, SDS Motion Forge on npm, FrameStack PDF in Figma Community), designs and builds front ends and says plainly that AI writes the logic, directs teams, and is open about what he cannot prove, such as the Aura ticket count.

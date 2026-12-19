@@ -118,7 +118,7 @@
 
   /* everyday small talk. MESK is written as a 25-year-old girl: friendly, quick, playful, confident. Short replies, never about anything the site does not say. She is still honest that she is a small program and not a person. */
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-  var WHAT = 'I can tell you about Gova’s work, his experience, the tools he uses, whether he’s open to work, and how to reach him.';
+  var WHAT = 'I can tell you about Gova’s work, his experience, the tools he uses, how to work with him, and how to reach him.';
   function smalltalk(n, tk, asked) {
     var w = tk.length, t = n.trim();
     function r(a) { return { a: pick(a) }; }
@@ -288,7 +288,7 @@
         typing(true, 'Reading the case study…'); host.state('focus', 1200);
         setTimeout(function () {
           typing(false); bubble(pg.brief, 'bot'); links(pg.l);
-          chips(['What else has Gova built?', 'How does he work?', 'Is he open to work?', 'How do I contact him?'], 'start');
+          chips(['What else has Gova built?', 'How does he work?', 'Can I work with him?', 'How do I contact him?'], 'start');
           setLast({ a: pg.brief, l: pg.l }); busy = false; host.state('excited', 800); host.bounce('hover');
         }, calm ? 80 : 1100);
       }, calm ? 80 : 450);
@@ -330,7 +330,7 @@
   }
   /* the visitor moved to another page with the chat going: say what is on this page, once */
   var PAGES = {
-    '/about/': { a: 'You’re on the About page now. It covers Gova’s experience, skills and education, so I can go deeper on any of them.', c: ['His experience', 'Tools he uses', 'Is he open to work?'] },
+    '/about/': { a: 'You’re on the About page now. It covers Gova’s experience, skills and education, so I can go deeper on any of them.', c: ['His experience', 'Tools he uses', 'Can I work with him?'] },
     '/work/': { a: 'You’re on the Work page, where his case studies are listed. Ask me which one fits what you are looking for.', c: ['What has Gova built?', 'Fintech experience?', 'How does he work?'] }
   };
   function pageNote() {
@@ -342,7 +342,7 @@
     var pg = pageProject();
     if (pg) {
       bubble('You’re now on the ' + pg.name + ' page. Here’s the short version.', 'bot', true); bubble(pg.brief, 'bot'); links(pg.l); setLast({ a: pg.brief, l: pg.l });
-      chips(['Tell me more', 'What else has Gova built?', 'Is he open to work?'], 'row');
+      chips(['Tell me more', 'What else has Gova built?', 'Can I work with him?'], 'row');
     } else if (PAGES[p]) {
       bubble(PAGES[p].a, 'bot', true); chips(PAGES[p].c, 'row');
     }

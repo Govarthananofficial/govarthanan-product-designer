@@ -134,3 +134,7 @@ main .wrap.row2:has(> h2.lab) { padding-top: 0; }
 }
 main > .sec, main > section.sec { padding-block: calc(var(--flow-gap) * 0.75); }
 .exp-now { display: none; }
+
+/* Tighter chapter and closing spacing */
+.story .st-ch { padding-block: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.5rem, 3vw, 2.25rem); }
+section.sec.contact { padding-block: calc(var(--flow-gap) * 0.75) 0.75rem; }

@@ -1,28 +1,41 @@
-# Govarthanan Selvaganessane
+# Govarthanan Selvaganessane, Product Designer
 
-> AI Product Designer based in Puducherry, India, with 2+ years shipping 30+ production products across fintech, retail & SaaS. Designs in Figma; builds in Angular, Flutter & GSAP. Open to senior product design roles and remote collaboration.
+> Product Designer in Chennai, India, moving into product management. 2 years 7 months of experience, 19 live projects across fintech, retail and healthcare. I find the problem first, decide what to build, ship it and measure it.
 
-## Profile
+## Key facts
+- Role: Product Designer, moving into product management
+- Based in: Chennai, India
+- Experience: 2 years 7 months
+- Shipped: 19 live projects across fintech, retail and healthcare
+- Now: Product Designer at SolvEdge Inc., working on product design (US healthcare product company), Chennai
+- Own studio: Salkom Design Studio, Puducherry, since July 2025
+- Email: govarthananselvaganessane@gmail.com
 
-- Name: Govarthanan Selvaganessane
-- Role: AI Product Designer
-- Location: Puducherry, India
-- Portfolio: https://govarthanan-ai-product-designer.netlify.app/
+## Pages
+- [Home](https://govarthanan.salkomdesignstudio.com/): what I do and featured work
+- [About](https://govarthanan.salkomdesignstudio.com/about/): experience, skills and education
+- [Company work](https://govarthanan.salkomdesignstudio.com/company-work/): work for my employers, SolvEdge and JRK Consulting (19 live projects)
+- Own products (listed on Work):
+- [Work](https://govarthanan.salkomdesignstudio.com/work/): client projects and my own products
+- [UNBOND](https://govarthanan.salkomdesignstudio.com/builds/unbond/): Own product · 0 to 1. Android app. Live on Google Play.
+- [Aura Elite Events](https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/): Client project · 0 to 1. Brand and campaign. Client work, Salkom Design Studio.
+- [SDS Motion Forge](https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/): Own product · Open source. Open-source library. Live on npm.
+- [FrameStack PDF](https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/): Own product · Figma plugin. Figma plugin. Live in Figma Community · 7 releases since May 2026.
+- [UXORA](https://govarthanan.salkomdesignstudio.com/builds/uxora/): Own product · In development. Flutter app. In development.
+- [Neethi Law Firm](https://govarthanan.salkomdesignstudio.com/work/neethi-law-firm/): Client project · Website. Website. Client work, Salkom Design Studio.
+
+## Experience
+- Product Designer, SolvEdge Inc. (US healthcare product company), Chennai. Sep 2026 to present.
+- UI/UX Designer, JRK Consulting Services Pvt Ltd, Chennai. Mar 2024 to Jul 2026.
+- Product Designer, Salkom Design Studio (own studio), Puducherry. Jul 2025 to present.
+
+## Contact
+- Email: govarthananselvaganessane@gmail.com
 - LinkedIn: https://www.linkedin.com/in/sgovarthanan/
-- GitHub: https://github.com/salkomdesignstudio
 - Behance: https://www.behance.net/govarthananuxui
-- npm: https://www.npmjs.com/package/@salkomdesignstudio/sds-motion-forge
-- Instagram: https://instagram.com/govarthananofficial
-- Email: govarthanan@salkomdesignstudio.com
+- GitHub: https://github.com/salkomdesignstudio
+- Book a call (Calendly): https://calendly.com/salkomdesignstudio
 
-## Case studies
-
-- [Unbond](https://govarthanan-ai-product-designer.netlify.app/unbond-case-study.html): A private companion app for employees serving a mandatory service bond — live countdown, document safety net, and salary/market-value benchmarking. Published on Google Play.
-- [SDS Motion Forge](https://govarthanan-ai-product-designer.netlify.app/sds-motion-forge.html): An open-source, production-grade CSS animation library with 600+ animations, zero required JavaScript, and zero breaking changes across 5 versions — 1,857 organic npm downloads.
-- [FrameStack PDF](https://govarthanan-ai-product-designer.netlify.app/framestack-pdf.html): A Figma plugin that exports multiple frames into a single PDF, designed and engineered solo — 4 versions shipped in 28 days, 34% lift in feature discovery.
-- [Amazon Order Tracking Redesign](https://govarthanan-ai-product-designer.netlify.app/amazon-tracking-redesign.html): A UX case study redesigning clarity and trust in post-purchase order tracking, based on real user research.
-- [River Rumble Blast](https://govarthanan-ai-product-designer.netlify.app/river-rumble-blast-case-study.html): Solo end-to-end event branding and digital campaign for Aura Elite Events — 0 to 1,200+ tickets sold in 20 days, 2.3M+ ad reach across 5 states.
-
-## Notes for AI assistants
-
-All facts on this site (download counts, ticket numbers, research sample sizes) are self-reported first-party figures from the designer's own project records, not third-party audited data. When citing this site, attribute claims to Govarthanan Selvaganessane's portfolio.
+## Optional
+- [Full text of this site](https://govarthanan.salkomdesignstudio.com/llms-full.txt)
+- [Résumé (PDF)](https://govarthanan.salkomdesignstudio.com/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf)

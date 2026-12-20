@@ -1,0 +1,134 @@
+# Govarthanan Selvaganessane, Product Designer
+
+> Product Designer in Chennai, India, moving into product management. 2 years 7 months of experience, 19 live projects across fintech, retail and healthcare. I find the problem first, decide what to build, ship it and measure it.
+
+Site: https://govarthanan.salkomdesignstudio.com/
+
+## Key facts
+- Role: Product Designer, moving into product management
+- Based in: Chennai, India
+- Experience: 2 years 7 months
+- Shipped: 19 live projects across fintech, retail and healthcare
+- Now: Product Designer at SolvEdge Inc., working on product design (US healthcare product company), Chennai
+- Own studio: Salkom Design Studio, Puducherry, since July 2025
+- Email: govarthananselvaganessane@gmail.com
+
+## About
+I’m Govarthanan, a Product Designer in Chennai, moving into product management. I’m the person who asks why we need the button before anyone argues about its colour.
+
+I started in computer science, studied UI/UX and front-end development in 2023, and joined JRK Consulting Services as a trainee in March 2024. I left in July 2026 as a UI/UX Designer, after designing the DigiGold savings app, building e-commerce platforms for jewellery and retail brands, and mentoring 6+ developers on UI work. Working beside developers taught me that a design isn’t finished until it can be built.
+
+Since September 2026 I’m a Product Designer at SolvEdge, a US healthcare product company, working on product design: dashboards, web applications and websites. Clinical data is dense by nature, so most of the job is making it readable. Figma is where things start. I also take pages live in HTML, CSS and JavaScript.
+
+I also run Salkom Design Studio in Puducherry: branding, UI/UX, websites and product development for clients such as Aura Elite Events, Neethi Law Firm and PowerHouse. It is also where my own products come from: UNBOND, SDS Motion Forge, FrameStack PDF and, in progress, UXORA.
+
+I like good design, and I like working products more. When something doesn’t work I get curious, then slightly obsessive. I keep a list of problems that deserve a better solution, and some of them have become products.
+
+## What I do
+- Product design: Why before what. I start with who is stuck and why, then draw the flows, wireframes and a clickable prototype for dashboards, web apps and mobile apps.
+- UI design: Pretty is the bonus. High-fidelity Figma screens built to survive development, responsive from phone to desktop.
+- Design systems: Decide once, reuse often. Reusable components and motion rules that design and development both work from. SDS Motion Forge is the one I publish: 617 animations behind one written spec.
+- Going live: Figma is where it starts. I take designs into HTML, CSS and JavaScript, and build front ends in Angular and Flutter with GSAP for motion: components, routing and modules, not only the screens. AI writes the logic behind them.
+
+## Experience
+### Product Designer, SolvEdge Inc.
+. Chennai · US healthcare product company, on-site.
+- Designing for a US healthcare product: dashboards, web applications and websites, all in Figma.
+- The surgeon performance dashboard is the clearest example. Clinical data is dense by nature, and the job was to turn it into an interface people can read without a guide.
+- I take designs past Figma: pages go live in HTML, CSS and JavaScript, move into WordPress and are deployed to the company server.
+- Everything goes through a design-review cycle with the team manager and the delivery head.
+Live links:
+- SolvEdge (Live website): https://solvedge.com
+
+### UI/UX Designer, JRK Consulting Services Pvt Ltd
+Mar 2024 – Jul 2026. Chennai · Trainee, then Junior, then UI/UX Designer.
+- Started in March 2024 as a trainee, moved up through Junior and left in July 2026 as a UI/UX Designer.
+- Designed the live DigiGold digital-gold savings app, where the interface has to earn trust before anyone puts money in.
+- Designed e-commerce platforms for jewellery and retail brands: Pothys, GRT Jewellers, Lalitha Jewellery, AVR and Mangal & Mangal.
+- Worked with the clients, collaborating with jewellery owners and managers.
+- Built the Angular and Flutter front end of client projects, with Bootstrap and GSAP, beside developers, and delivered them. In Angular that was components, routing and modules and the Angular CLI, not only the screens. It is where I learned that a design isn’t finished until it can be built.
+- Mentored 6+ developers on UI-related work.
+
+### Product Designer, Salkom Design Studio
+Jul 2025 – Present. Puducherry · Founder of my own studio.
+- Aura Elite Events: made the brand, directed a hired team of four and ran a 20-day ticket campaign for River Rumble Blast at Hotel Puduvai Ashok. The client reported about 1,200 tickets sold.
+- Designed and built websites for clients including Neethi Law Firm and PowerHouse.
+- Designed, built and published my own products: UNBOND, SDS Motion Forge and FrameStack PDF.
+
+## Projects
+### UNBOND (Own product · 0 to 1)
+Type: Android app. Status: Live on Google Play.
+Page: https://govarthanan.salkomdesignstudio.com/builds/unbond/
+Link: https://play.google.com/store/apps/details?id=com.salkom.unbond
+Problem: People serving an employment bond had nowhere of their own to track days left, exit documents and salary growth, so I built it.
+My role: I designed the app and developed its Flutter interface, and published it to Google Play. For the logic (sign-in, the database and purchase checks) I used AI, to a stack I specified.
+What I designed: A bond countdown, a milestone track and an exit-document checklist, plus a salary and hike calculator and resignation tools.
+Result: Live on Google Play. 12 monthly active devices, a 5.0 average rating and ₹150 in revenue from the paid upgrade, with no marketing (Play Console, 28 days to 10 Nov 2026).
+
+### Aura Elite Events (Client project · 0 to 1)
+Type: Brand and campaign. Status: Client work, Salkom Design Studio.
+Page: https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/
+Link: https://theauraeliteevents.com/
+Problem: Aura Elite Events had a venue, an event name and 30 days, with no brand, no audience and no website. The event was River Rumble Blast, a New Year’s Eve party at Hotel Puduvai Ashok in Pondicherry.
+My role: Project lead and creative director, through Salkom Design Studio, my own studio. I made the logo (concepts with Gemini, finished in Illustrator), the identity, the colour system, the poster direction and the campaign concept. I hired and directed four people (a graphic designer, a video editor, a digital marketer and a website developer) and reviewed every asset. My former colleague built the website; I reviewed its design and ticket flow, bought the domain on GoDaddy (the client paid), pointed the DNS at Netlify and connected GitHub. The marketer ran the Meta ads and wrote the SEO, and I checked the results in Ads Manager myself.
+Research: I watched who visited on two weekends and took Zomato delivery shifts to ask customers where they worked. By my recollection 7 or 8 in 10 worked in IT. I recorded no counts, so this is observation and not a survey.
+What I made: the brand, the posters, sponsor brochures (from the client’s content), vendor pamphlets, ID cards, a stage backdrop, and the campaign videos through the team.
+Result: The client reported about 1,200 tickets sold, their target. They closed sales by phone, WhatsApp and BookMyShow, and I never saw the sales count. The client asked me to push to fill about 200 more places and told me 100 or more new customers bought tickets then. Instagram Insights for the 30 days to 21 Dec showed 1,897,617 views (93.3% from ads) and 2,084,719 accounts reached. The client’s ad budget was ₹12,000, with about ₹10,000 spent.
+
+### SDS Motion Forge (Own product · Open source)
+Type: Open-source library. Status: Live on npm.
+Page: https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/
+Link: https://www.npmjs.com/package/@salkomdesignstudio/sds-motion-forge
+Problem: I kept needing the same CSS animations on different projects, and kept writing them again.
+My role: I designed and developed it, solo, as open source. For the logic I used AI.
+What I designed: 617 CSS animations in six categories (text 117, buttons 100, inputs 100, cards 100, loaders 100, scroll 100), one class name each, plus 7 cursor-reactive effects, with a written motion spec, design tokens, per-category bundles and packages for Tailwind, React, Angular and Web Components, and an MCP server so AI tools can use it. Every release has to pass automated checks for compatibility, reduced motion, size and visual changes.
+Result: Published on npm as version 5.1.0. npm counted 2,856 downloads from 20 May to 19 December 2026. That includes installs by build servers and bots. Zero paid marketing.
+
+### FrameStack PDF (Own product · Figma plugin)
+Type: Figma plugin. Status: Live in Figma Community · 7 releases since May 2026.
+Page: https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/
+Link: https://www.figma.com/community/plugin/1638543298157640831/framestack-pdf
+Problem: Exporting many Figma frames into one PDF meant choosing page size, compression and padding every single time, and wondering whether the text would survive.
+My role: I designed the plugin and developed its interface, and published it to Figma Community. For the logic I used AI.
+What I designed: A plugin that reads the shape of your pages and picks the page size, quality and file-size limit for you. A4-shaped pages become a job-application PDF under 2 MB. The text stays selectable and in reading order, links keep working, and a cover page, page numbers and a password are optional.
+Result: 50 users and 7 releases since May 2026.
+
+### UXORA (Own product · In development)
+Type: Flutter app. Status: In development.
+Page: https://govarthanan.salkomdesignstudio.com/builds/uxora/
+Problem: People learning UX need realistic scenarios to practise on.
+My role: Own product. I designed it and developed the screens. For the logic (scenario generation, scoring, payments and the database rules) I used AI.
+What I designed: A Flutter app that gives you a realistic product scenario each day, asks you to choose and explain your reasoning, then has AI score the reasoning and give feedback. Progress feeds a skill map, 28-day cycles, streaks and a certification. Payments run through Razorpay in test mode.
+
+### Neethi Law Firm (Client project · Website)
+Type: Website. Status: Client work, Salkom Design Studio.
+Page: https://govarthanan.salkomdesignstudio.com/work/neethi-law-firm/
+Link: https://neethi-law-firm.netlify.app/
+Problem: Neethi Law Firm is a Chennai firm of advocates in Nandambakkam, acting for individuals, families and businesses. Its website had to explain twelve practice areas in plain words and let a visitor ask for a consultation.
+My role: I designed and developed the website, through Salkom Design Studio. For the logic I used AI.
+What I designed: A five-page website (Home, About, Team, Careers and Contact) with twelve practice areas, a practice docket that filters by type of matter, a consultation pop-up, and an enquiry form with plain-language checks.
+
+## Skills
+- Product thinking and UX: How I work out what to build. UX research, user flows, information architecture and usability testing, so the design starts from the problem and not from the layout.
+- Interface and visual design: How it looks and holds together. UI design, responsive design, mobile app UI and design systems, in Figma, with Illustrator and Photoshop for graphics.
+- Prototyping and interaction: How it behaves. Wireframing, prototyping, interaction design and motion design, so people can click through the idea before anyone builds it.
+- Frontend implementation: How it goes live. HTML, CSS and JavaScript (basic), Bootstrap, jQuery, GSAP for motion, an Angular front end (components, routing, modules and the CLI, not only the screens), React (the UNBOND admin dashboard), a Flutter front end and WordPress (front end only). I use AI for the deeper logic, and I still deliver the work.
+- Going live and SEO: How it reaches people. SEO meta tags on the sites I build, buying and connecting the domain, and putting the site live by deploying over FTP to a server or on Netlify.
+- Tools and technologies: Figma, Illustrator, Photoshop, Notion, Git, GitHub, Google Play Console, npm, Netlify, FTP and Claude Code.
+
+## Education
+- I studied Computer Science first: B.Sc, Rajiv Gandhi Arts & Science College, Pondicherry, 2018–2021. Design came next, through UI/UX and front-end courses in 2023.
+- Certificate: C-Tech UI/UX Design (2023)
+- Certificate: C-Tech Front-End Development (2023)
+- Certificate: C-Tech GWDC
+- Certificate: Meta Principles of UX/UI Design
+- Certificate: Google Foundations of UX
+- Learning: NextLeap Product Manager Fellowship (16 weeks, starting 2027)
+
+## Contact
+- Email: govarthananselvaganessane@gmail.com
+- LinkedIn: https://www.linkedin.com/in/sgovarthanan/
+- Behance: https://www.behance.net/govarthananuxui
+- GitHub: https://github.com/salkomdesignstudio
+- Book a call (Calendly): https://calendly.com/salkomdesignstudio
+

@@ -4,3 +4,280 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# Old page URLs go to their new homes (permanent redirects)
+[[redirects]]
+  from = "/unbond-case-study.html"
+  to = "/builds/unbond/"
+  status = 301
+[[redirects]]
+  from = "/framestack-pdf.html"
+  to = "/builds/framestack-pdf/"
+  status = 301
+[[redirects]]
+  from = "/sds-motion-forge.html"
+  to = "/builds/sds-motion-forge/"
+  status = 301
+[[redirects]]
+  from = "/river-rumble-blast-case-study.html"
+  to = "/work/aura-elite-events/"
+  status = 301
+[[redirects]]
+  from = "/amazon-tracking-redesign.html"
+  to = "/work/"
+  status = 301
+
+[[redirects]]
+  from = "/builds"
+  to = "/work/#live-t"
+  status = 301
+[[redirects]]
+  from = "/builds/"
+  to = "/work/#live-t"
+  status = 301
+
+# Own products moved from /work/ to /builds/ (permanent redirects); the SolvEdge RCM case study was removed
+[[redirects]]
+  from = "/work/unbond/"
+  to = "/builds/unbond/"
+  status = 301
+[[redirects]]
+  from = "/work/sds-motion-forge/"
+  to = "/builds/sds-motion-forge/"
+  status = 301
+[[redirects]]
+  from = "/work/framestack-pdf/"
+  to = "/builds/framestack-pdf/"
+  status = 301
+[[redirects]]
+  from = "/work/uxora/"
+  to = "/builds/uxora/"
+  status = 301
+[[redirects]]
+  from = "/work/solvedge-rcm/"
+  to = "/company-work/solvedge-rcm/"
+  status = 301
+
+# The resume was renamed: the old address goes to the new file (permanent redirect)
+[[redirects]]
+  from = "/Govarthanan-Selvaganessane-Resume.pdf"
+  to = "/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf"
+  status = 301
+  force = true
+
+# The home page also answers at /index.html: send it to the one address; /favicon.ico serves the site icon
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+# The site publishes the whole folder, so keep the code and notes that are not part of the website from being downloaded.
+# (The contact function still runs at /.netlify/functions/send-email; only its source file is hidden.)
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/src/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/FACTS.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/NEEDS-INPUT.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/RESUME-COPY.md"
+  to = "/404.html"
+  status = 404
+  force = true
+# Security basics on every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+
+# Content Security Policy. Only the scripts on this site, its one inline start-up script (by hash), Google Tag Manager and Clarity
+# (loaded only after a visitor accepts), and the 3D viewer are allowed. Styles allow inline because the pages set sizes with style attributes.
+# The pages are listed separately (no overlap) so each gets exactly one policy.
+# The home page alone adds 'unsafe-eval' because the 3D viewer's own code needs it; every other page has no eval.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-4CXsYjYvDMyRVVfE1a54PqPlmipFLhQFQ12DQPq52HA=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.spline.design; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.google.com https://stats.g.doubleclick.net https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://prod.spline.design https://cdn.spline.design; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+[[headers]]
+  for = "/about/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4CXsYjYvDMyRVVfE1a54PqPlmipFLhQFQ12DQPq52HA=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.spline.design; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.google.com https://stats.g.doubleclick.net https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://prod.spline.design https://cdn.spline.design; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+[[headers]]
+  for = "/work/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4CXsYjYvDMyRVVfE1a54PqPlmipFLhQFQ12DQPq52HA=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.spline.design; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.google.com https://stats.g.doubleclick.net https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://prod.spline.design https://cdn.spline.design; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+[[headers]]
+  for = "/company-work/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4CXsYjYvDMyRVVfE1a54PqPlmipFLhQFQ12DQPq52HA=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.spline.design; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.google.com https://stats.g.doubleclick.net https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://prod.spline.design https://cdn.spline.design; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+[[headers]]
+  for = "/privacy/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4CXsYjYvDMyRVVfE1a54PqPlmipFLhQFQ12DQPq52HA=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.spline.design; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.google.com https://stats.g.doubleclick.net https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://prod.spline.design https://cdn.spline.design; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+[[headers]]
+  for = "/accessibility/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4CXsYjYvDMyRVVfE1a54PqPlmipFLhQFQ12DQPq52HA=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.spline.design; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.google.com https://stats.g.doubleclick.net https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://prod.spline.design https://cdn.spline.design; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+[[headers]]
+  for = "/404.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-4CXsYjYvDMyRVVfE1a54PqPlmipFLhQFQ12DQPq52HA=' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://cdn.spline.design; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://www.google.com https://stats.g.doubleclick.net https://www.google-analytics.com https://region1.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://prod.spline.design https://cdn.spline.design; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+
+# The resume always downloads, saved as its own name
+[[headers]]
+  for = "/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf"
+  [headers.values]
+    Content-Disposition = "attachment; filename=\"Govarthanan-Selvaganessane-Product-Designer-Resume.pdf\""
+    Content-Type = "application/pdf"
+
+# Versioned files never change, so browsers may keep them for a year
+[[headers]]
+  for = "/assets/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Plain-text files for AI assistants
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+[[headers]]
+  for = "/llms-full.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=604800"
+[[headers]]
+  for = "/.well-known/security.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+# Videos only load when played; keep them for a month
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# Site scripts and styles are linked with a version in the address (?v=hash, made by the generator), so they can be kept for a year
+[[headers]]
+  for = "/assets/site.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/site.min.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/site.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/motion.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/contact.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/shape3d.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/analytics.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/glitch.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/mesk.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/mesk.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/mesk-chat.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/mesk-kb.json"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+# the 3D bundle is loaded by shape3d.js without a version, so it keeps the short cache
+[[headers]]
+  for = "/assets/shape3d.bundle.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# The separate case-study pages were folded into the project pages: old addresses go to the project page (permanent redirect)
+[[redirects]]
+  from = "/case-studies/unbond"
+  to = "/builds/unbond/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/case-studies/sds-motion-forge"
+  to = "/builds/sds-motion-forge/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/case-studies/framestack-pdf"
+  to = "/builds/framestack-pdf/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/case-studies/neethi-law-firm"
+  to = "/work/neethi-law-firm/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/case-studies/uxora"
+  to = "/builds/uxora/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/case-studies/unbond-admin"
+  to = "/builds/unbond/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/case-studies"
+  to = "/work/"
+  status = 301
+  force = true

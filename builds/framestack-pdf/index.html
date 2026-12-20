@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FrameStack PDF — Figma plugin case study</title>
+  <meta name="description" content="A Figma plugin that turns many frames into one PDF, picks the page size and file size for you, and keeps the text selectable and in reading order.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Govarthanan Selvaganessane">
+  <meta name="theme-color" content="#fafafa">
+  <meta name="geo.region" content="IN-TN">
+  <meta name="geo.placename" content="Chennai">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/">
+  <link rel="alternate" hreflang="en-IN" href="https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/">
+  <link rel="alternate" hreflang="x-default" href="https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary of this site for AI assistants">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Govarthanan Selvaganessane">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="FrameStack PDF — Figma plugin case study">
+  <meta property="og:description" content="A Figma plugin that turns many frames into one PDF, picks the page size and file size for you, and keeps the text selectable and in reading order.">
+  <meta property="og:url" content="https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/">
+  <meta property="og:image" content="https://govarthanan.salkomdesignstudio.com/images/og/framestack-pdf.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FrameStack PDF, Own product · Figma plugin. Case study by Govarthanan Selvaganessane, Product Designer in Chennai.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FrameStack PDF — Figma plugin case study">
+  <meta name="twitter:description" content="A Figma plugin that turns many frames into one PDF, picks the page size and file size for you, and keeps the text selectable and in reading order.">
+  <meta name="twitter:image" content="https://govarthanan.salkomdesignstudio.com/images/og/framestack-pdf.jpg">
+  <meta name="twitter:image:alt" content="FrameStack PDF, Own product · Figma plugin. Case study by Govarthanan Selvaganessane, Product Designer in Chennai.">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!document.documentElement.classList.contains("has-menu"))document.documentElement.classList.add("no-menu")},4000)</script>
+  <link rel="stylesheet" href="/assets/site.min.css?v=9a759579">
+  <link rel="stylesheet" href="/assets/case-story.css?v=30">
+  <link rel="stylesheet" href="/assets/editorial.css?v=174351">
+  <script src="/assets/vendor/gsap-3.15.0.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger-3.15.0.min.js" defer></script>
+  <script src="/assets/vendor/SplitText-3.15.0.min.js" defer></script>
+  <script src="/assets/vendor/lenis-1.1.13.min.js" defer></script>
+  <script src="/assets/site.js?v=185539" defer></script>
+  <script src="/assets/motion.js?v=171322" defer></script>
+  <script src="/assets/analytics.js?v=202612201" defer></script>
+  <script src="/assets/cinema.js?v=19" defer></script>
+  <script src="/assets/lightbox.js?v=3" defer></script>
+  <script src="/assets/contact.js?v=701e18c9" defer></script>
+  <script src="/assets/glitch.js?v=00596fb6" defer></script>
+  <script src="/assets/mesk.js?v=192257" defer></script>
+  <script src="/assets/shape3d.js?v=71c65d46" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://govarthanan.salkomdesignstudio.com/#person",
+        "name": "Govarthanan Selvaganessane",
+        "url": "https://govarthanan.salkomdesignstudio.com/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://govarthanan.salkomdesignstudio.com/#website",
+        "url": "https://govarthanan.salkomdesignstudio.com/",
+        "name": "Govarthanan Selvaganessane, Product Designer",
+        "inLanguage": "en-IN",
+        "publisher": {
+          "@id": "https://govarthanan.salkomdesignstudio.com/#person"
+        },
+        "author": {
+          "@id": "https://govarthanan.salkomdesignstudio.com/#person"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/#webpage",
+        "url": "https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/",
+        "name": "FrameStack PDF case study",
+        "isPartOf": {
+          "@id": "https://govarthanan.salkomdesignstudio.com/#website"
+        },
+        "about": {
+          "@id": "https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/#project"
+        },
+        "inLanguage": "en-IN",
+        "dateModified": "2026-11-21",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": [
+            "h1",
+            ".hero-sub",
+            ".lead",
+            ".defs dt",
+            ".defs dd"
+          ]
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Figma",
+        "sameAs": "https://www.figma.com/community/plugin/1638543298157640831/framestack-pdf",
+        "@id": "https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/#project",
+        "name": "FrameStack PDF",
+        "description": "Exporting many Figma frames into one PDF meant choosing page size, compression and padding every single time, and wondering whether the text would survive. A plugin that reads the shape of your pages and picks the page size, quality and file-size limit for you. A4-shaped pages become a job-application PDF under 2 MB. The text stays selectable and in reading order, links keep working, and a cover page, page numbers and a password are optional.",
+        "url": "https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/",
+        "image": "https://govarthanan.salkomdesignstudio.com/images/og/framestack-pdf.jpg",
+        "author": {
+          "@id": "https://govarthanan.salkomdesignstudio.com/#person"
+        },
+        "creator": {
+          "@id": "https://govarthanan.salkomdesignstudio.com/#person"
+        },
+        "inLanguage": "en-IN",
+        "mainEntityOfPage": "https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://govarthanan.salkomdesignstudio.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Builds",
+            "item": "https://govarthanan.salkomdesignstudio.com/builds/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "FrameStack PDF",
+            "item": "https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/assets/flow.css?v=202612201">
+  <link rel="stylesheet" href="/assets/cinema.css?v=31">
+</head><body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-l"><a class="brand" href="/"><img class="fav" src="/images/favicon.png" width="28" height="28" alt=""><span>Govarthanan</span></a></div>
+    <nav aria-label="Primary"><ul><li><a href="/work/" aria-current="page">Work</a></li><li><a href="/company-work/">Company work</a></li><li><a href="/about/">About</a></li><li><a class="nav-dl" href="/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf" download="Govarthanan-Selvaganessane-Product-Designer-Resume.pdf" data-label="Resume">Resume<svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-file-pdf-2-fill"></use></svg><span class="sr"> (PDF download)</span></a></li></ul></nav>
+    <a class="btn hd-cta" href="#contact">Get in touch</a>
+  </header>
+  <main id="main">
+    <article class="story">
+      <header class="st-hero wrap">
+        <div class="st-hero-text">
+        <p class="crumbs"><a href="/work/#live-t">Work</a> / FrameStack PDF</p>
+        <p class="kind-l">Own product · Figma plugin</p>
+        <h1 class="st-title">FrameStack PDF</h1>
+        <p class="st-hook">A resume PDF that looks perfect can still be a picture with no words in it. For anyone sending a job application from Figma, FrameStack keeps the words.</p>
+        <dl class="st-meta">
+          <div><dt>Role</dt><dd>I designed the plugin and developed its interface, and published it to Figma Community</dd></div>
+          <div><dt>Type</dt><dd>Figma plugin</dd></div>
+          <div><dt>Status</dt><dd>Live in Figma Community · 7 releases since May 2026</dd></div>
+          <div><dt>Links</dt><dd class="links-col"><a class="link" href="https://www.figma.com/community/plugin/1638543298157640831/framestack-pdf" target="_blank" rel="noopener noreferrer"><svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-external-link-fill"></use></svg>View in Figma Community<span class="sr"> (opens in new tab)</span></a><a class="link" href="https://github.com/salkomdesignstudio/SDS-FrameStack-PDF" target="_blank" rel="noopener noreferrer"><svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-github-fill"></use></svg>Source on GitHub<span class="sr"> (opens in new tab)</span></a></dd></div>
+        </dl>
+        </div>
+        <div class="st-cover"><div class="art art--cover art--big"><img src="/images/clients/framestack-hero.webp" srcset="/images/clients/framestack-hero-640.webp 640w, /images/clients/framestack-hero-1024.webp 1024w, /images/clients/framestack-hero.webp 1536w" sizes="(min-width: 90rem) 1440px, 100vw" width="1536" height="1024" alt="A laptop showing the whole Figma window with the FrameStack PDF plugin open on top of a resume file: the layers panel on the left, the plugin window in the middle and the design panel on the right." loading="eager" fetchpriority="high" decoding="async"></div></div>
+      </header>
+      <section class="wrap st-glance" aria-label="At a glance"><div class="st-glance-g"><div><p class="st-glance-k">The problem</p><p class="is-read">A PDF can look right and still be wrong: if it cannot be searched or copied, it is the wrong PDF for a resume.</p></div><div><p class="st-glance-k">My part</p><p class="is-read">I designed the plugin, developed its interface and published it; AI wrote the logic.</p></div><div><p class="st-glance-k">The result</p><p class="is-read">Live in Figma Community: <mark class="num">49</mark> users and <mark class="num">7</mark> releases since May 2026, with no marketing.</p></div></div></section>
+      <section class="wrap hl" aria-hidden="true"><div class="stats"><div><b>49</b><span>users on Figma Community</span></div><div><b>7</b><span>releases since May 2026</span></div></div></section>
+      <div class="wrap st-wrap">
+        <div class="st-body">
+          <section class="st-ch" id="c1" aria-labelledby="c1-t"><h2 id="c1-t" class="st-h2">The problem</h2><div class="st-c prose cs-c"><p class="lead">A PDF can look right and still be wrong. If it cannot be searched or copied, it is the wrong PDF for a resume.</p><p>That was the worry behind every export: whether the words were still words or only a picture of them. Beside it sat a set of small decisions that came with every export of many frames: page size, compression, padding, order. Each is small. Together, on every export, they are a tax. I set out to remove both.</p></div></section>
+          <section class="st-ch" id="c1u" aria-labelledby="c1u-t"><h2 id="c1u-t" class="st-h2">Users</h2><div class="st-c prose cs-c"><p class="lead">Anyone who exports frames from Figma.</p><p>Figma’s own PDF export gives one PDF per frame. FrameStack puts every frame in one PDF. For a résumé the text stays selectable and searchable. The plugin has 50 users on Figma Community as of 19 December 2026.</p></div></section>
+          <section class="st-ch" id="c1a" aria-labelledby="c1a-t"><h2 id="c1a-t" class="st-h2">The insight</h2><div class="st-c prose cs-c"><p class="lead">The answer to “how should this export?” is usually already in the frames.</p><p>The first versions made you choose a preset: Client Deck, Email Ready, Presentation or Full Quality. Naming the outcome was better than naming the settings, but it was still a question at the start of every export. A page shaped like A4 is most likely a resume or a document someone will read, so the plugin can read the shape and get on with it.</p></div></section>
+          <section class="st-ch" id="c1c" aria-labelledby="c1c-t"><h2 id="c1c-t" class="st-h2">What I cut and why</h2><div class="st-c prose cs-c"><p class="lead lead-intro">The rule I used: remove the questions before adding controls.</p><div class="st-tbl-w"><table class="st-tbl"><thead><tr><th scope="col">Decision</th><th scope="col">What I did</th><th scope="col">Why</th><th scope="col">Cost</th></tr></thead><tbody><tr><th scope="row">Text stays text, with an invisible text layer on each page</th><td class="k" data-k="yes" data-l="What I did">Built first</td><td data-l="Why">The words stay searchable and selectable.</td><td data-l="Cost">A second layer to build and keep in order.</td></tr><tr><th scope="row">The plugin decides page size, quality and file size from the frame shape</th><td class="k" data-k="yes" data-l="What I did">Built first</td><td data-l="Why">A4 or Letter-shaped pages become A4, no margin, under 2 MB, the usual job-portal limit.</td><td data-l="Cost">Unusual pages may not fit the guess, so the manual controls stay one click away.</td></tr><tr><th scope="row">Checks before and after each export</th><td class="k" data-k="yes" data-l="What I did">Built first</td><td data-l="Why">Pages with no text, icon fonts and tiny text are flagged, and the result window shows the exact text a reader will copy.</td><td data-l="Cost">—</td></tr><tr><th scope="row">A preset picker as the first screen</th><td class="k" data-k="no" data-l="What I did">Chose not to</td><td data-l="Why">It was a question at the start of every export.</td><td data-l="Cost">—</td></tr><tr><th scope="row">Telling people to lock a resume</th><td class="k" data-k="no" data-l="What I did">Chose not to</td><td data-l="Why">Job portals and AI tools cannot read a locked PDF, so the result screen warns before you rely on it.</td><td data-l="Cost">—</td></tr></tbody></table></div></div></section>
+          <section class="st-ch" id="c4" aria-labelledby="c4-t"><h2 id="c4-t" class="st-h2">Decisions</h2><div class="st-c prose cs-c"><p class="lead">Three decisions, and what each cost.</p><p><b>1. The plugin decides first.</b> The first versions made you choose a preset: Client Deck, Email Ready, Presentation or Full Quality. Naming the outcome was better than naming the settings, but it was still a question at the start of every export. The answer is usually already in the frames, since a page shaped like A4 is most likely a resume or a document someone will read. So the current version reads the shape and gets on with it, and the manual controls stay one click away.</p><dl class="defs st-tiles"><div><dt>A4 or Letter-shaped pages</dt><dd>Treated as a job application: A4, no margin, under 2 MB, the usual job-portal limit. Quality is lowered only if needed.</dd></div><div><dt>Any other pages</dt><dd>Original page size and balanced quality, so the PDF looks like the design.</dd></div><div><dt>Your choice</dt><dd>Original, A4 or US Letter, with a margin slider from 0 to 30 mm once you pick a paper size.</dd></div></dl><p><b>2. Text stays text.</b> Each page is the frame drawn as a sharp image with an invisible text layer on top, so the words can be searched and selected. The cost is a second layer to build and keep in order, which is most of the engineering below.</p><p><b>3. A password that cannot trap you.</b> The lock uses AES-256 where the browser allows it. Its rules tick off as you type (8 characters, a capital, a number, a special character), you enter it twice, and the export stops if the two differ. The result screen lets you show or copy the password and clears it when you press Done. It also warns that a lost password cannot be recovered.</p><p><b>What I tell people about the password.</b> Probably do not lock a resume. Job portals and AI tools cannot read a locked PDF, so a locked resume may never be read. The result screen says so before you rely on it.</p></div></section>
+          <section class="st-ch" id="c1b" aria-labelledby="c1b-t"><h2 id="c1b-t" class="st-h2">Metric and target</h2><div class="st-c prose cs-c"><p class="lead lead-intro">I wrote these down after the build, from what I had seen. Targets and check dates are set below.</p><ol class="hyps"><li class="hyp"><span class="hyp-n" aria-hidden="true">1</span><h3 class="hyp-t">A plugin that decides first makes a second export one click</h3><dl class="hyp-d"><div><dt>Belief</dt><dd>If the plugin reads the frame shape and remembers the pages, order and settings for each Figma file, people export without setting anything.</dd></div><div><dt>Evidence so far</dt><dd>The presets were replaced by shape detection, and a second export is one click.</dd></div><div><dt>Not measured yet</dt><dd>how many people export a second time, and how often they override the plugin’s choice. The plugin sends no usage data, so I cannot see this.</dd></div><div><dt>True if</dt><dd>Figma Community users reach 100 by 30 Jun 2027. Users are the only number I can read without adding tracking.</dd></div></dl></li><li class="hyp"><span class="hyp-n" aria-hidden="true">2</span><h3 class="hyp-t">People sending resumes will want text that stays text</h3><dl class="hyp-d"><div><dt>Belief</dt><dd>If the PDF keeps selectable, searchable text in reading order, designers who send job applications from Figma will use it.</dd></div><div><dt>Evidence so far</dt><dd>50 users on Figma Community and 7 releases since May 2026, with no marketing.</dd></div><div><dt>Not measured yet</dt><dd>exports per user, and whether the resumes pass job portals.</dd></div><div><dt>True if</dt><dd>no target. The plugin sends no usage data, so exports per user cannot be measured unless I add opt-in counting and a privacy note.</dd></div></dl></li></ol></div></section>
+          <section class="st-ch" id="c5" aria-labelledby="c5-t"><h2 id="c5-t" class="st-h2">Outcome</h2><div class="st-c prose cs-c"><div class="stats"><div><b>49</b><span>users on Figma Community</span></div><div><b>7</b><span>releases since May 2026</span></div></div><p>A small plugin that grew out of a small annoyance in my own workflow. <mark class="num">49</mark> users is a small number, with no marketing behind it.</p></div></section>
+          <section class="st-ch" id="c5b" aria-labelledby="c5b-t"><h2 id="c5b-t" class="st-h2">Roadmap: the next bet</h2><div class="st-c prose cs-c"><p class="lead">50 users shows the problem is real. It does not show whether the decision to decide first was right.</p><p>The page counts users and releases, not what people do with each export, because the plugin sends no usage data and keeps history only on the user’s own device. On 30 Jun 2027 I read Figma Community users against the target of 100. To learn whether people export a second time, and how often they override the plugin’s choice, I would have to add opt-in counting and a privacy note first. If people override it often, “decide first” was the wrong default for them.</p></div></section>
+          <section class="st-ch" id="c3" aria-labelledby="c3-t"><h2 id="c3-t" class="st-h2">The plugin</h2><div class="st-c prose cs-c"><p class="lead">FrameStack PDF is a Figma plugin that exports many frames as one PDF. It chooses the page size, the quality and the file-size limit for you, and it keeps the text selectable and in reading order. It is for designers who send resumes and decks out of Figma.</p><p><b>How you use it.</b> Select frames, or a Section, and run it. A page list lets you drag pages into order, tick the ones to include, or sort them by their place on the canvas. Sections, components and instances count as pages too. A history keeps your last fifteen exports, and the pages, order and settings are remembered for each Figma file, so a second export is one click.</p><p><b>Optional extras.</b> A cover page in four styles, page numbers (“1 / 3”, bottom right), a PDF title, author, subject and keywords, and a password. The file name starts as your Figma file’s name.</p><div class="cs-gallery"><figure><img src="/images/clients/framestack-result.webp" srcset="/images/clients/framestack-result-640.webp 640w, /images/clients/framestack-result-1024.webp 1024w, /images/clients/framestack-result.webp 1536w" sizes="(min-width: 40rem) 46vw, 100vw" width="1536" height="1024" alt="The FrameStack PDF result window on a laptop: Your PDF is ready, four pages, 213 KB, a check that every page has real text, and a preview of the text a reader will copy." loading="lazy" decoding="async"><figcaption>The result window, shown with sample pages. It previews the text a reader will copy.</figcaption></figure><figure><img src="/images/clients/framestack-brand.webp" srcset="/images/clients/framestack-brand-640.webp 640w, /images/clients/framestack-brand-1024.webp 1024w, /images/clients/framestack-brand.webp 1536w" sizes="(min-width: 40rem) 46vw, 100vw" width="1536" height="1024" alt="The FrameStack PDF icon, a white page with a mark on an ink square, on a dark textured wall." loading="lazy" decoding="async"><figcaption>The FrameStack PDF icon.</figcaption></figure></div></div></section>
+          <section class="st-ch" id="c8" aria-labelledby="c8-t"><h2 id="c8-t" class="st-h2">My role</h2><div class="st-c prose cs-c"><p class="lead">I designed the plugin, developed its interface and published it to Figma Community. AI wrote the logic.</p><dl class="defs st-tiles"><div><dt>What I designed</dt><dd>The plugin: what it decides for you, what it checks and what it shows.</dd></div><div><dt>What I developed</dt><dd>The plugin’s interface.</dd></div><div><dt>What AI wrote</dt><dd>The logic. The plugin also checks every export itself, before and after.</dd></div><div><dt>Where it lives</dt><dd>Published to Figma Community, with the source on GitHub.</dd></div></dl></div></section>
+          <section class="st-ch" id="c6" aria-labelledby="c6-t"><h2 id="c6-t" class="st-h2">The build in depth</h2><div class="st-c prose cs-c"><p class="lead">The detail, if you want it. Each part opens on its own.</p><div class="st-depth"><details><summary>Design: the window and its checks</summary><div class="st-depth-body"><p>The interface is set in Inter, in ink and white, with a white page list beside a light grey settings panel. The window is the whole product, so it holds only what an export needs: the pages, the three decisions and the checks.</p><p><b>Checks before and after.</b> Each page shows how many text layers and links it contains and warns about pages with no text, icon fonts that copy as odd symbols, text outside the frame, and text under 6 px. After the export, a dialog says whether every page has real text and whether the file is under the size limit, and it shows the exact text a reader will copy, with a Copy button.</p></div></details><details><summary>Engineering: reading order, links and large selections</summary><div class="st-depth-body"><p class="lead">A Figma plugin runs in two parts, as its API requires. The first, about 410 lines, reads the selected frames, exports each as an image and collects every text box and link. The second, about 1,500 lines including styles, runs the interface and builds the PDF with pdf-lib, a library that writes PDF files, plus fontkit for special characters and a small library for the password. There is no build step. It runs directly from the two files.</p><p><b>Reading order.</b> Figma supplies the position of each text box and nothing about the order a reader would take, and layer order is not reading order. So the plugin works the order out itself.</p><ol class="st-flow"><li><em>1</em><b>Find the widest gap</b><span>That gap is where the columns split.</span></li><li><em>2</em><b>Split columns, then rows</b><span>Each part is read separately.</span></li><li><em>3</em><b>Repeat inside each part</b><span>A two-column page reads one column and then the other, instead of zigzagging.</span></li></ol><p><b>Links survive.</b> Links on text and prototype clicks that open a web address become clickable areas in the PDF. A click that goes to another frame becomes a jump to that page. On a single line, only the linked words are clickable.</p><p><b>Characters the PDF font cannot hold.</b> When a page contains a symbol such as ₹, the plugin loads a Unicode font for the hidden text, and only then. If that fails, or the font lacks a symbol, it substitutes plain text (Rs., ->) or drops the symbol and tells you which. The page you see is unaffected.</p><p><b>Large selections.</b> Thumbnails are drawn at a quarter of the size and, above eight frames, load one at a time. Pages export one by one, capped at 4,096 px on the longest side, so the plugin does not run out of memory inside Figma. Image data also reaches the interface in 16 KB slices, because one large hand-over froze Figma’s plugin sandbox. Cancel stops the export and saves nothing.</p></div></details></div></div></section>
+        </div>
+      </div>
+      <nav class="wrap next st-next" aria-label="Next project"><div class="ns-head"><p class="ns-pos"><span class="ns-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></span>Next story · 5 of 7</p><a class="ns-all" href="/work/#live-t">All work</a></div><a class="ns-card" href="/builds/uxora/"><span class="ns-body"><strong>UXORA</strong><span class="ns-kind">Own product · In development</span><em>A Flutter app that gives UX learners a realistic scenario each day, then has AI score how they reasoned. A skill map, 28-day cycles and streaks; payments in test mode. In development.</em><span class="ns-cta">Read the story</span></span><span class="ns-media"><img src="/images/clients/uxora-hero-640.webp" width="640" height="427" alt="" loading="lazy" decoding="async"></span><span class="ns-i" aria-hidden="true"><svg class="ri" focusable="false"><use href="/assets/icons.svg#ri-arrow-right-up-line"></use></svg></span></a></nav>
+    </article>
+
+    <section class="sec contact" id="contact" aria-labelledby="contact-t">
+      <div class="wrap">
+        <h2 id="contact-t" class="contact-h" aria-label="Got something worth solving? Let’s talk about your product, a collaboration or a studio project."><span aria-hidden="true">Got something worth solving?<br>Let’s talk about<br><span class="cycle" data-cycle="your product.,a collaboration.,a studio project.">your product.</span></span></h2>
+        <p class="contact-p">Tell me what you’re making, who it’s for and what keeps going wrong. I reply within a day.</p>
+        <div class="contact-row">
+          <p class="note-c" aria-hidden="true"><svg class="arrow" viewBox="0 0 160 60" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 40C40 8 100 6 150 28"/><path pathLength="1" d="M140.5 15.1L150 28L134.1 29.7"/></svg><span>Start here.</span></p>
+          <a class="btn" href="mailto:govarthananselvaganessane@gmail.com?subject=New%20project"><svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-mail-fill"></use></svg>Get in touch</a>
+          <a class="btn btn-ghost" href="https://calendly.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer"><svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-calendar-fill"></use></svg>Book a call<span class="sr"> (Calendly, opens in new tab)</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-id">
+        <p class="foot-name">Govarthanan Selvaganessane</p>
+        <p class="foot-role">Product Designer, Chennai</p>
+        <p class="foot-time" data-time>Chennai, India (GMT+5:30)</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div class="foot-col"><p class="foot-h">Get in touch</p>
+          <ul class="foot-links">
+            <li><a href="/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf" download="Govarthanan-Selvaganessane-Product-Designer-Resume.pdf"><svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-file-pdf-2-fill"></use></svg>Resume<span class="sr"> (PDF download)</span></a></li>
+            <li><a href="tel:+919344081006"><svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-phone-fill"></use></svg>Call</a></li>
+            <li><a href="https://calendly.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer"><svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-calendar-fill"></use></svg>Book a call<span class="sr"> (Calendly, opens in new tab)</span></a></li>
+          </ul></div>
+        <div class="foot-col"><p class="foot-h">Elsewhere</p>
+          <ul class="foot-links">
+            <li><a href="https://www.linkedin.com/in/sgovarthanan/" target="_blank" rel="me noopener noreferrer"><svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-linkedin-box-fill"></use></svg>LinkedIn<span class="sr"> (opens in new tab)</span></a></li>
+            <li><a href="https://www.behance.net/govarthananuxui" target="_blank" rel="me noopener noreferrer"><svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-behance-fill"></use></svg>Behance<span class="sr"> (opens in new tab)</span></a></li>
+            <li><a href="https://github.com/salkomdesignstudio" target="_blank" rel="me noopener noreferrer"><svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-github-fill"></use></svg>GitHub<span class="sr"> (opens in new tab)</span></a></li>
+          </ul></div>
+      </nav>
+    </div>
+    <div class="foot-line"><div class="wrap foot-legal"><p>© 2026 Govarthanan Selvaganessane. All rights reserved.</p><div class="foot-legal-r"><p><a class="linklike" href="/accessibility/">Accessibility</a></p><p><a class="linklike" href="/privacy/">Privacy policy</a></p><p data-consent-wrap><button type="button" class="linklike" data-consent-open>Cookie settings</button></p></div></div></div>
+    <div class="foot-mark" aria-hidden="true"><span data-fit>Govarthanan</span></div>
+  </footer>
+</body>
+</html>

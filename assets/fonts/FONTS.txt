@@ -1,0 +1,4 @@
+Manrope: SIL Open Font License 1.1, (c) The Manrope Project Authors (Mikhail Sharanda). Latin and Latin Extended subsets, self-hosted variable font. Used for all text.
+Plus Jakarta Sans: SIL Open Font License 1.1, (c) The Plus Jakarta Sans Project Authors (Tokotype). Latin subset, self-hosted variable font. Used only for the main page headlines.
+Gochi Hand: SIL Open Font License 1.1, (c) Huerta Tipografica. Used only for the margin notes on the About page.
+License text: https://openfontlicense.org

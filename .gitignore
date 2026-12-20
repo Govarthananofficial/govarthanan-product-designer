@@ -1,6 +1,12 @@
-.claude/
 .vscode/
 node_modules/
 .DS_Store
 Thumbs.db
 *.log
+.netlify/
+
+# Internal working notes: never commit or deploy
+FACTS.md
+NEEDS-INPUT.md
+RESUME-COPY.md
+.claude/

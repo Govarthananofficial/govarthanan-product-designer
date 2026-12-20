@@ -1,0 +1,315 @@
+/* Editorial layer: Work, About, Privacy, Accessibility and the case studies. Home is untouched.
+   One idea: type does the work. Large display type, hairline rules, a numbered index, one signal colour. */
+
+:root {
+  --ed-signal: var(--color-text);
+  --ed-rule: var(--color-text);
+  --ed-label: 0.75rem;
+}
+
+/* ---------- Page titles ---------- */
+.page-h { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem); display: grid; gap: var(--space-5) var(--space-8); }
+.page-h .page-t { font-size: clamp(3.25rem, 12vw, 11rem); line-height: 0.86; letter-spacing: -0.06em; font-weight: 700; overflow-wrap: anywhere; }
+.page-h .page-t.xl { font-size: clamp(4.25rem, 19vw, 16rem); line-height: 0.82; }
+.page-h .lead { max-width: 40ch; font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; color: var(--color-text-secondary); margin-top: 0; }
+.page-h .pg-cta { margin: 0; }
+@media (min-width: 64rem) {
+  .page-h { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); align-items: end; }
+  .page-h .page-t { grid-column: 1 / -1; }
+  .page-h .lead { grid-column: 1 / span 1; }
+  .page-h .pg-cta { grid-column: 1 / -1; }
+  .page-h:has(.page-t.xl) .page-t { grid-column: 1; grid-row: 1; }
+  .page-h:has(.page-t.xl) .lead { grid-column: 2; grid-row: 1; padding-bottom: 0.5rem; }
+}
+
+/* ---------- Work: numbered index ---------- */
+main { counter-reset: grp; }
+.wrap:has(> h2.lab) { border-top: 1px solid var(--ed-rule); padding-top: var(--space-5); padding-bottom: clamp(2rem, 3.5vw, 3rem); margin-top: var(--space-2); }
+.wrap > h2.lab { counter-increment: grp; font-size: var(--ed-label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text); display: flex; align-items: baseline; gap: 0.9rem; margin: 0; }
+.wrap > h2.lab::before { content: counter(grp, decimal-leading-zero); font-variant-numeric: tabular-nums; color: var(--ed-signal); }
+@media (min-width: 64rem) {
+  .wrap:has(> h2.lab) { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--space-8); row-gap: 0; align-items: start; }
+  .wrap:has(> h2.lab) > h2.lab { grid-column: 1; grid-row: 1 / span 24; position: sticky; top: calc(var(--hdr, 4rem) + 1.5rem); }
+  .wrap:has(> h2.lab) > :not(h2.lab) { grid-column: 2; }
+}
+
+/* Projects: a staggered 7 / 5 spread instead of identical cards */
+.tiles { margin-top: var(--space-5); gap: var(--space-8) var(--space-6); }
+.tile-link { position: relative; }
+.tile-link .art { border-radius: 0.375rem; }
+.tile-link .art::after { content: "\2197" / ""; position: absolute; z-index: 2; top: var(--space-4); right: var(--space-4); display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--ed-signal); color: #fff; font-size: 1.25rem; font-weight: 700; opacity: 0; translate: -0.5rem 0.5rem; transition: opacity 0.25s, translate 0.25s; }
+.tile-link:hover .art::after, .tile-link:focus-visible .art::after { opacity: 1; translate: 0 0; }
+.tile-t { margin-top: var(--space-4); font-size: clamp(1.5rem, 2.6vw, 2.5rem); line-height: 1; letter-spacing: -0.04em; font-weight: 700; }
+.tile-s { margin-top: var(--space-2); font-size: var(--ed-label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
+.tile-d { margin-top: var(--space-2); }
+@media (min-width: 48rem) {
+  .tiles:has(> .tile:nth-child(2)) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .tiles > .tile:nth-child(1):not(:only-child) { grid-column: 1 / span 6; }
+  .tiles > .tile:nth-child(2) { grid-column: 7 / span 6; }
+}
+
+/* Employer work: a ruled list, not a wall of boxes */
+.wk { border: 0; border-top: 1px solid var(--ed-rule); border-radius: 0; background: transparent; }
+.wk-img { border-radius: 0.25rem; }
+.wk-b { padding: var(--space-3) 0 var(--space-4); }
+.wk-n { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.wk-t { font-size: var(--ed-label); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.wk-d { opacity: 1; color: var(--color-text-secondary); }
+.wk-a { border-radius: 0.375rem; font-weight: 600; }
+.wk-a:hover { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+.wk-a:hover .ri { color: inherit; }
+.grp-h { border-bottom: 0; border-top: 1px solid var(--ed-rule); padding: var(--space-3) 0 0; font-size: clamp(1.75rem, 3vw, 2.75rem); letter-spacing: -0.045em; font-weight: 700; }
+.mini-h { font-size: clamp(1.5rem, 2.4vw, 2.25rem); letter-spacing: -0.04em; font-weight: 700; margin-top: var(--space-8); }
+.mini-sub { font-size: var(--ed-label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); margin-left: 0.6rem; }
+
+/* ---------- About, Privacy, Accessibility: ruled rows ---------- */
+.row2 { column-gap: var(--space-8); }
+.row2 > .lab { font-size: var(--ed-label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+main > .sec:not(.contact) { border-top: 1px solid var(--ed-rule); }
+main > .sec.sec--tight { border-top: 0; }
+main > .sec:not(.contact) h2, main > .sec:not(.contact) h3 { letter-spacing: -0.035em; }
+@media (min-width: 64rem) {
+  .row2 > .lab { position: sticky; top: calc(var(--hdr, 4rem) + 1.5rem); align-self: start; }
+}
+.about-photo .glitch { border-radius: 0.25rem; }
+
+/* ---------- Case studies ---------- */
+.story .st-hero { padding-block: clamp(1.5rem, 4vw, 3rem) 0; }
+.story .st-title { font-size: clamp(3.25rem, 11vw, 9.5rem); line-height: 0.88; letter-spacing: -0.06em; font-weight: 700; overflow-wrap: anywhere; }
+.story .st-hook { font-size: clamp(1.25rem, 2.1vw, 1.875rem); line-height: 1.18; letter-spacing: -0.025em; max-width: 30ch; font-weight: 500; text-wrap: balance; }
+.story .st-meta { border-top: 1px solid var(--ed-rule); }
+.story .st-meta dt { font-size: var(--ed-label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
+.story .st-cover .art { border-radius: 0.375rem; }
+.story .st-glance-g { border-top: 1px solid var(--ed-rule); }
+.story .st-glance-k { color: var(--ed-signal); font-weight: 700; }
+.story .st-glance-g p:not(.st-glance-k) { max-width: 30ch; font-size: clamp(1.15rem, 1.7vw, 1.5rem); letter-spacing: -0.02em; line-height: 1.22; }
+
+/* Numbers lead */
+.story .hl .stats b { font-size: clamp(3rem, 7vw, 6.5rem); letter-spacing: -0.06em; font-weight: 700; }
+.story .hl .stats > div > span { font-size: var(--ed-label); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Chapters: a rule, a small numbered label, then the text */
+.story .st-ch { border-top: 1px solid var(--ed-rule); padding-block: clamp(2.5rem, 6vw, 5rem); }
+.story .st-h2 { font-size: var(--ed-label); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; display: flex; align-items: baseline; gap: 0.9rem; }
+.story .st-ch > .st-h2::before { color: var(--ed-signal); }
+.story .st-c .lead { font-size: clamp(1.5rem, 2.7vw, 2.5rem); line-height: 1.04; letter-spacing: -0.045em; font-weight: 600; }
+
+/* Tiles and facts: hairline columns, not boxes */
+.story .defs.st-tiles > div, .story .st-facts > div { border: 0; border-top: 1px solid var(--ed-rule); border-radius: 0; background: transparent; padding: var(--space-3) 0 0; }
+.story .defs.st-tiles dt { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.025em; }
+.story .st-facts b { font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -0.06em; font-weight: 700; }
+.story .st-wide img, .story .st-posters img, .story .st-docs img { border-radius: 0.375rem; }
+.story .st-depth > details { border-radius: 0; border-width: 1px 0 0; border-color: var(--ed-rule); background: transparent; }
+.story .st-depth > details:last-child { border-bottom: 1px solid var(--ed-rule); }
+.story .st-depth > details > summary { font-weight: 700; letter-spacing: -0.03em; font-size: 1.25rem; }
+.story .st-depth > details > summary:hover { background: transparent; color: var(--ed-signal); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-link .art::after { transition: none; }
+}
+
+/* ---------- Case studies, round two: a poster hero and clearer reading ---------- */
+@media (min-width: 64rem) {
+  .story .st-hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+  .story .st-hero-text { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: var(--space-12); align-items: end; }
+  .story .st-hero-text > .crumbs, .story .st-hero-text > .kind-l { grid-column: 1 / -1; }
+  .story .st-hero-text > .st-title { grid-column: 1 / -1; font-size: clamp(5rem, 15vw, 14rem); line-height: 0.8; margin-block: var(--space-3) var(--space-6); }
+  .story .st-hero-text > .st-hook { grid-column: 1; margin-top: 0; max-width: 30ch; font-size: clamp(1.35rem, 2.1vw, 2rem); }
+  .story .st-hero-text > .st-meta { grid-column: 2; margin-top: 0; }
+  .story .st-cover .art { aspect-ratio: 16 / 9; border-radius: 0.375rem; }
+  .story .st-cover .art img { object-fit: cover; }
+}
+.story .kind-l { font-size: var(--ed-label); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ed-signal); border: 0; padding: 0; background: none; }
+
+/* Tile text: each labelled line (Belief, Evidence, Cost) reads as its own row */
+.story .defs.st-tiles dd > b { display: block; margin-top: var(--space-4); font-size: var(--ed-label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
+.story .defs.st-tiles dd > b:first-child { margin-top: var(--space-2); }
+.story .defs.st-tiles dd { font-size: 1rem; line-height: 1.45; color: var(--color-text-secondary); }
+.story .defs.st-tiles dt { font-size: 1.25rem; line-height: 1.15; min-height: 2.3em; }
+
+/* Chapter text: a comfortable measure, and the label keeps its place on wide screens */
+@media (min-width: 64rem) {
+  .story .st-ch > .st-h2 { position: sticky; top: calc(var(--hdr, 4rem) + 1.5rem); align-self: start; }
+  .story .st-ch { align-items: start; }
+}
+.story .st-c p:not(.lead) { font-size: 1.0625rem; line-height: 1.6; }
+.story .st-qs li { font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: -0.03em; }
+
+/* ======================================================================
+   Case studies, round three: one type scale, one grid, real components
+   Scale: display (title) / statement (lead, hook) / body / small / label
+   ====================================================================== */
+.story {
+  --t-statement: clamp(1.5rem, 2.3vw, 2.125rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+}
+.story .st-hook, .story .st-c .lead { font-size: var(--t-statement); line-height: 1.14; letter-spacing: -0.03em; font-weight: 600; max-width: 30ch; text-wrap: balance; }
+.story .st-hero-text > .st-hook { font-size: var(--t-statement); font-weight: 500; }
+.story .st-glance-g p:not(.st-glance-k) { font-size: var(--t-small); line-height: 1.5; letter-spacing: -0.005em; max-width: 34ch; font-weight: 500; }
+.story .st-c p:not(.lead), .story .st-c li { font-size: var(--t-body); line-height: 1.6; max-width: 62ch; color: var(--color-text-secondary); }
+.story .st-c p b { color: var(--color-text); }
+
+/* One grid: a label rail, then the content */
+@media (min-width: 64rem) {
+  .story .st-ch { grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--space-10); row-gap: 0; }
+  .story .st-c:has(> .lead + p) { display: block; }
+  .story .st-c:has(> .lead + p) > .lead { float: none; width: auto; max-width: 30ch; margin: 0 0 var(--space-5); }
+  .story .st-c:has(> .lead + p) > .lead + p,
+  .story .st-c:has(> .lead + p) > .lead + p + p,
+  .story .st-c:has(> .lead + p) > .lead + p + p + p,
+  .story .st-c:has(> .lead + p) > .lead + p + p + p + p,
+  .story .st-c:has(> .lead + p) > .lead + p + p + p + p + p,
+  .story .st-c:has(> .lead + p) > .lead + p + p + p + p + p + p { margin-left: 0; max-width: 62ch; }
+  .story .st-c:has(> .lead + p) > :not(p):not(.lead) { margin-top: var(--space-6); }
+}
+.story .st-ch { padding-block: clamp(3rem, 7vw, 6rem); }
+
+/* Hypotheses: three numbered columns */
+.story .hyps { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-8) var(--space-6); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 64rem) { .story .hyps { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); } }
+.story .hyp { border-top: 1px solid var(--ed-rule); padding-top: var(--space-4); }
+.story .hyp-n { display: block; font-size: clamp(3.5rem, 6vw, 5.5rem); line-height: 0.9; font-weight: 700; letter-spacing: -0.06em; color: var(--ed-signal); font-variant-numeric: tabular-nums; }
+.story .hyp-t { margin: var(--space-4) 0 var(--space-5); font-size: 1.25rem; line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
+.story .hyp-d { display: grid; gap: var(--space-4); margin: 0; }
+.story .hyp-d > div { border-top: 1px solid var(--color-border); padding-top: var(--space-3); }
+.story .hyp-d dt { font-size: var(--ed-label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.35rem; }
+.story .hyp-d dd { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--color-text-secondary); }
+
+/* Prioritization: a real table */
+.story .st-tbl-w { margin-top: var(--space-6); }
+.story .st-tbl { width: 100%; border-collapse: collapse; text-align: left; }
+.story .st-tbl thead th { padding: 0 var(--space-4) var(--space-3) 0; font-size: var(--ed-label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); border-bottom: 1px solid var(--ed-rule); }
+.story .st-tbl tbody th, .story .st-tbl td { padding: var(--space-4) var(--space-4) var(--space-4) 0; vertical-align: top; border-bottom: 1px solid var(--color-border-strong); font-size: var(--t-small); line-height: 1.5; color: var(--color-text-secondary); }
+.story .st-tbl tbody th { font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; color: var(--color-text); width: 28%; }
+.story .st-tbl td.k { font-weight: 700; color: var(--color-text); white-space: nowrap; }
+.story .st-tbl td.k::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.55rem; border-radius: 50%; background: var(--color-text); }
+.story .st-tbl td.k[data-k="no"]::before { background: transparent; box-shadow: inset 0 0 0 2px var(--color-text); }
+@media (max-width: 47.999rem) {
+  .story .st-tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .story .st-tbl, .story .st-tbl tbody, .story .st-tbl tr, .story .st-tbl th, .story .st-tbl td { display: block; width: auto; }
+  .story .st-tbl tr { border-top: 1px solid var(--ed-rule); padding: var(--space-4) 0; }
+  .story .st-tbl tbody th, .story .st-tbl td { border: 0; padding: 0 0 var(--space-3); }
+  .story .st-tbl tbody th { width: auto; font-size: 1.125rem; }
+  .story .st-tbl td::after { content: none; }
+  .story .st-tbl td[data-l] { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--space-3); }
+  .story .st-tbl td[data-l]::before { content: attr(data-l); font-size: var(--ed-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+  .story .st-tbl td.k { white-space: normal; display: block; }
+  .story .st-tbl td.k::before { content: ""; display: inline-block; font-size: 0; }
+}
+
+/* Round four: no empty rail. The label sits above, the lead and its text fill the row. */
+.story .st-ch { padding-block: clamp(2rem, 4.5vw, 3.5rem); row-gap: var(--space-4); }
+@media (min-width: 64rem) {
+  .story .st-ch { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  .story .st-ch > .st-h2 { position: static; }
+  .story .st-c:has(> .lead + p) { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--space-10); align-content: start; }
+  .story .st-c:has(> .lead + p) > .lead { grid-column: 1; grid-row: 1 / span 8; margin: 0; max-width: none; align-self: start; }
+  .story .st-c:has(> .lead + p) > p { grid-column: 2; max-width: none; margin: 0 0 var(--space-4); }
+  .story .st-c:has(> .lead + p) > :not(p):not(.lead) { grid-column: 1 / -1; margin-top: var(--space-6); }
+  .story .st-c:not(:has(> .lead + p)) > .lead { max-width: 40ch; }
+}
+.story .st-c > .lead { margin-bottom: var(--space-4); }
+.story .st-c .st-rail, .story .st-c .stats, .story .st-c .st-wide { margin-top: var(--space-5); }
+.story .st-ch > .st-c { width: 100%; justify-self: stretch; max-width: none; }
+.story .st-ch > .st-h2 { width: 100%; }
+.story .st-c .hyps, .story .st-c .st-tbl-w, .story .st-c .st-tbl { width: 100%; max-width: none; box-sizing: border-box; }
+@media (min-width: 64rem) { .story .st-c .hyps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Long intros above a table or a set of columns: normal intro size, full measure */
+.story .st-c .lead.lead-intro.lead-intro.lead-intro { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.4; letter-spacing: -0.01em; font-weight: 500; max-width: 78ch; color: var(--color-text); margin-bottom: var(--space-2); }
+
+/* Chapters with a headline and several blocks: the text stays in one column, in reading order,
+   so the text reads in order. */
+@media (min-width: 64rem) {
+  .story .st-c:has(> .lead + p) > ol.st-qs.st-qs.st-qs { grid-column: 2; margin: 0 0 var(--space-4); max-width: none; }
+  .story .st-c:has(> .lead + p) > .st-qs li { max-width: none; }
+}
+
+/* Tiles: no reserved gap under the title, and no orphan on the last row */
+.story .defs.st-tiles dt { min-height: 0; margin-bottom: var(--space-2); }
+.story .defs.st-tiles dd { margin: 0; }
+@media (min-width: 64rem) {
+  .story .st-c .defs.st-tiles:has(> div:nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .story .st-c .defs.st-tiles:has(> div:nth-child(8):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .story .st-c .defs.st-tiles:has(> div:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.story .defs.st-tiles { row-gap: var(--space-6); }
+
+/* Numbers band: sized so the longest figure fits its column */
+.story .hl .stats b { font-size: clamp(2.25rem, 4.2vw, 3.75rem); white-space: nowrap; }
+@media (min-width: 64rem) { .story .hl .stats { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
+
+/* Two hypotheses fill two columns, not three */
+@media (min-width: 64rem) { .story .st-c .hyps:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Outcome chapters: the numbers on the left, the text beside them, so neither half of the row is empty */
+@media (min-width: 64rem) {
+  .story .st-c:has(> .stats):not(:has(> .lead)) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-10); align-content: start; }
+  .story .st-c:has(> .stats):not(:has(> .lead)) > .stats { grid-column: 1; grid-row: 1 / span 6; margin: 0; align-self: start; border-bottom: 0; padding-bottom: 0; }
+  .story .st-c:has(> .stats):not(:has(> .lead)) > p { grid-column: 2; max-width: none; margin: 0 0 var(--space-4); }
+  .story .st-c:has(> .stats):not(:has(> .lead)) > :not(p):not(.stats) { grid-column: 1 / -1; margin-top: var(--space-6); }
+}
+
+/* Chapters with a headline and two or more paragraphs: headline across the top, text in two balanced columns */
+@media (min-width: 64rem) {
+  .story .st-c:has(> .lead + p + p) { display: block; column-count: 2; column-gap: var(--space-10); }
+  .story .st-c:has(> .lead + p + p) > .lead { column-span: all; grid-row: auto; max-width: 40ch; margin: 0 0 var(--space-6); }
+  .story .st-c:has(> .lead + p + p) > p { grid-column: auto; margin: 0 0 var(--space-4); max-width: none; }
+  .story .st-c:has(> .lead + p + p) > :not(p):not(.lead) { column-span: all; grid-column: auto; margin-top: var(--space-6); }
+  .story .st-c:has(> .lead + p + p) > ol.st-qs.st-qs.st-qs { column-span: none; grid-column: auto; break-inside: avoid; margin: 0 0 var(--space-4); }
+}
+
+/* Work index: tidy rows. Both tiles in a row share one image height, no staggered gap; a lone tile gets image + text side by side */
+@media (min-width: 64rem) {
+  .tiles > .tile:nth-child(2) { margin-top: 0; }
+  .tiles:has(> .tile:nth-child(2)) { align-items: start; }
+  .tiles:has(> .tile:nth-child(2)) .tile-link .art { aspect-ratio: 3 / 2; height: auto; background: #0e0e10; }
+  .tiles:has(> .tile:nth-child(2)) .tile-link .art img { width: 100%; height: 100%; object-fit: cover; }
+  .tiles > .tile:only-child .tile-link { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-6); align-items: end; }
+  .tiles > .tile:only-child .tile-link .art { grid-row: 1 / span 3; }
+  .tiles > .tile:only-child .tile-link > :not(.art) { grid-column: 2; }
+  .tiles > .tile:only-child .tile-t { margin-top: 0; }
+}
+@media (min-width: 64rem) {
+  .tiles > .tile:only-child .tile-link { grid-template-rows: 1fr auto auto auto; align-items: start; }
+  .tiles > .tile:only-child .tile-link .art { grid-row: 1 / span 4; }
+  .tiles > .tile:only-child .tile-link > .tile-t { grid-row: 2; }
+  .tiles > .tile:only-child .tile-link > .tile-s { grid-row: 3; }
+  .tiles > .tile:only-child .tile-link > .tile-d { grid-row: 4; }
+}
+
+/* About bio: big opening statement, the story in two columns */
+.prose > p.lead { font-size: clamp(1.5rem, 2.6vw, 2.5rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 600; max-width: 28ch; margin-bottom: var(--space-6); }
+.prose > p:not(.lead):not(.more) { font-size: var(--t-body); line-height: 1.55; }
+@media (min-width: 64rem) {
+  .prose:has(> p.lead) { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); align-items: start; }
+  .prose:has(> p.lead) > p.lead { grid-column: 1 / -1; max-width: 32ch; }
+  .prose:has(> p.lead) > p:not(.lead) { max-width: none; margin: 0 0 var(--space-4); }
+  .prose:has(> p.lead) > p.more { grid-column: 1 / -1; margin-top: var(--space-4); }
+}
+
+/* Chapters whose lead is followed by a component (hypotheses, table, tiles): single full-width column at any screen size */
+@media (min-width: 64rem) {
+  .story .st-c:has(> .lead):not(:has(> .lead + p)):not(:has(> .stats)) { display: block; }
+  .story .st-c:has(> .lead):not(:has(> .lead + p)) > .hyps,
+  .story .st-c:has(> .lead):not(:has(> .lead + p)) > .st-tbl-w,
+  .story .st-c:has(> .lead):not(:has(> .lead + p)) > .st-tbl { grid-column: 1 / -1; width: 100%; }
+}
+
+/* Space pass: tighter contact block, same on every page */
+.contact { padding-top: clamp(2rem, 3.5vw, 3rem); }
+
+/* Small project rows: three cards share one row instead of leaving a lone card with dead space */
+@media (min-width: 64rem) {
+  .wk-grid.wk-grid--few:has(> li:nth-child(3)):not(:has(> li:nth-child(4))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Wider lead column on large screens, so a longer intro does not stack into a tall narrow strip */
+@media (min-width: 80rem) {
+  .page-h:has(.page-t.xl) { grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); }
+  .page-h:has(.page-t.xl) .lead { max-width: 46ch; }
+}
+@media (max-width: 63.99rem) {
+  .wk-grid.wk-grid--few { grid-template-columns: minmax(0, 1fr); }
+}

@@ -199,7 +199,7 @@
   }
   function drop() {
     cls('held', false);
-    dr.mode = 'fall'; dr.t0 = performance.now(); dr.bounced = false;
+    dr.mode = 'fall'; dr.t0 = performance.now(); dr.bounced = false; dr.vy = Math.max(-300, Math.min(120, dr.vy)); dr.vx = Math.max(-400, Math.min(400, dr.vx));
     mood('surprised');
     if (dr.y > groundY() - 60) { dr.mode = 'fall'; } /* too close to the ground for a parachute */
   }
@@ -226,20 +226,20 @@
       place();
     } else if (dr.mode === 'fall') {
       var tf = (now - dr.t0) / 1000;
-      dr.vy += 1900 * dt; dr.vx *= (1 - 0.6 * dt);
+      dr.vy += (dr.chute ? 1900 : 1100) * dt; dr.vx *= (1 - 0.6 * dt);
       dr.x += dr.vx * dt; dr.y += dr.vy * dt;
       dr.ang += ((dr.vx * 0.012) - dr.ang) * Math.min(1, 6 * dt);
       var gy = groundY();
-      if (!dr.chute && tf > 0.32 && dr.vy > 380 && gy - dr.y > 110) { chuteOpen(true); mood('happy'); dr.mode = 'chute'; dr.t0 = now; }
+      if (!dr.chute && tf > 0.18 && dr.vy > 240 && gy - dr.y > 110) { chuteOpen(true); mood('happy'); dr.mode = 'chute'; dr.t0 = now; dr.vy = Math.min(dr.vy, 200); }
       if (dr.y >= gy) {
         if (!dr.bounced && dr.vy > 500) { dr.bounced = true; dr.y = gy; dr.vy *= -0.32; dr.vx *= 0.6; move('startle'); }
         else land(true);
       }
     } else if (dr.mode === 'chute') {
       var tc = (now - dr.t0) / 1000;
-      dr.vy += (120 - dr.vy) * Math.min(1, 5 * dt); dr.vx *= (1 - 2.2 * dt);
-      var homeX = w.innerWidth - mw() - dr.hr; dr.x += (homeX - dr.x) * Math.min(1, 1.7 * dt) + dr.vx * dt + Math.sin(tc * 1.9) * 26 * dt; dr.y += dr.vy * dt;
-      var sway = Math.sin(tc * 1.9 + 1.2) * 11 * Math.min(1, tc * 2);
+      dr.vy += (88 - dr.vy) * Math.min(1, (dr.vy > 150 ? 8 : 3) * dt); dr.vx *= (1 - 2.2 * dt);
+      var homeX = w.innerWidth - mw() - dr.hr; dr.x += (homeX - dr.x) * Math.min(1, 0.8 * dt) + dr.vx * dt + Math.sin(tc * 1.5) * 22 * dt; dr.y += dr.vy * dt;
+      var sway = Math.sin(tc * 1.5 + 1.2) * 10 * Math.min(1, tc * 1.5);
       dr.ang += (sway - dr.ang) * Math.min(1, 8 * dt);
       if (dr.y >= groundY()) land(false);
     }

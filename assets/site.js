@@ -211,7 +211,7 @@
     var linkHtml = items.map(function (it, i) {
       return '<li><a href="' + it.href + '"' + (it.current ? ' aria-current="page"' : '') + (it.download ? ' download="Govarthanan-Selvaganessane-Product-Designer-Resume.pdf"' : '') + ' style="--i:' + i + '">' + '<span class="mi" aria-hidden="true">' + (i < 9 ? "0" : "") + (i + 1) + '</span><span class="ml">' + it.label + "</span>" + (it.download ? '<span class="menu-dl" aria-hidden="true">PDF</span><span class="sr"> (PDF download)</span>' : '') + '<span class="mar" aria-hidden="true">' + ICON(it.download ? "file-pdf-2-fill" : "arrow-right-up-line") + "</span></a></li>";
     }).join("");
-    ov.innerHTML = '<div class="menu-top"><span class="brand"><img class="fav" src="/images/favicon.png" width="28" height="28" alt="">Govarthanan</span><button type="button" class="menu-btn menu-close">' + ICON("close-fill") + '<span class="sr">Close</span></button></div>' +
+    ov.innerHTML = '<div class="menu-top"><span class="brand"><img class="fav" src="/images/favicon.png" width="28" height="28" alt="Govarthanan logo">Govarthanan</span><button type="button" class="menu-btn menu-close">' + ICON("close-fill") + '<span class="sr">Close</span></button></div>' +
       '<nav aria-label="Menu"><ul class="menu-links" role="list">' + linkHtml + "</ul></nav>" +
       '<div class="menu-acts"><a class="btn menu-cta" href="#contact">Get in touch</a><a class="btn btn-ghost" href="https://calendly.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer">Book a call<span class="sr"> (Calendly, opens in new tab)</span></a></div>' +
       '<div class="menu-foot"><a class="menu-mail" href="mailto:govarthananselvaganessane@gmail.com">' + ICON("mail-fill") + "govarthananselvaganessane@gmail.com</a>" +

@@ -46,7 +46,7 @@
   <script src="/assets/vendor/ScrollTrigger-3.15.0.min.js" defer></script>
   <script src="/assets/vendor/SplitText-3.15.0.min.js" defer></script>
   <script src="/assets/vendor/lenis-1.1.13.min.js" defer></script>
-  <script src="/assets/site.js?v=185539" defer></script>
+  <script src="/assets/site.js?v=20261221" defer></script>
   <script src="/assets/motion.js?v=171322" defer></script>
   <script src="/assets/analytics.js?v=202612201" defer></script>
   <script src="/assets/cinema.js?v=19" defer></script>
@@ -147,8 +147,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/assets/flow.css?v=202612201">
-  <link rel="stylesheet" href="/assets/cinema.css?v=31">
+  <link rel="stylesheet" href="/assets/flow.css?v=20261222">
 </head><body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
@@ -174,6 +173,17 @@
         </div>
         <div class="st-cover"><div class="art art--cover art--big"><img src="/images/unbond/unbond-devices.webp" srcset="/images/unbond/unbond-devices-640.webp 640w, /images/unbond/unbond-devices-1024.webp 1024w, /images/unbond/unbond-devices.webp 1536w" sizes="(min-width: 90rem) 1440px, 100vw" width="1536" height="1024" alt="UNBOND on four phones: the bond timeline, days off, hike calculator and resignation mail generator." loading="eager" fetchpriority="high" decoding="async"></div></div>
       </header>
+      <section class="wrap dstory" aria-labelledby="dstory-t">
+        <p class="dstory-k">Decision story</p>
+        <h2 id="dstory-t" class="dstory-h">A bond tracker, and what I chose not to build</h2>
+        <div class="dstory-g">
+          <div class="dstory-r"><h3 class="dstory-l"><span>01</span>The problem</h3><div class="dstory-b"><p>Nothing tracked an employment bond from the employee’s side. My company’s HR portal knew my end date. I had no answer to “how long is left?” or “which papers protect my final settlement?”</p></div></div>
+          <div class="dstory-r"><h3 class="dstory-l"><span>02</span>Who has it</h3><div class="dstory-b"><p>IT staff under a bond. I had 42 conversations with roommates and coworkers and asked what hurts. The people who had already left answered most: how to word the resignation mail, which documents to collect, whether pay had kept up. The pain was at the exit, not during the bond. It is one group of people like me, so it is a lead, not a measurement.</p></div></div>
+          <div class="dstory-r"><h3 class="dstory-l"><span>03</span>What I chose not to build</h3><div class="dstory-b"><ul><li><b>A statistics dashboard.</b> A bond matters as “how much is left”, so the home screen is one ring with one number.</li><li><b>Email and password sign-in.</b> I built it and removed it the same day. Google sign-in was enough. The cost: anyone without a Google account cannot use the app.</li><li><b>An employer’s own holiday calendar.</b> National holidays cover the common case, so Days Off can be wrong for some people.</li></ul><p>I made one pricing call. The countdown is free and the exit tools are a one-time paid upgrade. I opened at ₹299. My coworkers argued against it, so I cut it to ₹150. The cost: the most useful moment, leaving, sits behind the paywall.</p></div></div>
+          <div class="dstory-r"><h3 class="dstory-l"><span>04</span>What I measured</h3><div class="dstory-b"><p>In 28 days with no marketing: <b>12 monthly active devices</b>, a <b>5.0 rating</b>, and <b>one purchase, ₹150</b>. That shows the problem is real, not how big it is. I did not measure paywall views, so I cannot say how many people saw the paywall and said no. I did not measure retention either.</p></div></div>
+          <div class="dstory-r"><h3 class="dstory-l"><span>05</span>What I’d change, and what it taught me</h3><div class="dstory-b"><p>I shipped before I could measure. Next, I add analytics for four numbers: onboarding completion, day-7 and day-30 retention, documents marked collected, and paywall views against purchases. I have written down what would prove me wrong: day-30 retention under 10%, or under 5% of paywall viewers buying, checked on 31 March 2027. Until then the honest summary is a real problem, a small first audience, and a paywall nobody has been measured against.</p></div></div>
+        </div>
+      </section>
       <section class="wrap st-glance" aria-label="At a glance"><div class="st-glance-g"><div><p class="st-glance-k">The problem</p><p class="is-read">Nothing tracked an employment bond from the employee’s side, so people had no answer to “how long is left?”.</p></div><div><p class="st-glance-k">My part</p><p class="is-read">Solo build. I defined the product, designed every screen and built the interface. What AI wrote is listed under My role.</p></div><div><p class="st-glance-k">The result</p><p class="is-read">Live on Google Play. 12 monthly active devices, a 5.0 rating and <mark class="num">₹150</mark> in revenue, over <mark class="num">28</mark> days with no marketing.</p></div></div></section>
       <section class="wrap hl" aria-hidden="true"><div class="stats"><div><b>42</b><span>conversations with people under a bond</span></div><div><b>12</b><span>monthly active devices</span></div><div><b>5.0</b><span>average rating</span></div><div><b>₹150</b><span>revenue from the paid upgrade</span></div></div></section>
       <div class="wrap st-extra"><h2 class="st-h3">Product video</h2><div class="vid-grid vid-grid--wide"><figure class="vid"><video controls preload="none" playsinline poster="/images/posters/unbond-product-video.webp" width="1920" height="1080" aria-label="UNBOND product video"><source src="/videos/unbond-product-video.mp4" type="video/mp4"></video><figcaption>UNBOND product video <span>0:30</span></figcaption></figure></div></div>

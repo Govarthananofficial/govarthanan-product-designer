@@ -764,3 +764,7 @@ html.has-cursor .lbx,html.has-cursor .lbx *{cursor:none}
   .st-h2{margin-bottom:1.1rem}
 }
 @media (max-width:47.99rem){a.btn:not(.hd-cta),button.btn,.feat-b a.btn{min-height:2.75rem!important;display:inline-flex;align-items:center;justify-content:center}.privacy .link,p>a.link{padding-block:.8rem;margin-block:-.8rem}}
+
+/* project card grids: breathing room before the next heading or section rule */
+.wk-grid{margin-bottom:clamp(2.5rem,5vw,4rem)}
+.wk-grid:last-child{margin-bottom:clamp(3rem,6vw,5rem)}

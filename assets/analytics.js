@@ -125,7 +125,7 @@
       if (e.target.closest && e.target.closest('[data-consent-open]')) openBanner();
     });
     var saved = read();
-    if (saved === 'granted') load(); else if (saved !== 'denied') openBanner();
+    if (saved === 'granted') load(); else if (saved !== 'denied') setTimeout(openBanner, 8000);   // the first screen stays clear; the banner arrives after a few seconds
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();

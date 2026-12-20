@@ -46,10 +46,11 @@
   <script src="/assets/vendor/lenis-1.1.13.min.js" defer></script>
   <script src="/assets/site.js?v=185539" defer></script>
   <script src="/assets/motion.js?v=171322" defer></script>
-  <script src="/assets/analytics.js?v=5bbbf843" defer></script>
+  <script src="/assets/analytics.js?v=202612201" defer></script>
   <script src="/assets/contact.js?v=701e18c9" defer></script>
   <script src="/assets/glitch.js?v=00596fb6" defer></script>
   <script src="/assets/mesk.js?v=192257" defer></script>
+  <script src="/assets/cinema.js?v=19" defer></script>
   <script src="/assets/shape3d.js?v=71c65d46" defer></script>
   <script type="application/ld+json">
   {
@@ -220,7 +221,7 @@
           "@id": "https://govarthanan.salkomdesignstudio.com/#person"
         },
         "inLanguage": "en-IN",
-        "dateModified": "2026-11-21",
+        "dateModified": "2026-12-20",
         "speakable": {
           "@type": "SpeakableSpecification",
           "cssSelector": [
@@ -235,11 +236,12 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/assets/flow.css?v=185905">
+  <link rel="stylesheet" href="/assets/flow.css?v=202612201">
+  <link rel="stylesheet" href="/assets/cinema.css?v=31">
 </head><body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <div class="top-l"><a class="brand" href="/" aria-current="page"><img class="fav" src="/images/favicon.png" width="28" height="28" alt=""><span>Govarthanan</span></a></div>
+    <div class="top-l"><a class="brand" href="/" aria-current="page"><img class="fav" src="/images/favicon.png" width="28" height="28" alt="Govarthanan logo"><span>Govarthanan</span></a></div>
     <nav aria-label="Primary"><ul><li><a href="/work/">Work</a></li><li><a href="/company-work/">Company work</a></li><li><a href="/about/">About</a></li><li><a class="nav-dl" href="/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf" download="Govarthanan-Selvaganessane-Product-Designer-Resume.pdf" data-label="Resume">Resume<svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-file-pdf-2-fill"></use></svg><span class="sr"> (PDF download)</span></a></li></ul></nav>
     <a class="btn hd-cta" href="#contact">Get in touch</a>
   </header>
@@ -251,14 +253,20 @@
         <div class="hero-cta"><a class="btn" href="/work/">See my work</a><a class="btn btn-ghost" href="/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf" download="Govarthanan-Selvaganessane-Product-Designer-Resume.pdf"><svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-file-pdf-2-fill"></use></svg>Resume<span class="sr"> (PDF download)</span></a></div>
         <div class="stats hero-proof"><div><b>42</b><span>conversations before UNBOND had a screen</span></div><div><b>2,800+</b><span>npm downloads of SDS Motion Forge since 20 May, no paid marketing</span></div><div><b>3</b><span>products live: UNBOND, SDS Motion Forge, FrameStack PDF</span></div><div><b>26</b><span>releases shipped on Google Play, npm and Figma Community</span></div></div>
       </div>
-      <div class="hero-img glitch"><img src="/images/portrait.webp" srcset="/images/portrait-480.webp 480w, /images/portrait-800.webp 800w, /images/portrait.webp 1200w" sizes="(min-width: 64rem) 40vw, 92vw" width="1200" height="1200" alt="Govarthanan Selvaganessane, Product Designer" fetchpriority="high" decoding="async"></div>
+      <div class="hero-img glitch" data-cutout="/images/portrait-cutout.webp"><img src="/images/portrait.webp" srcset="/images/portrait-480.webp 480w, /images/portrait-800.webp 800w, /images/portrait.webp 1200w" sizes="(min-width: 64rem) 40vw, 92vw" width="1200" height="1200" alt="Govarthanan Selvaganessane, Product Designer" fetchpriority="high" decoding="async"></div>
     </section>
     <section class="stmt stmt--dark" aria-labelledby="stmt1-t">
       <div class="wrap stmt-in">
         <div class="stmt-copy">
-          <h2 id="stmt1-t" class="stmt-h"><span class="ln"><span>The interface is</span></span> <span class="ln ind"><span>the last decision,</span></span> <span class="ln"><span>not the first.</span></span></h2>
+          <h2 id="stmt1-t" class="stmt-h"><span class="ln"><span>The interface is</span></span> <span class="ln ind"><span class="stmt-em">the last decision,</span></span> <span class="ln"><span class="stmt-dim">not the first.</span></span></h2>
           <p class="stmt-p">I talk to the people who have the problem, cut what they don’t need, then design what’s left.</p>
         </div>
+        <ol class="seq" aria-label="How I work, in order">
+          <li class="seq-i"><span class="seq-n">01</span><b>Talk to people</b><span>Find who has the problem. 42 conversations happened before UNBOND had a screen.</span></li>
+          <li class="seq-i"><span class="seq-n">02</span><b>Cut</b><span>Remove everything they don’t need.</span></li>
+          <li class="seq-i"><span class="seq-n">03</span><b>Decide</b><span>Keep only what solves the problem.</span></li>
+          <li class="seq-i seq-i--last"><span class="seq-n">04</span><b>Design the interface</b><span>Only now do screens get drawn. Last, not first.</span></li>
+        </ol>
       </div>
     </section>
 
@@ -289,7 +297,26 @@
       </div>
     </section>
 
-    <section class="sec sec--tight ti-sec" aria-label="Tools I design and build with: Figma, Photoshop, Illustrator, Lightroom, Procreate, HTML, CSS, GSAP, Flutter and React"><div class="ti-row" data-marquee data-dir="right"><ul class="ti-track" role="list"><li class="ti"><img src="/images/figma.png" width="60" height="60" alt="" loading="lazy" decoding="async"><span>Figma</span></li><li class="ti"><img src="/images/photoshop.png" width="60" height="60" alt="" loading="lazy" decoding="async"><span>Photoshop</span></li><li class="ti"><img src="/images/illustrator.png" width="60" height="60" alt="" loading="lazy" decoding="async"><span>Illustrator</span></li><li class="ti"><img src="/images/lightroom.png" width="60" height="60" alt="" loading="lazy" decoding="async"><span>Lightroom</span></li><li class="ti"><img src="/images/procreate.png" width="60" height="60" alt="" loading="lazy" decoding="async"><span>Procreate</span></li><li class="ti"><img src="/images/html.png" width="60" height="60" alt="" loading="lazy" decoding="async"><span>HTML</span></li><li class="ti"><img src="/images/css.png" width="60" height="60" alt="" loading="lazy" decoding="async"><span>CSS</span></li><li class="ti"><img src="/images/gsap.png" width="60" height="60" alt="" loading="lazy" decoding="async"><span>GSAP</span></li><li class="ti"><img src="/images/flutter.png" width="60" height="60" alt="" loading="lazy" decoding="async"><span>Flutter</span></li><li class="ti"><img src="/images/react.png" width="60" height="60" alt="" loading="lazy" decoding="async"><span>React</span></li></ul></div></section>
+    <section class="ch" aria-labelledby="pm-t">
+      <div class="ch-stick">
+        <div class="wrap ch-in">
+          <div class="ch-head">
+            <h2 id="pm-t" class="lab">Product Designer at SolvEdge, moving into product management</h2>
+            <p class="lead">I am a Product Designer in Chennai with 2 years 7 months of experience. I work on a US healthcare product at SolvEdge, and in my own time I take products from the first conversation to a live release.</p>
+          </div>
+          <ol class="ch-beats">
+            <li class="ch-beat" data-n="01"><span class="ch-num">01</span><h3>Find the problem</h3><p>Before UNBOND had a single screen I held 42 conversations with people serving an employment bond. What they told me decided what went into the app and what stayed out.</p><b class="ch-big"><span data-count="42">42</span></b><span class="ch-cap">conversations before there was a screen</span></li>
+            <li class="ch-beat" data-n="02"><span class="ch-num">02</span><h3>Decide what to build</h3><p>Every product starts with a short list of what to cut. UNBOND opened at ₹299 and moved to a one-time ₹150 after the people I asked pushed back on the price.</p><b class="ch-big"><span class="ch-was">₹299</span>₹150</b><span class="ch-cap">one-time price, after the feedback</span></li>
+            <li class="ch-beat" data-n="03"><span class="ch-num">03</span><h3>Ship it</h3><p>Releases across Google Play, npm and Figma Community, for products I designed and built myself, with AI writing the logic.</p><b class="ch-big"><span data-count="26">26</span></b><span class="ch-cap">releases shipped</span></li>
+            <li class="ch-beat" data-n="04"><span class="ch-num">04</span><h3>Measure it</h3><p>SDS Motion Forge passed 2,800+ npm downloads with no paid marketing, and UNBOND’s real usage is written up as small, not rounded up.</p><b class="ch-big"><span data-count="2800" data-plus="+">2,800+</span></b><span class="ch-cap">npm downloads, no paid marketing</span></li>
+          </ol>
+          <div class="ch-rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <p class="more"><a class="link" href="/about/"><svg class="ri" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ri-arrow-right-line"></use></svg>Read about my experience and training</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--tight ti-sec" aria-label="Tools I design and build with: Figma, Photoshop, Illustrator, Lightroom, Procreate, HTML, CSS, GSAP, Flutter and React"><div class="ti-row" data-marquee data-dir="right"><ul class="ti-track" role="list"><li class="ti"><img src="/images/figma.png" width="60" height="60" alt="Figma logo" loading="lazy" decoding="async"><span>Figma</span></li><li class="ti"><img src="/images/photoshop.png" width="60" height="60" alt="Adobe Photoshop logo" loading="lazy" decoding="async"><span>Photoshop</span></li><li class="ti"><img src="/images/illustrator.png" width="60" height="60" alt="Adobe Illustrator logo" loading="lazy" decoding="async"><span>Illustrator</span></li><li class="ti"><img src="/images/lightroom.png" width="60" height="60" alt="Adobe Lightroom logo" loading="lazy" decoding="async"><span>Lightroom</span></li><li class="ti"><img src="/images/procreate.png" width="60" height="60" alt="Procreate logo" loading="lazy" decoding="async"><span>Procreate</span></li><li class="ti"><img src="/images/html.png" width="60" height="60" alt="HTML5 logo" loading="lazy" decoding="async"><span>HTML</span></li><li class="ti"><img src="/images/css.png" width="60" height="60" alt="CSS3 logo" loading="lazy" decoding="async"><span>CSS</span></li><li class="ti"><img src="/images/gsap.png" width="60" height="60" alt="GSAP logo" loading="lazy" decoding="async"><span>GSAP</span></li><li class="ti"><img src="/images/flutter.png" width="60" height="60" alt="Flutter logo" loading="lazy" decoding="async"><span>Flutter</span></li><li class="ti"><img src="/images/react.png" width="60" height="60" alt="React logo" loading="lazy" decoding="async"><span>React</span></li></ul></div></section>
 
 
     <section class="sec contact" id="contact" aria-labelledby="contact-t">
@@ -309,6 +336,7 @@
         <p class="foot-name">Govarthanan Selvaganessane</p>
         <p class="foot-role">Product Designer, Chennai</p>
         <p class="foot-time" data-time>Chennai, India (GMT+5:30)</p>
+        <address class="foot-addr">Chennai, Tamil Nadu, India<br><a href="tel:+919344081006">+91 93440 81006</a></address>
       </div>
       <nav class="foot-cols" aria-label="Footer">
         <div class="foot-col"><p class="foot-h">Get in touch</p>
@@ -325,7 +353,7 @@
           </ul></div>
       </nav>
     </div>
-    <div class="foot-line"><div class="wrap foot-legal"><p>© 2026 Govarthanan Selvaganessane. All rights reserved.</p><div class="foot-legal-r"><p><a class="linklike" href="/accessibility/">Accessibility</a></p><p><a class="linklike" href="/privacy/">Privacy policy</a></p><p data-consent-wrap><button type="button" class="linklike" data-consent-open>Cookie settings</button></p></div></div></div>
+    <div class="foot-line"><div class="wrap foot-legal"><p>© 2026 Govarthanan Selvaganessane. All rights reserved. Last updated <time datetime="2026-12-20">20 December 2026</time>.</p><div class="foot-legal-r"><p><a class="linklike" href="/accessibility/">Accessibility</a></p><p><a class="linklike" href="/privacy/">Privacy policy</a></p><p data-consent-wrap><button type="button" class="linklike" data-consent-open>Cookie settings</button></p></div></div></div>
     <div class="foot-mark" aria-hidden="true"><span data-fit>Govarthanan</span></div>
   </footer>
 </body>

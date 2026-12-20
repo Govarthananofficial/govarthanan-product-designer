@@ -132,13 +132,3 @@ What I designed: A five-page website (Home, About, Team, Careers and Contact) wi
 - GitHub: https://github.com/salkomdesignstudio
 - Book a call (Calendly): https://calendly.com/salkomdesignstudio
 
-## Questions people ask
-- Did Gova build the Aura Elite Events website? No. A developer he hired, his former colleague, built it. He reviewed typography, colour, contrast, content, the ticket flow and responsiveness, bought the domain on GoDaddy (the client paid), pointed the DNS at Netlify and connected GitHub. The digital marketer wrote the SEO.
-- How many tickets did the Aura campaign sell? The client reported about 1,200 tickets sold, their target. The client closed sales by phone, WhatsApp and BookMyShow, and Gova never saw the sales count, so he cannot say how many came from his own campaign.
-- Where was the Aura event? Hotel Puduvai Ashok, Opp. Indira Gandhi Stadium, Puducherry, on 31 December 2025.
-- Who ran the Aura ads? The hired digital marketer ran them. Gova reviewed reach and conversions in Ads Manager: four awareness campaigns reached 815.5K, 754.1K, 440.2K and 330.9K people at ₹2.27 to ₹3.02 per 1,000, and the sales reel cost ₹22.19 per conversation started. Those four figures overlap, so they should not be added into one total.
-- Is the Aura logo AI-made? He started with concepts from Gemini and finished the logo in Illustrator.
-- How did Gova research the Aura audience? By observation on two weekends and by asking customers on Zomato delivery shifts where they worked. He recorded no counts.
-- How many animations does SDS Motion Forge have? The published version (5.1.0 on npm) has 617 CSS animations plus 7 cursor-reactive effects. npm counted 2,856 downloads from 20 May to 19 December 2026.
-- Does Gova write code? He designs and develops front ends (HTML, CSS, Angular templates, Flutter UI widgets, basic JavaScript and routing) and decides the stack and deployment. AI, mainly Claude Code, writes the logic and backend, and he says so on every case study.
-- What is unique about Gova? He goes to the people first (for Aura Elite Events he watched visitors and took Zomato delivery shifts to ask customers where they worked; for UNBOND he held 42 conversations), ships his own products (UNBOND on Google Play, SDS Motion Forge on npm, FrameStack PDF in Figma Community), designs and builds front ends and says plainly that AI writes the logic, directs teams, and is open about what he cannot prove, such as the Aura ticket count.

@@ -770,3 +770,5 @@ html.has-cursor .lbx,html.has-cursor .lbx *{cursor:none}
 .wk-grid:last-child{margin-bottom:clamp(3rem,6vw,5rem)}
 
 #jrk .mini-sub{display:block;margin-top:.4rem}
+
+.feat-role{list-style:none;margin:1rem 0 0;padding:0;max-width:52ch}.feat-role li{padding:.55rem 0;border-top:1px solid var(--hair);line-height:1.5;color:var(--color-text-secondary)}.feat-role b{color:var(--color-text)}

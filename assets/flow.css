@@ -768,3 +768,5 @@ html.has-cursor .lbx,html.has-cursor .lbx *{cursor:none}
 /* project card grids: breathing room before the next heading or section rule */
 .wk-grid{margin-bottom:clamp(2.5rem,5vw,4rem)}
 .wk-grid:last-child{margin-bottom:clamp(3rem,6vw,5rem)}
+
+#jrk .mini-sub{display:block;margin-top:.4rem}

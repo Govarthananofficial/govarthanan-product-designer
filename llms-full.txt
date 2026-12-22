@@ -1,6 +1,6 @@
 # Govarthanan Selvaganessane, Product Designer
 
-> Product Designer in Chennai, India, moving into product management. 2 years 7 months of experience, 19 live projects across fintech, retail and healthcare. I find the problem first, decide what to build, ship it and measure it.
+> Product Designer in Chennai, India, moving into product management. 2 years 7 months of experience, 19 projects across fintech, retail and healthcare. I find the problem first, decide what to build, ship it and measure it.
 
 Site: https://govarthanan.salkomdesignstudio.com/
 
@@ -8,7 +8,7 @@ Site: https://govarthanan.salkomdesignstudio.com/
 - Role: Product Designer, moving into product management
 - Based in: Chennai, India
 - Experience: 2 years 7 months
-- Shipped: 19 live projects across fintech, retail and healthcare
+- Shipped: 19 projects across fintech, retail and healthcare
 - Now: Product Designer at SolvEdge Inc., working on product design (US healthcare product company), Chennai
 - Own studio: Salkom Design Studio, Puducherry, since July 2025
 - Email: govarthananselvaganessane@gmail.com
@@ -16,7 +16,7 @@ Site: https://govarthanan.salkomdesignstudio.com/
 ## About
 I’m Govarthanan, a Product Designer in Chennai, moving into product management. I’m the person who asks why we need the button before anyone argues about its colour.
 
-I started in computer science, studied UI/UX and front-end development in 2023, and joined JRK Consulting Services as a trainee in March 2024. I left in July 2026 as a UI/UX Designer, after designing the DigiGold savings app, building e-commerce platforms for jewellery and retail brands, and mentoring 6+ developers on UI work. Working beside developers taught me that a design isn’t finished until it can be built.
+I started in computer science, studied UI/UX and front-end development in 2023, and joined JRK Consultancy Services as a trainee in March 2024. I left in July 2026 as a UI/UX Designer, after designing the DigiGold savings app, building apps, websites and desktop applications for jewellery retailers, and mentoring 6+ developers on UI work. Working beside developers taught me that a design isn’t finished until it can be built.
 
 Since September 2026 I’m a Product Designer at SolvEdge, a US healthcare product company, working on product design: dashboards, web applications and websites. Clinical data is dense by nature, so most of the job is making it readable. Figma is where things start. I also take pages live in HTML, CSS and JavaScript.
 
@@ -40,14 +40,14 @@ I like good design, and I like working products more. When something doesn’t w
 Live links:
 - SolvEdge (Live website): https://solvedge.com
 
-### UI/UX Designer, JRK Consulting Services Pvt Ltd
+### UI/UX Designer, JRK Consultancy Services Pvt Ltd
 Mar 2024 – Jul 2026. Chennai · Trainee, then Junior, then UI/UX Designer.
 - Started in March 2024 as a trainee, moved up through Junior and left in July 2026 as a UI/UX Designer.
 - Designed the live DigiGold digital-gold savings app, where the interface has to earn trust before anyone puts money in.
-- Designed e-commerce platforms for jewellery and retail brands: Pothys, GRT Jewellers, Lalitha Jewellery, AVR and Mangal & Mangal.
+- Designed Android apps, websites and desktop applications for jewellery retailers, 19 projects in all, including SRM, Sakthi, Saravana Elite, Pothys, GRT and Lalitha.
 - Worked with the clients, collaborating with jewellery owners and managers.
 - Built the Angular and Flutter front end of client projects, with Bootstrap and GSAP, beside developers, and delivered them. In Angular that was components, routing and modules and the Angular CLI, not only the screens. It is where I learned that a design isn’t finished until it can be built.
-- Mentored 6+ developers on UI-related work.
+- Mentored 6+ developers on UI work: I taught HTML, CSS, basic JavaScript and Angular basics, mostly to backend developers who had not learned design.
 
 ### Product Designer, Salkom Design Studio
 Jul 2025 – Present. Puducherry · Founder of my own studio.

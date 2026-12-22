@@ -1,12 +1,12 @@
 # Govarthanan Selvaganessane, Product Designer
 
-> Product Designer in Chennai, India, moving into product management. 2 years 7 months of experience, 19 live projects across fintech, retail and healthcare. I find the problem first, decide what to build, ship it and measure it.
+> Product Designer in Chennai, India, moving into product management. 2 years 7 months of experience, 19 projects across fintech, retail and healthcare. I find the problem first, decide what to build, ship it and measure it.
 
 ## Key facts
 - Role: Product Designer, moving into product management
 - Based in: Chennai, India
 - Experience: 2 years 7 months
-- Shipped: 19 live projects across fintech, retail and healthcare
+- Shipped: 19 projects across fintech, retail and healthcare
 - Now: Product Designer at SolvEdge Inc., working on product design (US healthcare product company), Chennai
 - Own studio: Salkom Design Studio, Puducherry, since July 2025
 - Email: govarthananselvaganessane@gmail.com
@@ -14,7 +14,7 @@
 ## Pages
 - [Home](https://govarthanan.salkomdesignstudio.com/): what I do and featured work
 - [About](https://govarthanan.salkomdesignstudio.com/about/): experience, skills and education
-- [Company work](https://govarthanan.salkomdesignstudio.com/company-work/): work for my employers, SolvEdge and JRK Consulting (19 live projects)
+- [Company work](https://govarthanan.salkomdesignstudio.com/company-work/): work for my employers, SolvEdge and JRK Consultancy Services (19 projects)
 - Own products (listed on Work):
 - [Work](https://govarthanan.salkomdesignstudio.com/work/): client projects and my own products
 - [UNBOND](https://govarthanan.salkomdesignstudio.com/builds/unbond/): Own product · 0 to 1. Android app. Live on Google Play.
@@ -26,7 +26,7 @@
 
 ## Experience
 - Product Designer, SolvEdge Inc. (US healthcare product company), Chennai. Sep 2026 to present.
-- UI/UX Designer, JRK Consulting Services Pvt Ltd, Chennai. Mar 2024 to Jul 2026.
+- UI/UX Designer, JRK Consultancy Services Pvt Ltd, Chennai. Mar 2024 to Jul 2026.
 - Product Designer, Salkom Design Studio (own studio), Puducherry. Jul 2025 to present.
 
 ## Contact

@@ -22,7 +22,8 @@ September 2026 to present. US healthcare product company.
 ### UI/UX Designer, JRK Consultancy Services (part of Jilaba Software Services)
 March 2024 to July 2026. Trainee, then Junior, then UI/UX Designer.
 - 19 projects: 9 Android apps, 7 websites, 3 desktop applications.
-- Mentored 6+ developers on UI work.
+- Mentored 6+ developers on UI work: HTML, CSS, basic JavaScript and Angular basics.
+- Designed the SRM DigiGold app (5K+ downloads, 4.0 rating) and the GRT, Lalitha and Pothys desktop applications in Figma.
 
 ### Founder and Product Designer, Salkom Design Studio
 July 2025 to present.

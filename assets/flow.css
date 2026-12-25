@@ -921,3 +921,5 @@ html.has-cursor .lbx,html.has-cursor .lbx *{cursor:none}
   .story .st-row4{display:flex;column-span:all;box-sizing:border-box;margin-left:-20%;width:120%;padding-inline:clamp(12rem,15vw,14rem)}
   .story .st-row4 figure{flex:var(--r) 1 0;min-width:0}
 }
+
+#jrk .mini-sub{display:block;margin-top:.4rem}

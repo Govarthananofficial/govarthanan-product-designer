@@ -14,7 +14,7 @@ Site: https://govarthanan.salkomdesignstudio.com/
 ## Experience
 ### UI/UX Designer, SolvEdge Inc.
 September 2026 to present. US healthcare product company.
-- Public work on solvedge.com, with the web team: website speed and usability, business-lead forms, the TEAM, PRO-PM and CJR-X estimators, the CJR-X guide, the TEAM readiness checklist, the home page redesign, blog pages, campaign graphics and holiday pop-ups.
+- Public work on solvedge.com, with the web team: website speed and usability, business-lead forms, the TEAM, PRO-PM and CJR-X estimators, two calculators, the CJR-X guide, the TEAM readiness checklist, the home page redesign, blog pages, campaign graphics and holiday pop-ups.
 - I proposed the business-email lead flow. It was approved, and I designed the forms and built them with AI tools.
 - I created the SolvEdge brand design system and checked the websites against it.
 - The US office releases changes to live.

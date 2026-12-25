@@ -882,7 +882,7 @@ html { scroll-padding-top: 5.5rem; }
 .tu a, main dd a { position: relative; }
 .tu a::after, main dd a::after { content: ""; position: absolute; inset: -0.7rem -0.25rem; }
 
-/* open to work line and who I work with */
+/* status line and who I work with */
 .hero-open { display: inline-flex; align-items: center; gap: var(--space-2); margin: 1.1rem 0 0; font-size: var(--fs-body); color: var(--color-muted); }
 .open-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-text); }
 .hero-open + .hero-cta { margin-top: 0.9rem; }
@@ -1152,7 +1152,7 @@ html.cm-open .cur { opacity: 0 !important; }
 
 /* More motion and interaction */
 
-/* the live dot pulses outward, so "open to work" reads as live */
+/* the live dot pulses outward, so the status reads as live */
 .open-dot { position: relative; flex: none; }
 .open-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--color-text); animation: dot-ping 2.2s var(--ease) infinite; }
 @keyframes dot-ping { 0% { transform: scale(1); opacity: 0.5; } 75%, 100% { transform: scale(3.4); opacity: 0; } }

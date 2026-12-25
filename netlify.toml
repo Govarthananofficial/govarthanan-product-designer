@@ -36,7 +36,7 @@
   to = "/work/#live-t"
   status = 301
 
-# Own products moved from /work/ to /builds/ (permanent redirects); the SolvEdge RCM case study was removed
+# Own products moved from /work/ to /builds/ (permanent redirects)
 [[redirects]]
   from = "/work/unbond/"
   to = "/builds/unbond/"
@@ -53,10 +53,16 @@
   from = "/work/uxora/"
   to = "/builds/uxora/"
   status = 301
+# The SolvEdge RCM page was taken down: both old addresses go to Company work (temporary redirects)
+[[redirects]]
+  from = "/company-work/solvedge-rcm/"
+  to = "/company-work/"
+  status = 302
+  force = true
 [[redirects]]
   from = "/work/solvedge-rcm/"
-  to = "/company-work/solvedge-rcm/"
-  status = 301
+  to = "/company-work/"
+  status = 302
 
 # The resume was renamed: the old address goes to the new file (permanent redirect)
 [[redirects]]
@@ -81,6 +87,12 @@
   force = true
 [[redirects]]
   from = "/src/*"
+  to = "/404.html"
+  status = 404
+  force = true
+# Resume sources and the second version are kept in the repo, not served
+[[redirects]]
+  from = "/resume/*"
   to = "/404.html"
   status = 404
   force = true

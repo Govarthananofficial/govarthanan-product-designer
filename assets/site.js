@@ -220,7 +220,7 @@
       '<li><a href="https://www.behance.net/govarthananuxui" target="_blank" rel="noopener noreferrer">' + ICON("behance-fill") + '<span class="sr">Behance (opens in new tab)</span></a></li>' +
       '<li><a href="https://github.com/salkomdesignstudio" target="_blank" rel="noopener noreferrer">' + ICON("github-fill") + '<span class="sr">GitHub (opens in new tab)</span></a></li>' +
       '</ul>' +
-      '<p class="menu-status"><i aria-hidden="true"></i>Product Designer at SolvEdge, Chennai · Reviewing new product roles</p></div>';
+      '<p class="menu-status"><i aria-hidden="true"></i>Product Designer in Chennai</p></div>';
     d.body.appendChild(ov);
 
     var closeBtn = ov.querySelector(".menu-close"), open = false, last = null;

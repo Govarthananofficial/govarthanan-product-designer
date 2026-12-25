@@ -1,33 +1,26 @@
 # Govarthanan Selvaganessane, Product Designer
 
-> Product Designer in Chennai, India, moving into product management. 2 years 7 months of experience, 19 live projects across fintech, retail and healthcare. I find the problem first, decide what to build, ship it and measure it.
+> Product Designer in Chennai, India. I find the problem, ship the fix and measure it. Healthcare, fintech and my own products, from Figma to live.
 
 ## Key facts
-- Role: Product Designer, moving into product management
 - Based in: Chennai, India
-- Experience: 2 years 7 months
-- Shipped: 19 live projects across fintech, retail and healthcare
-- Now: Product Designer at SolvEdge Inc., working on product design (US healthcare product company), Chennai
-- Own studio: Salkom Design Studio, Puducherry, since July 2025
+- Now: UI/UX Designer at SolvEdge Inc. (US healthcare product company), since September 2026
+- Before: UI/UX Designer at JRK Consultancy Services (part of Jilaba Software Services), March 2024 to July 2026; 19 projects
+- Own studio: Salkom Design Studio, since July 2025
 - Email: govarthananselvaganessane@gmail.com
 
 ## Pages
-- [Home](https://govarthanan.salkomdesignstudio.com/): what I do and featured work
-- [About](https://govarthanan.salkomdesignstudio.com/about/): experience, skills and education
-- [Company work](https://govarthanan.salkomdesignstudio.com/company-work/): work for my employers, SolvEdge and JRK Consulting (19 live projects)
-- Own products (listed on Work):
+- [Home](https://govarthanan.salkomdesignstudio.com/): featured work
+- [About](https://govarthanan.salkomdesignstudio.com/about/): how I work, experience, skills and education
+- [Company work](https://govarthanan.salkomdesignstudio.com/company-work/): solvedge.com at SolvEdge, and 19 projects at JRK Consultancy Services
 - [Work](https://govarthanan.salkomdesignstudio.com/work/): client projects and my own products
-- [UNBOND](https://govarthanan.salkomdesignstudio.com/builds/unbond/): Own product · 0 to 1. Android app. Live on Google Play.
-- [Aura Elite Events](https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/): Client project · 0 to 1. Brand and campaign. Client work, Salkom Design Studio.
-- [SDS Motion Forge](https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/): Own product · Open source. Open-source library. Live on npm.
-- [FrameStack PDF](https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/): Own product · Figma plugin. Figma plugin. Live in Figma Community · 7 releases since May 2026.
-- [UXORA](https://govarthanan.salkomdesignstudio.com/builds/uxora/): Own product · In development. Flutter app. In development.
-- [Neethi Law Firm](https://govarthanan.salkomdesignstudio.com/work/neethi-law-firm/): Client project · Website. Website. Client work, Salkom Design Studio.
-
-## Experience
-- Product Designer, SolvEdge Inc. (US healthcare product company), Chennai. Sep 2026 to present.
-- UI/UX Designer, JRK Consulting Services Pvt Ltd, Chennai. Mar 2024 to Jul 2026.
-- Product Designer, Salkom Design Studio (own studio), Puducherry. Jul 2025 to present.
+- [One savings flow for many jewellers](https://govarthanan.salkomdesignstudio.com/work/digigold/): gold savings apps and websites. SRM DigiGold has 5K+ downloads.
+- [UNBOND](https://govarthanan.salkomdesignstudio.com/builds/unbond/): own Android app, on Google Play since 28 October 2026.
+- [SDS Motion Forge](https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/): 617 CSS animations on npm. 2,856 downloads, 20 May to 19 December 2026.
+- [FrameStack PDF](https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/): Figma plugin. 7 releases, 50 users.
+- [Aura Elite Events](https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/): brand and ticket campaign. About 1,200 tickets, client-reported.
+- [UXORA](https://govarthanan.salkomdesignstudio.com/builds/uxora/): in development, not launched.
+- [Neethi Law Firm](https://govarthanan.salkomdesignstudio.com/work/neethi-law-firm/): five-page website, delivered, not launched.
 
 ## Contact
 - Email: govarthananselvaganessane@gmail.com

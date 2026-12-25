@@ -772,6 +772,16 @@ html.has-cursor .lbx,html.has-cursor .lbx *{cursor:none}
 .wk-grid:last-child{margin-bottom:clamp(3rem,6vw,5rem)}
 
 /* hero figures stay on one line; story paragraphs are not split across columns */
-.hero-proof{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-proof b{white-space:nowrap;font-size:clamp(1.5rem,2.1vw,2rem)}
+.hero-proof{grid-template-columns:repeat(2,minmax(0,1fr))}@media (min-width:80rem){.hero-proof{grid-template-columns:1.7fr 1fr 1fr 1fr}.hero-proof b{font-size:1.625rem}}.hero-proof b{white-space:nowrap;font-size:clamp(1.5rem,2.1vw,2rem)}
 .st-c.prose p{break-inside:avoid}
-@media (max-width:47.99rem){.ns-pos .ns-dots{display:none}}
+@media (max-width:47.99rem){.story .st-next .ns-pos .ns-dots{display:none}}
+/* sections that are always shown */
+.story .st-opens>.st-open{border-top:1px solid var(--color-border);padding-block:var(--space-6) var(--space-4)}.story .st-opens>.st-open>h3{margin-bottom:var(--space-4)}
+.story .st-opens .st-depth-body>:first-child{margin-top:0}
+/* never fade the long always-open blocks */
+.story .st-opens{opacity:1!important;transform:none!important}
+/* smaller hero pictures on wide screens */
+@media (min-width:64rem){.hero .hero-img{justify-self:end;margin-inline:0;width:min(100%,32rem,calc(100dvh - var(--hdr) - 12rem))}
+.story .st-hero .st-cover{width:min(100%,60rem);margin-inline:auto}}
+/* SolvEdge pop-up and resource shots */
+.story .st-pop{max-width:24rem;margin-top:var(--space-6)}.story .st-shot{margin-top:var(--space-6)}.story .st-pop figure,.story .st-shot figure{margin:0}.story .st-pop img,.story .st-shot img{display:block;width:100%;height:auto;border-radius:var(--radius-lg)}.story .st-pop figcaption,.story .st-shot figcaption{margin-top:var(--space-2);color:var(--color-muted)}

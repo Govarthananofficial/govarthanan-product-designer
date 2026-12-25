@@ -31,7 +31,7 @@
 .story .st-depth > details > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-lg); }
 .story .st-depth > details > .st-depth-body { padding: 0 var(--space-6) var(--space-6); }
 .story .st-depth .st-depth-body > :first-child { margin-top: 0; }
-.story .st-depth .st-more { margin-top: var(--space-4); }
+.story .st-depth .st-more, .story .st-opens .st-more { margin-top: var(--space-6); }
 .story .st-ch .st-depth .st-h3 { margin-top: var(--space-8); }
 
 /* ---------- Layout: slim chapter bar, two-column chapters, an at-a-glance row ---------- */

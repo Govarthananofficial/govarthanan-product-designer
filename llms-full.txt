@@ -36,7 +36,7 @@ Role: UI/UX Designer in the SolvEdge web team since September 2026.
 Result: mobile load 16.7 s to 2.3 s in outside audits; business-email lead flow approved and live.
 Website speed: scoped to links, usability and performance; page size 3.55 MB to 1.6 MB, overall grade B to A, usability D to C.
 Lead flow: the old form accepted a blank space as an answer. He proposed sending guides by business email, designed the forms and built them with AI tools. No lead numbers are published.
-Other work: home page redesign (UI design and build), a Christmas 2026 pop-up for the CJR-X guide, estimators, calculators, guides, blog pages, graphics and the brand design system.
+Other work: home page redesign (UI design and build), a Christmas 2026 pop-up for the CJR-X guide, estimators, guides, blog pages, graphics and the brand design system.
 
 ## One savings flow for many jewellers
 Page: https://govarthanan.salkomdesignstudio.com/work/digigold/

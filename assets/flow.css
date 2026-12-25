@@ -774,3 +774,4 @@ html.has-cursor .lbx,html.has-cursor .lbx *{cursor:none}
 /* hero figures stay on one line; story paragraphs are not split across columns */
 .hero-proof{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-proof b{white-space:nowrap;font-size:clamp(1.5rem,2.1vw,2rem)}
 .st-c.prose p{break-inside:avoid}
+@media (max-width:47.99rem){.ns-pos .ns-dots{display:none}}

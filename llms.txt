@@ -15,8 +15,6 @@
 - [Company work](https://govarthanan.salkomdesignstudio.com/company-work/): solvedge.com at SolvEdge, and 19 projects at JRK Consultancy Services
 - [Work](https://govarthanan.salkomdesignstudio.com/work/): client projects and my own products
 - [solvedge.com: a faster site and leads the team can use](https://govarthanan.salkomdesignstudio.com/company-work/solvedge/): overview of the SolvEdge work.
-- [Cutting solvedge.com mobile load from 16.7 s to 2.3 s](https://govarthanan.salkomdesignstudio.com/company-work/solvedge-website-speed/): outside audits, 12 November and 24 December 2026.
-- [Turning empty form entries into leads the team can use](https://govarthanan.salkomdesignstudio.com/company-work/solvedge-lead-forms/): business-email lead flow, approved and live.
 - [One savings flow for many jewellers](https://govarthanan.salkomdesignstudio.com/work/digigold/): gold savings apps and websites. SRM DigiGold has 5K+ downloads.
 - [UNBOND](https://govarthanan.salkomdesignstudio.com/builds/unbond/): own Android app, on Google Play since 28 October 2026.
 - [SDS Motion Forge](https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/): 617 CSS animations on npm. 2,856 downloads, 20 May to 19 December 2026.

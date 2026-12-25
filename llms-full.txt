@@ -14,7 +14,7 @@ Site: https://govarthanan.salkomdesignstudio.com/
 ## Experience
 ### UI/UX Designer, SolvEdge Inc.
 September 2026 to present. US healthcare product company.
-- Public work on solvedge.com, with the web team: website speed and usability, business-lead forms, the TEAM, PRO-PM and CJR-X estimators, two calculators, the CJR-X guide, the TEAM readiness checklist, the home page redesign, blog pages, campaign graphics and holiday pop-ups.
+- Public work on solvedge.com, with the web team: website speed and usability, business-lead forms, the TEAM, PRO-PM and CJR-X estimators, the CJR-X guide, the TEAM readiness checklist, the home page redesign, blog pages, campaign graphics and holiday pop-ups.
 - I proposed the business-email lead flow. It was approved, and I designed the forms and built them with AI tools.
 - I created the SolvEdge brand design system and checked the websites against it.
 - The US office releases changes to live.
@@ -34,21 +34,9 @@ Claude Code and ChatGPT wrote most of the logic. I designed, set the rules and d
 Page: https://govarthanan.salkomdesignstudio.com/company-work/solvedge/
 Role: UI/UX Designer in the SolvEdge web team since September 2026.
 Result: mobile load 16.7 s to 2.3 s in outside audits; business-email lead flow approved and live.
+Website speed: scoped to links, usability and performance; page size 3.55 MB to 1.6 MB, overall grade B to A, usability D to C.
+Lead flow: the old form accepted a blank space as an answer. He proposed sending guides by business email, designed the forms and built them with AI tools. No lead numbers are published.
 Other work: home page redesign (UI design and build), a Christmas 2026 pop-up for the CJR-X guide, estimators, calculators, guides, blog pages, graphics and the brand design system.
-
-## Cutting solvedge.com mobile load from 16.7 s to 2.3 s
-Page: https://govarthanan.salkomdesignstudio.com/company-work/solvedge-website-speed/
-Problem: The main content of the home page took 16.7 seconds to appear on a phone.
-Role: UI/UX Designer in the web team. My team lead and delivery manager set the scope. I did the fixes on a staging copy, and the US office released them.
-Result: Mobile load 16.7 s to 2.3 s, page size 3.55 MB to 1.6 MB (55% smaller), overall grade B to A, usability D to C. Outside audits, 12 November and 24 December 2026.
-Not measured: Traffic, leads and conversions.
-
-## Turning empty form entries into leads the team can use
-Page: https://govarthanan.salkomdesignstudio.com/company-work/solvedge-lead-forms/
-Problem: The old form accepted a blank space as an answer, so many entries were empty.
-Role: I spotted the problem, proposed the email flow, designed the forms and built them with Claude Code and ChatGPT. My manager took the proposal to the delivery manager and CEO. The US office released it.
-Result: Approved, built and live. Guides arrive by email and the team gets the lead at the same moment. No lead numbers are published.
-Not measured: Form views, refused emails, completed forms and lead quality.
 
 ## One savings flow for many jewellers
 Page: https://govarthanan.salkomdesignstudio.com/work/digigold/

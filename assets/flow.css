@@ -785,3 +785,8 @@ html.has-cursor .lbx,html.has-cursor .lbx *{cursor:none}
 .story .st-hero .st-cover{width:min(100%,60rem);margin-inline:auto}}
 /* SolvEdge pop-up and resource shots */
 .story .st-pop{max-width:24rem;margin-top:var(--space-6)}.story .st-shot{margin-top:var(--space-6)}.story .st-pop figure,.story .st-shot figure{margin:0}.story .st-pop img,.story .st-shot img{display:block;width:100%;height:auto;border-radius:var(--radius-lg)}.story .st-pop figcaption,.story .st-shot figcaption{margin-top:var(--space-2);color:var(--color-muted)}
+/* hero figures: every label on one line */
+.hero-proof span{white-space:nowrap}
+@media (min-width:80rem){.hero-proof{grid-template-columns:repeat(4,max-content);justify-content:space-between;column-gap:.5rem}.hero-proof b{font-size:1.5rem}.hero-proof span{font-size:.71875rem}}
+@media (max-width:47.99rem){.hero-proof{column-gap:.5rem}.hero-proof span{font-size:.6875rem}}
+.story .flowd+p{margin-top:var(--space-5)}

@@ -789,7 +789,7 @@ html.has-cursor .lbx,html.has-cursor .lbx *{cursor:none}
 /* hero figures: every label on one line */
 .hero-proof span{white-space:nowrap}
 @media (min-width:80rem){.hero-proof{grid-template-columns:repeat(4,max-content);justify-content:space-between;column-gap:.5rem}.hero-proof b{font-size:1.5rem}.hero-proof span{font-size:.71875rem}}
-@media (max-width:47.99rem){.hero-proof{column-gap:.5rem}.hero-proof span{font-size:.6875rem}}
+@media (max-width:47.99rem){.hero-proof{column-gap:.5rem}.hero-proof span{font-size:.6875rem;white-space:normal;line-height:1.35}}
 .story .flowd+p{margin-top:var(--space-5)}
 
 /* Use the full row on wide screens: no empty right half */

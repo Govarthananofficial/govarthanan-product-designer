@@ -93,7 +93,7 @@
     }
 
     /* tool logos scattered at random behind the person; they drift with the mouse and only the light uncovers them */
-    var NAMES = ['figma', 'html', 'photoshop', 'css', 'illustrator', 'gsap', 'lightroom', 'flutter', 'procreate', 'react'];
+    var NAMES = ['figma', 'html', 'photoshop', 'css', 'illustrator', 'gsap', 'flutter'];
     var marks = NAMES.map(function (n) { var im = new Image(); im.src = '/images/' + n + '.png'; return { im: im, x: 0, y: 0, s: .1, d: 1 }; });
     function place() {                                      /* new random spots each load, kept clear of the face and apart from each other */
       var done = [];

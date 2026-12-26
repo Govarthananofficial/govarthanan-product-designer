@@ -6,7 +6,7 @@
   'use strict';
   var d = document, w = window;
   var ENDPOINT = '/.netlify/functions/send-email';
-  var MAIL = 'govarthananselvaganessane@gmail.com';
+  var MAIL = 'govarthanan@salkomdesignstudio.com';
   var lastAns = null, kb = null, host = null, panel, log, fitInput = function () {}, input, sendBtn, introShown = false, busy = false, formShown = false, typedOnce = false, restoring = false, newBtn = null,
     KEY = 'mesk-chat', S = { v: 1, open: false, ev: [], chips: null, offer: false, typed: false, last: null, page: '', seen: {} };
 

@@ -1,56 +1,72 @@
 # Govarthanan Selvaganessane, Product Designer
 
-> Product Designer in Chennai, India. I find the problem, ship the fix and measure it. Healthcare, fintech and my own products, from Figma to live.
+> Product Designer in Chennai with almost 3 years in healthcare and jewellery fintech. I find the problem, decide what to build, and get it shipped. I design in Figma, build the front end with AI tools, and have released 3 products of my own.
 
 ## Key facts
 - Based in: Chennai, India
 - Now: UI/UX Designer at SolvEdge Inc. (US healthcare product company), since September 2026
 - Before: UI/UX Designer at JRK Consultancy Services (part of Jilaba Software Services), March 2024 to July 2026; 19 projects
 - Own studio: Salkom Design Studio, since July 2025
-- Email: govarthananselvaganessane@gmail.com
+- Email: govarthanan@salkomdesignstudio.com
 
 Site: https://govarthanan.salkomdesignstudio.com/
 
 ## Experience
-### UI/UX Designer, SolvEdge Inc.
-September 2026 to present. US healthcare product company.
-- Public work on solvedge.com, with the web team: website speed and usability, business-lead forms, the TEAM, PRO-PM and CJR-X estimators, the CJR-X guide, the TEAM readiness checklist, the home page redesign, blog pages, campaign graphics and holiday pop-ups.
-- I proposed the business-email lead flow. It was approved, and I designed the forms and built them with AI tools.
-- I created the SolvEdge brand design system and checked the websites against it.
-- The US office releases changes to live.
+### UI/UX Designer, SolvEdge
+September 2026 to now. US healthcare product company.
+I work on the public website. Its main content now shows in 2.3 s on a phone, down from 16.7 s. I proposed the business-email lead flow, and it was approved up to CEO level. I also work on the home page redesign, healthcare estimators and the brand design system.
 
-### UI/UX Designer, JRK Consultancy Services (part of Jilaba Software Services)
-March 2024 to July 2026. Trainee, then Junior, then UI/UX Designer.
-- 19 projects: 9 Android apps, 7 websites, 3 desktop applications.
-- Mentored 6+ developers on UI work: HTML, CSS, basic JavaScript and Angular basics.
-- Designed the SRM DigiGold app (5K+ downloads, 4.0 rating) and the GRT, Lalitha and Pothys desktop applications in Figma.
+### JRK Consultancy Services (part of Jilaba Software Services)
+March 2024 to July 2026. Trainee to UI/UX Designer.
+I designed gold savings apps, jewellery websites and desktop tools for shop staff: 19 projects (9 Android apps, 7 websites, 3 desktop applications). SRM DigiGold has 5K+ downloads. Figma first, then Flutter and Angular front ends, with the JRK team on the backend. I walked jewellers through prototypes before build and mentored 6+ developers on UI work.
 
-### Founder and Product Designer, Salkom Design Studio
-July 2025 to present.
+### Salkom Design Studio, my own studio
+Since July 2025. Client work (Aura Elite Events, Neethi Law Firm, VertexEleven Gamehub, PowerHouse) and my own products.
+
+## How I work
+- Find: talk to the people who have the problem and check what happens today.
+- Decide: choose what to build, what to cut and what it costs.
+- Ship: design in Figma, build the front end with AI tools, release.
+- Measure: check what changed, and say plainly what I did not measure.
+
+## What shipped and what did not
+- UNBOND, SDS Motion Forge, FrameStack PDF: live
+- solvedge.com speed, lead forms, estimators: live
+- JRK jewellery apps and sites: as shown on Company work
+- Neethi Law Firm website: delivered, not launched
+- UXORA: in development
 
 ## AI credit
 Claude Code and ChatGPT wrote most of the logic. I designed, set the rules and directed the build. My JavaScript is basic.
 
-## solvedge.com: a faster site and leads the team can use
-Page: https://govarthanan.salkomdesignstudio.com/company-work/solvedge/
-Role: UI/UX Designer in the SolvEdge web team since September 2026.
-Result: mobile load 16.7 s to 2.3 s in outside audits; business-email lead flow approved and live.
-Website speed: scoped to links, usability and performance; page size 3.55 MB to 1.6 MB, overall grade B to A, usability D to C.
-Lead flow: the old form accepted a blank space as an answer. He proposed sending guides by business email, designed the forms and built them with AI tools. No lead numbers are published.
-Other work: home page redesign (UI design and build), a Christmas 2026 pop-up for the CJR-X guide, estimators, guides, blog pages, graphics and the brand design system.
+## Lead forms, solvedge.com
+Page: https://govarthanan.salkomdesignstudio.com/company-work/solvedge/#lead-forms
+Problem: guide forms accepted a blank space, so many leads were empty.
+Role: UI/UX Designer in the SolvEdge web team. I found the cause, proposed the email flow, designed the forms and built them with AI tools.
+Key decision: email each guide to a business address and send the lead to the team at the same moment.
+Result: approved up to CEO level and live.
+Not measured: lead quality, form views, refused emails, completed forms.
+
+## UNBOND (own product)
+Page: https://govarthanan.salkomdesignstudio.com/builds/unbond/
+Problem: I served an employment bond and had no simple way to track it. The app is on Google Play since 28 October 2026.
+42 informal conversations, 23 testers. Price cut from ₹299 to ₹150 after feedback. 12 monthly active devices, 5.0 rating, one purchase.
+Not measured: retention, paywall views.
 
 ## One savings flow for many jewellers
 Page: https://govarthanan.salkomdesignstudio.com/work/digigold/
-Problem: customers paid for gold savings at the shop, and staff wrote each payment in a passbook.
+Problem: gold savings lived in a shop passbook. Customers paid at the counter and staff wrote each payment by hand.
 Role: UI/UX Designer. I designed the screens in Figma and built the front end in Flutter and Angular, using AI for logic. The JRK team built the backend and payments.
 Result: SRM DigiGold 5K+ downloads, 4.0 rating. Saravana Elite 10K+ downloads. Sakthi 5K+ downloads, 4.3 rating (Google Play, December 2026).
 Not measured: active savers, completed payments, drop-off. No formal usability tests with customers.
 
-## UNBOND (own product)
-Page: https://govarthanan.salkomdesignstudio.com/builds/unbond/
-An Android app for people serving an employment bond. On Google Play since 28 October 2026.
-42 informal conversations, 23 testers. Price cut from ₹299 to ₹150 after feedback. 12 monthly active devices, 5.0 rating, one purchase.
-Not measured: retention, paywall views.
+## Website speed, solvedge.com
+Page: https://govarthanan.salkomdesignstudio.com/company-work/solvedge/#website-speed
+Problem: the home page took 16.7 s to show its main content on a phone.
+Role: UI/UX Designer in the SolvEdge web team. I fixed images, links and page structure within a set scope.
+Key decision: fix the biggest cause first. One hero image was about 44% of the page weight.
+Result: 2.3 s in outside audits (12 November and 24 December 2026). Page size 3.55 MB to 1.6 MB.
+Not measured: traffic and conversions.
 
 ## SDS Motion Forge (own product)
 Page: https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/
@@ -79,7 +95,10 @@ Gold rate lock: Saravana Elite. Brand site: Sri Rama Jewellers.
 Tools for jewellery staff and workers: Sunil Jewellers Estimate, GRT Jewellers, Lalitha Jewellery, Pothys Swarna Mahal, My Kareegar.
 
 ## Skills
-User flows, wireframes, prototypes, mobile and web UI, design systems, motion. HTML, CSS, JavaScript (basic), GSAP, Angular, Flutter, React. AI-assisted development (Claude Code, ChatGPT). Figma, Illustrator, Photoshop.
+- Product: Problem discovery, user conversations, prioritisation, pricing decisions, metrics planning
+- Design: User flows, wireframes, prototypes, design systems, accessibility, Figma, Photoshop, Illustrator
+- Build: HTML, CSS, basic JavaScript, Angular, Flutter UI, WordPress front end, GSAP
+- AI-assisted development: Claude Code, ChatGPT
 
 ## Education
 - B.Sc Computer Science, Rajiv Gandhi Arts & Science College, Pondicherry, 2018 to 2021
@@ -87,7 +106,7 @@ User flows, wireframes, prototypes, mobile and web UI, design systems, motion. H
 - Meta Principles of UX/UI Design, Google Foundations of UX
 
 ## Contact
-- Email: govarthananselvaganessane@gmail.com
+- Email: govarthanan@salkomdesignstudio.com
 - LinkedIn: https://www.linkedin.com/in/sgovarthanan/
 - Behance: https://www.behance.net/govarthananuxui
 - GitHub: https://github.com/salkomdesignstudio

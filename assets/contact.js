@@ -7,7 +7,7 @@
   if (typeof HTMLDialogElement !== 'function') return;
 
   var ENDPOINT = '/.netlify/functions/send-email';
-  var MAIL = 'govarthananselvaganessane@gmail.com';
+  var MAIL = 'govarthanan@salkomdesignstudio.com';
   var CALENDLY = 'https://calendly.com/salkomdesignstudio';
   var d = document;
   var TITLE = 'Tell me what you’re making';

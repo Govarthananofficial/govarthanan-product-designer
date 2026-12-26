@@ -735,6 +735,7 @@ html.has-cursor .lbx,html.has-cursor .lbx *{cursor:none}
   .tile-link{padding-bottom:.25rem}
   section.wrap[aria-labelledby]{margin-top:2.75rem}
   section.wrap.about-stats-wrap{margin-top:.5rem}
+  section.hero.wrap[aria-labelledby]{margin-top:0;padding-top:1.5rem}
 }
 
 /* ── phones: touch targets and spacing rhythm (44px targets, groups tighter than gaps between groups) ── */
@@ -923,3 +924,40 @@ html.has-cursor .lbx,html.has-cursor .lbx *{cursor:none}
 }
 
 #jrk .mini-sub{display:block;margin-top:.4rem}
+
+/* Problem cards (home and Work): who it was for, the problem as the title, what I did, status */
+.tiles.tiles--problems > .tile:not(:only-child) .tile-link > :not(.art) { grid-column: 1 / -1; grid-row: auto; text-align: left; }
+.tiles--problems .tile-s { display: block; margin-top: var(--space-4); }
+.tiles--problems .tile-t { margin-top: var(--space-2); font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
+.tiles.tiles--problems .art:has(> img[style*="object-position"]) { position: relative; }
+.tiles.tiles--problems .art > img[style*="object-position"] { position: absolute; inset: 0; width: 100%; height: 100% !important; }
+main ul.tiles.tiles--problems > li { grid-column: auto !important; margin-top: 0; }
+@media (min-width: 48rem) { main ul.tiles.tiles--problems { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.tile-st { display: block; margin-top: var(--space-2); color: var(--color-text); }
+
+/* My products and Client work */
+main [aria-labelledby="products-t"] ul.tiles > li { grid-column: auto !important; margin-top: 0; }
+@media (min-width: 48rem) { main [aria-labelledby="products-t"] ul.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; align-items: start; } }
+@media (min-width: 64rem) { main [aria-labelledby="products-t"] ul.tiles:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+main [aria-labelledby="products-t"] ul.tiles .art { aspect-ratio: 3 / 2; height: auto; }
+main [aria-labelledby="client-t"] ul.tiles > li { grid-column: auto !important; margin-top: 0; }
+@media (min-width: 48rem) { main [aria-labelledby="client-t"] ul.tiles:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+main [aria-labelledby="client-t"] ul.tiles:has(> :only-child) { grid-template-columns: minmax(0, 1fr) !important; }
+
+/* Case study top: five lines */
+.story .st-c .brief { grid-column: 1 / -1; width: 100%; max-width: none; margin: 0; }
+.brief > div { display: grid; gap: .25rem; padding: var(--space-4) 0; border-top: 1px solid var(--hair); }
+.brief > div:first-child { padding-top: 0; border-top: 0; }
+.brief dt { font-weight: 700; color: var(--color-text); }
+.brief dd { margin: 0; max-width: 62ch; }
+@media (min-width: 48rem) { .brief > div { grid-template-columns: 10rem minmax(0, 1fr); column-gap: var(--space-6); } }
+.story .st-depth { grid-template-columns: minmax(0, 1fr); }
+.story .st-hero .jump { margin-bottom: var(--space-5); }
+.story .st-opens + .st-depth { margin-top: var(--space-8); }
+
+/* About: what shipped */
+.ship { width: 100%; border-collapse: collapse; text-align: left; }
+.ship th, .ship td { padding: var(--space-4) var(--space-4) var(--space-4) 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+.ship thead th { padding-top: 0; color: var(--color-text-secondary); font-weight: 600; }
+.ship tbody th { width: 62%; font-weight: 600; }
+.exp-b p { margin: 0; }

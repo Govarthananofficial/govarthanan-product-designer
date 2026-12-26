@@ -1,30 +1,33 @@
 # Govarthanan Selvaganessane, Product Designer
 
-> Product Designer in Chennai, India. I find the problem, ship the fix and measure it. Healthcare, fintech and my own products, from Figma to live.
+> Product Designer in Chennai with almost 3 years in healthcare and jewellery fintech. I find the problem, decide what to build, and get it shipped. I design in Figma, build the front end with AI tools, and have released 3 products of my own.
 
 ## Key facts
 - Based in: Chennai, India
 - Now: UI/UX Designer at SolvEdge Inc. (US healthcare product company), since September 2026
 - Before: UI/UX Designer at JRK Consultancy Services (part of Jilaba Software Services), March 2024 to July 2026; 19 projects
 - Own studio: Salkom Design Studio, since July 2025
-- Email: govarthananselvaganessane@gmail.com
+- Email: govarthanan@salkomdesignstudio.com
 
 ## Pages
-- [Home](https://govarthanan.salkomdesignstudio.com/): featured work
-- [About](https://govarthanan.salkomdesignstudio.com/about/): how I work, experience, skills and education
+- [Home](https://govarthanan.salkomdesignstudio.com/): problems I solved, how I work and what else I built
+- [About](https://govarthanan.salkomdesignstudio.com/about/): how I work, experience, what shipped and what did not, skills and education
 - [Company work](https://govarthanan.salkomdesignstudio.com/company-work/): solvedge.com at SolvEdge, and 19 projects at JRK Consultancy Services
-- [Work](https://govarthanan.salkomdesignstudio.com/work/): client projects and my own products
-- [solvedge.com: a faster site and leads the team can use](https://govarthanan.salkomdesignstudio.com/company-work/solvedge/): overview of the SolvEdge work.
-- [One savings flow for many jewellers](https://govarthanan.salkomdesignstudio.com/work/digigold/): gold savings apps and websites. SRM DigiGold has 5K+ downloads.
-- [UNBOND](https://govarthanan.salkomdesignstudio.com/builds/unbond/): own Android app, on Google Play since 28 October 2026.
-- [SDS Motion Forge](https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/): 617 CSS animations on npm. 2,856 downloads, 20 May to 19 December 2026.
-- [FrameStack PDF](https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/): Figma plugin. 7 releases, 50 users.
-- [Aura Elite Events](https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/): brand and ticket campaign. About 1,200 tickets, client-reported.
-- [UXORA](https://govarthanan.salkomdesignstudio.com/builds/uxora/): in development, not launched.
-- [Neethi Law Firm](https://govarthanan.salkomdesignstudio.com/work/neethi-law-firm/): five-page website, delivered, not launched.
+- [Work](https://govarthanan.salkomdesignstudio.com/work/): every case study in one order
+
+## Case studies, in order
+- [Lead forms, solvedge.com](https://govarthanan.salkomdesignstudio.com/company-work/solvedge/#lead-forms): guide forms accepted a blank space, so many leads were empty. Live; lead quality not measured yet.
+- [UNBOND](https://govarthanan.salkomdesignstudio.com/builds/unbond/): own Android app to track an employment bond. Live on Google Play; 12 monthly active devices, one purchase.
+- [One savings flow for many jewellers](https://govarthanan.salkomdesignstudio.com/work/digigold/): gold savings apps and websites at JRK. SRM DigiGold has 5K+ downloads.
+- [Website speed, solvedge.com](https://govarthanan.salkomdesignstudio.com/company-work/solvedge/#website-speed): main content on a phone from 16.7 s to 2.3 s.
+- [SDS Motion Forge](https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/): my own product, CSS animations on npm, 2,800+ downloads.
+- [FrameStack PDF](https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/): my own product, Figma plugin, 50 users.
+- [Aura Elite Events](https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/): client work, brand and ticket campaign. About 1,200 tickets, client-reported.
+- [Neethi Law Firm](https://govarthanan.salkomdesignstudio.com/work/neethi-law-firm/): client work, five-page website, delivered, not launched.
+- [UXORA](https://govarthanan.salkomdesignstudio.com/builds/uxora/): my own product, in development.
 
 ## Contact
-- Email: govarthananselvaganessane@gmail.com
+- Email: govarthanan@salkomdesignstudio.com
 - LinkedIn: https://www.linkedin.com/in/sgovarthanan/
 - Behance: https://www.behance.net/govarthananuxui
 - GitHub: https://github.com/salkomdesignstudio
@@ -32,4 +35,4 @@
 
 ## Optional
 - [Full text of this site](https://govarthanan.salkomdesignstudio.com/llms-full.txt)
-- [Résumé (PDF)](https://govarthanan.salkomdesignstudio.com/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf)
+- [Resume, PDF](https://govarthanan.salkomdesignstudio.com/Govarthanan-Selvaganessane-Product-Designer-Resume.pdf)

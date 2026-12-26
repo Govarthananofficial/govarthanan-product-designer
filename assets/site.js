@@ -348,3 +348,11 @@
   window.addEventListener('scroll', function () { if (!tick) { tick = true; window.requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update); update();
 })();
+
+/* Footer: keep the copyright year current (the HTML holds the fallback) */
+(function () {
+  document.querySelectorAll('.foot p').forEach(function (p) {
+    var n = p.firstChild;
+    if (n && n.nodeType === 3 && /^\s*© \d{4}/.test(n.data)) n.data = n.data.replace(/\d{4}/, String(Math.max(2026, new Date().getFullYear())));
+  });
+})();

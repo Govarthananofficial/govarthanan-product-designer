@@ -127,15 +127,8 @@
 }
 @media (pointer: coarse) { .mesk-link { min-height: 2.75rem; } .mesk-sugg--row .mesk-sq { min-height: 2.75rem; } .mesk-x { width: 2.75rem; height: 2.75rem; } }
 
-/* Netlify's "Powered by" badge sits in the bottom right corner (64px tall, free plan). The character and its panel rise above it. */
-html:has(#nl-badge-frame) .mesk { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.25rem); }
-html:has(#nl-badge-frame) .mesk-panel { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.875rem + 5.75rem); max-height: min(36rem, calc(100dvh - 12.5rem)); }
-@media (max-width: 40rem) {
-  html:has(#nl-badge-frame) .mesk { bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 3.25rem); }
-  html:has(#nl-badge-frame) .mesk-panel { bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 3.875rem + 5rem); max-height: calc(100dvh - 7.5rem - 3.875rem); }
-  html:has(.consent):has(#nl-badge-frame) .mesk { bottom: calc(13.5rem + env(safe-area-inset-bottom)); }
-  html:has(.consent):has(#nl-badge-frame) .mesk-panel { bottom: calc(13.5rem + env(safe-area-inset-bottom) + 5rem); max-height: calc(100dvh - 19.5rem - env(safe-area-inset-bottom)); }
-}
+/* Netlify adds a "Powered by" frame in the bottom right corner. It loads empty here, so taps must pass through it to the character. */
+#nl-badge-frame { pointer-events: none !important; }
 
 /* out of the way of the contact popup, the full-screen menu and print */
 html.cm-open .mesk, html.cm-open .mesk-panel { visibility: hidden; }

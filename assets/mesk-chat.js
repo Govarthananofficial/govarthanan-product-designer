@@ -7,7 +7,7 @@
   var d = document, w = window;
   var ENDPOINT = '/.netlify/functions/send-email';
   var MAIL = 'govarthanan@salkomdesignstudio.com';
-  var lastAns = null, kb = null, host = null, panel, log, fitInput = function () {}, input, sendBtn, introShown = false, busy = false, formShown = false, typedOnce = false, restoring = false, newBtn = null,
+  var offI = -1, lastAns = null, kb = null, host = null, panel, log, fitInput = function () {}, input, sendBtn, introShown = false, busy = false, formShown = false, typedOnce = false, restoring = false, newBtn = null,
     KEY = 'mesk-chat', S = { v: 1, open: false, ev: [], chips: null, offer: false, typed: false, last: null, page: '', seen: {} };
 
   /* ── small helpers ── */
@@ -122,7 +122,7 @@
   function smalltalk(n, tk, asked) {
     var w = tk.length, t = n.trim();
     function r(a) { return { a: pick(a) }; }
-    if (/^(hi+|hello+|hey+|hii+|heyy+|hola|namaste|vanakkam|yo|sup|howdy|hai|hlo|helo)( there| mesk| buddy| friend| bro)?$/.test(t)) return r(['Heyy! I’m MESK, so glad you stopped by. What would you like to know about Gova?', 'Hi there! Welcome. Ask me anything about Gova’s work.', 'Hello! Nice to meet you. How can I help?']);
+    if (/^(hi+|hello+|hey+|hii+|heyy+|hola|namaste|vanakkam|yo|sup|howdy|hai|hlo|helo)( there| mesk| buddy| friend| bro)?$/.test(t)) return r(['Hi! I’m MESK. What would you like to know about Gova?', 'Hi there! Ask me about Gova’s work, or tap a question below.', 'Hello! Are you looking for his work, his experience or his contact details?']);
     if (/^good (morning|afternoon|evening)( mesk| there)?$/.test(t)) return r(['Good ' + t.split(' ')[1] + '! Hope your day’s going great. What can I help you find?', 'Good ' + t.split(' ')[1] + ' to you too! What would you like to know about Gova?']);
     if (/^(good night|gn|night)( mesk)?$/.test(t)) return r(['Good night! Sleep well. Come say hi again soon.']);
     if (/^(what s up|whats up|wassup|wazzup|what is up)( mesk)?$/.test(t)) return r(['Just hanging out here, waiting for someone curious. What’s up with you?', 'Not much, just keeping Gova’s portfolio company! What would you like to know?']);
@@ -138,7 +138,7 @@
     if (/\b(i love you|love you|i like you|you are (cute|funny|sweet|nice|awesome|amazing|smart|great|good|cool)|you re (cute|funny|sweet|nice|awesome|amazing|smart|great|good|cool))\b/.test(n) && w < 8) return r(['Aww, thank you! You just made my day. What can I help you with?', 'Stop, I’m blushing in pixels! What would you like to know?']);
     if (/\b(love|like|liked|loved|amazing|awesome|beautiful|nice|great|good|cool|impressive|stunning|wonderful|fantastic)\b/.test(n) && /\b(site|website|portfolio|design|work|page)\b/.test(n) && w < 10 && !asked) return r(['Thank you, that’s so kind! If you leave Gova a message, he’ll get to hear it too.']);
     if (/\b(thank you|thanks|thankyou|thx|ty|tysm|thanx|appreciate it|many thanks)\b/.test(n) && w < 8) return r(['You’re welcome! Anything else you’d like to know?', 'Anytime! Let me know if there’s more.', 'Happy to help! Ask away if you have more questions.']);
-    if (/^(ok|okay|okk|k|kk|fine|alright|sure|cool|nice|great|awesome|good|wow|oh|ohh|ah|hmm+|hm+|i see|got it|understood|perfect|super|superb|yes|yeah|yep|yup|no|nope|nah)( thanks| then)?$/.test(t)) return r(['Got it! Is there anything else you’d like to know about Gova?', 'Cool! I’m here if you need anything else.', 'Alright! Just say the word if you have more questions.']);
+    if (/^(ok|okay|okk|k|kk|fine|alright|sure|cool|nice|great|awesome|good|wow|oh|ohh|ah|hmm+|hm+|i see|got it|understood|perfect|super|superb|yes|yeah|yep|yup|no|nope|nah)( thanks| then)?$/.test(t)) return r(['Okay. Anything else you’d like to know about Gova?', 'Okay. I’m here if you need anything else.', 'Okay. Ask me if you have more questions.']);
     if (/\b(sorry|my bad|oops|apologies|pardon)\b/.test(n) && w < 6) return r(['No worries at all! What would you like to know?']);
     if (/^(please|pls|plz)( help)?$/.test(t)) return r(['Of course! ' + WHAT]);
     if (/\b(bye|goodbye|good bye|see you|see ya|cya|take care|talk later|ttyl|later|gotta go)\b/.test(n) && w < 7) return r(['Bye for now! Come back any time.', 'See you soon! Thanks for stopping by.', 'Take care! I’ll be right here if you need me.']);
@@ -181,10 +181,14 @@
       var m = n.match(/ (?:in|with|on|using|for) ([a-z0-9 ]{2,28}) $/);
       if (m && !STOPOBJ.test(m[1])) {
         var obj = m[1].trim().replace(STOP, ' ').replace(/\s+/g, ' ').trim();
-        if (obj) return { a: 'Sorry about that. I looked, but I couldn’t find “' + obj + '” anywhere on Gova’s portfolio, and I’d rather not guess. His work covers ' + kb.coverage + ' You can leave him a message and ask directly.', form: true, c: kb.chips };
+        if (obj) return { a: 'I couldn’t find “' + obj + '” on Gova’s portfolio, and I won’t guess. His work covers ' + kb.coverage + ' You can leave him a message and ask directly.', form: true, c: kb.chips };
       }
     }
-    return { a: kb.fallback, form: true, c: kb.chips };
+    /* a question about Gova that the notes do not cover: say so, and offer to pass it on */
+    if (/ (he|his|him|hes|gova|govarthanan|govarthanans|govas) /.test(n)) return { a: kb.fallback, form: true, c: kb.chips };
+    /* anything else (weather, homework, news): a friendly no, and back to the portfolio */
+    offI = (offI + 1) % kb.offtopic.length;
+    return { a: kb.offtopic[offI], c: kb.chips };
   }
 
   /* the face that fits what was said: thanks is love, a joke is a wink, a compliment is star eyes, a question it cannot answer is a shrug */

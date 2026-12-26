@@ -338,7 +338,7 @@
       if (max > 900 && y >= max - 6 && !sleeping && !openChat && !dr.on && Date.now() - lastAntic > 4000) { lastAntic = Date.now(); setState('happy', 1500); move('done'); burst('spark'); }
     }, 260);
   }
-  /* a one-time hint that tells people they can pick it up */
+  /* a one-time hint that tells people they can ask it questions */
   var hintEl = null, hintTimer = 0;
   function hideHint(remember) {
     clearTimeout(hintTimer);
@@ -348,7 +348,7 @@
   function showHint() {
     try { if (w.sessionStorage.getItem('mesk-hint')) return; } catch (e) {}
     if (reduce || openChat || sleeping || dr.on || !el) return;
-    hintEl = d.createElement('span'); hintEl.className = 'mesk-hint'; hintEl.setAttribute('aria-hidden', 'true'); hintEl.textContent = 'Pick me up, then let go';
+    hintEl = d.createElement('span'); hintEl.className = 'mesk-hint'; hintEl.setAttribute('aria-hidden', 'true'); hintEl.textContent = 'Hi! Ask me';
     el.appendChild(hintEl); void hintEl.offsetWidth; hintEl.classList.add('is-on');
     setState('wink', 900); move('hover');
     hintTimer = setTimeout(function () { hideHint(true); }, 7000);

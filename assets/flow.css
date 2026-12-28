@@ -1024,3 +1024,5 @@ main p a[href^="mailto:"] { overflow-wrap: anywhere; }
 @media (min-width: 48rem) { .jw-g { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-10); } }
 .story .st-c > .lead + p + .ann { margin-top: var(--space-6); }
 .story .st-c .ann-p img { max-height: none; }
+.story .st-c > ol.stp + .st-tbl-w { margin-top: var(--space-8); }
+.story .st-c > p + ol.stp { margin-top: var(--space-6); }

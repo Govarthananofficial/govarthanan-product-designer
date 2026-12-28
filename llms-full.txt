@@ -51,6 +51,9 @@ Not measured: lead quality, form views, refused emails, completed forms.
 Page: https://govarthanan.salkomdesignstudio.com/builds/unbond/
 Problem: I served an employment bond and had no simple way to track it. The app is on Google Play since 28 October 2026.
 42 informal conversations, 23 testers. Price cut from ₹299 to ₹150 after feedback. 12 monthly active devices, 5.0 rating, one purchase.
+Business objective: find out if people will pay once, when they are leaving.
+Prioritisation: what answers “how long is left?” is first and free; what solves leaving is paid once; if something simpler is enough, it is left out.
+Roadmap: analytics by 31 January 2027, then check targets on 31 March 2027 (day-30 retention 10%, 5% of paywall viewers buy, 40% of active users open Days Off more than once a month). Targets, not results.
 Not measured: retention, paywall views.
 
 ## One savings flow for many jewellers

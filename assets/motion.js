@@ -266,8 +266,8 @@
     var tws = [], vel = 0, ts = 1, hold = [], holdTo = [];
     all.forEach(function (m, i) {
       m.style.animation = 'none';
-      var rev = m.getAttribute('data-dir') === 'right';
-      var tw = rev ? gsap.fromTo(m, { xPercent: -50 }, { xPercent: 0, duration: 40, ease: 'none', repeat: -1 }) : gsap.to(m, { xPercent: -50, duration: 45, ease: 'none', repeat: -1 });
+      var rev = m.getAttribute('data-dir') === 'right', secs = +m.getAttribute('data-secs') || 0;
+      var tw = rev ? gsap.fromTo(m, { xPercent: -50 }, { xPercent: 0, duration: secs || 40, ease: 'none', repeat: -1 }) : gsap.to(m, { xPercent: -50, duration: secs || 45, ease: 'none', repeat: -1 });
       tws.push(tw);
       ST.create({ trigger: m.parentNode, start: 'top bottom', end: 'bottom top', onToggle: function (s) { tw.paused(!s.isActive); } });
       /* hover or keyboard focus slows the strip; dragging scrubs it, and a drag never counts as a click */

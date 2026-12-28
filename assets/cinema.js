@@ -156,7 +156,7 @@
 
   /* ── 4. project cards play their video on hover (pointer devices only) ── */
   (function () {
-    var map = { '/builds/unbond/': '/videos/unbond-product-video.mp4', '/builds/sds-motion-forge/': '/videos/sds-motion-forge-demo.mp4' };
+    var map = { '/builds/sds-motion-forge/': '/videos/sds-motion-forge-demo.mp4' };
     if (w.matchMedia && w.matchMedia('(hover: none)').matches) return;
     [].forEach.call(d.querySelectorAll('.tile-link'), function (a) {
       var src = map[a.getAttribute('href')], art = a.querySelector('.art'), v = null; if (!src || !art) return;

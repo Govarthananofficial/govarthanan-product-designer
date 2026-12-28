@@ -117,6 +117,12 @@
   to = "/404.html"
   status = 404
   force = true
+# The first UNBOND video shows personal dates. It stays in the repo and is not served until a new one is ready.
+[[redirects]]
+  from = "/videos/unbond-product-video.mp4"
+  to = "/404.html"
+  status = 404
+  force = true
 # Security basics on every page
 [[headers]]
   for = "/*"

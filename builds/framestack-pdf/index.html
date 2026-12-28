@@ -47,13 +47,13 @@
   <script src="/assets/vendor/SplitText-3.15.0.min.js" defer></script>
   <script src="/assets/vendor/lenis-1.1.13.min.js" defer></script>
   <script src="/assets/site.js?v=20261242" defer></script>
-  <script src="/assets/motion.js?v=171322" defer></script>
+  <script src="/assets/motion.js?v=171323" defer></script>
   <script src="/assets/analytics.js?v=202612201" defer></script>
-  <script src="/assets/cinema.js?v=20" defer></script>
+  <script src="/assets/cinema.js?v=21" defer></script>
   <script src="/assets/lightbox.js?v=3" defer></script>
   <script src="/assets/contact.js?v=20261226" defer></script>
   <script src="/assets/glitch.js?v=00596fb6" defer></script>
-  <script src="/assets/mesk.js?v=20261238" defer></script>
+  <script src="/assets/mesk.js?v=20261251" defer></script>
   <script src="/assets/shape3d.js?v=71c65d46" defer></script>
   <script type="application/ld+json">
   {
@@ -147,7 +147,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/assets/flow.css?v=20261243">
+  <link rel="stylesheet" href="/assets/flow.css?v=20261251">
 </head><body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
@@ -174,7 +174,7 @@
       </header>
       <div class="wrap st-wrap">
         <div class="st-body">
-          <section class="st-ch" id="c-short" aria-labelledby="c-short-t"><h2 id="c-short-t" class="st-h2">In short</h2><div class="st-c prose cs-c"><dl class="brief"><div><dt>Problem</dt><dd>Exporting many Figma frames meant the same choices every time, and the text could become a picture.</dd></div><div><dt>My role</dt><dd>I designed the plugin, developed its interface and published it. AI wrote the logic.</dd></div><div><dt>Key decision</dt><dd>The plugin reads the shape of the frames and chooses the page size and file size first. The manual controls stay one click away.</dd></div><div><dt>Result</dt><dd>Live in Figma Community. 50 users and 7 releases since May 2026, with no marketing.</dd></div><div><dt>Not measured</dt><dd>Exports per user, how many people export a second time, how often they override the plugin, and whether resumes pass job portals.</dd></div></dl></div></section>
+          <section class="st-ch" id="c-short" aria-labelledby="c-short-t"><h2 id="c-short-t" class="st-h2">In short</h2><div class="st-c prose cs-c"><dl class="brief"><div><dt>Problem</dt><dd>Exporting many Figma frames meant the same choices every time, and the text could become a picture.</dd></div><div><dt>My decision</dt><dd>The plugin reads the shape of the frames and chooses the page size and file size first. The manual controls stay one click away.</dd></div><div><dt>What shipped</dt><dd>A plugin in Figma Community, with 7 releases since May 2026. I designed it and developed its interface. AI wrote the logic.</dd></div><div><dt>Result</dt><dd>50 users, with no marketing.<span class="brief-n"><b>Not measured:</b> exports per user, how many people export a second time, how often they override the plugin, and whether resumes pass job portals.</span></dd></div></dl></div></section>
           <section class="st-ch" id="c1" aria-labelledby="c1-t"><h2 id="c1-t" class="st-h2">The problem</h2><div class="st-c prose cs-c"><p class="lead">A PDF can look right and still be wrong. If it cannot be searched or copied, it is the wrong PDF for a resume.</p><p>That was the worry behind every export: whether the words were still words or only a picture of them. Beside it sat a set of small decisions that came with every export of many frames: page size, compression, padding, order. Each is small. Together, on every export, they are a tax. I set out to remove both.</p></div></section>
           <section class="st-ch" id="c1u" aria-labelledby="c1u-t"><h2 id="c1u-t" class="st-h2">Users</h2><div class="st-c prose cs-c"><p class="lead">Anyone who exports frames from Figma.</p><p>Figma’s own PDF export gives one PDF per frame. FrameStack puts every frame in one PDF. For a résumé the text stays selectable and searchable. The plugin has 50 users on Figma Community as of 19 December 2026.</p></div></section>
           <section class="st-ch" id="c1a" aria-labelledby="c1a-t"><h2 id="c1a-t" class="st-h2">The insight</h2><div class="st-c prose cs-c"><p class="lead">The answer to “how should this export?” is usually already in the frames.</p><p>The first versions made you choose a preset: Client Deck, Email Ready, Presentation or Full Quality. Naming the outcome was better than naming the settings, but it was still a question at the start of every export. A page shaped like A4 is most likely a resume or a document someone will read, so the plugin can read the shape and get on with it.</p></div></section>

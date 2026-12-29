@@ -1026,3 +1026,19 @@ main p a[href^="mailto:"] { overflow-wrap: anywhere; }
 .story .st-c .ann-p img { max-height: none; }
 .story .st-c > ol.stp + .st-tbl-w { margin-top: var(--space-8); }
 .story .st-c > p + ol.stp { margin-top: var(--space-6); }
+
+/* Why I built it, and how it works */
+.story .st-c > .why { grid-column: 1 / -1; width: 100%; max-width: none; display: grid; gap: var(--space-6); margin-block: 0 var(--space-6); }
+.story .st-c > .lead ~ .why { margin-top: var(--space-6); }
+.story .st-c .why .st-h3 { margin: 0 0 var(--space-2); }
+.story .st-c .why p { margin: 0; max-width: 60ch; }
+@media (min-width: 64rem) { .story .st-c > .why { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-10); } }
+
+/* Tools I use */
+.tools { list-style: none; margin: 0; padding: 0; display: grid; min-width: 0; }
+.tools li { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--hair); }
+.tools img { flex: none; width: 3rem; height: 3rem; padding: .7rem; box-sizing: border-box; object-fit: contain; border-radius: .875rem; background: #fff; border: 1px solid var(--color-border); filter: grayscale(1); }
+.tools li > span { display: grid; gap: .1rem; min-width: 0; }
+.tools b { font-weight: 600; color: var(--color-text); }
+.tools b + span { color: var(--color-text-secondary); }
+@media (min-width: 48rem) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); } }

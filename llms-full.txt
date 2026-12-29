@@ -1,6 +1,6 @@
 # Govarthanan Selvaganessane, Product Designer
 
-> Product Designer in Chennai with almost 3 years in healthcare and jewellery fintech. I find the problem, decide what to build, and get it shipped. I design in Figma, build the front end with AI tools, and have released 3 products of my own.
+> Product Designer in Chennai. I find the problem, decide what to build, and get it shipped. I design products at SolvEdge, a US healthcare company. Before that, I spent over two years helping jewellers move gold savings from passbooks to phones. After hours, I build my own tools.
 
 ## Key facts
 - Based in: Chennai, India
@@ -14,7 +14,7 @@ Site: https://govarthanan.salkomdesignstudio.com/
 ## Experience
 ### UI/UX Designer, SolvEdge
 September 2026 to now. US healthcare product company.
-I work on the public website. Its main content now shows in 2.3 s on a phone, down from 16.7 s. I proposed the business-email lead flow, and it was approved up to CEO level. I also work on the home page redesign, healthcare estimators and the brand design system.
+I work on the public website. Its main content now shows in 2.3 s on a phone, down from 16.7 s. I proposed the business-email lead flow, and it was approved at CEO level. I also work on the home page redesign, healthcare estimators and the brand design system.
 
 ### JRK Consultancy Services (part of Jilaba Software Services)
 March 2024 to July 2026. Trainee to UI/UX Designer.
@@ -41,14 +41,18 @@ Claude Code and ChatGPT wrote most of the logic. I designed, set the rules and d
 
 ## Lead forms, solvedge.com
 Page: https://govarthanan.salkomdesignstudio.com/company-work/solvedge/#lead-forms
+Why I worked on it: Many leads arrived blank, so the team had no one to call. My own contact form already sent two emails at once. I asked why our guides didn’t.
+How it works: You enter your name and work email. The form checks both. The guide arrives in your inbox, and sales gets the lead at the same moment.
 Problem: guide forms accepted a blank space, so many leads were empty.
 Role: UI/UX Designer in the SolvEdge web team. I found the cause, proposed the email flow, designed the forms and built them with AI tools.
-Key decision: email each guide to a business address and send the lead to the team at the same moment.
-Result: approved up to CEO level and live.
+Key decision: send the guide to a business email, and the lead to sales at the same moment.
+Result: approved at CEO level and live.
 Not measured: lead quality, form views, refused emails, completed forms.
 
 ## UNBOND (own product)
 Page: https://govarthanan.salkomdesignstudio.com/builds/unbond/
+Why I built it: I signed a bond at my first company and had no simple way to see how long was left. The people around me had the same problem.
+How it works: Sign in with Google and set up your bond. The home screen counts the days left, for free. When you are ready to leave, ₹150 once opens the document checklist, resignation mail, hike calculator and early exit.
 Problem: I served an employment bond and had no simple way to track it. The app is on Google Play since 28 October 2026.
 42 informal conversations, 23 testers. Price cut from ₹299 to ₹150 after feedback. 12 monthly active devices, 5.0 rating, one purchase.
 Business objective: find out if people will pay once, when they are leaving.
@@ -58,6 +62,8 @@ Not measured: retention, paywall views.
 
 ## One savings flow for many jewellers
 Page: https://govarthanan.salkomdesignstudio.com/work/digigold/
+Why I worked on it: Customers went to the shop to pay, and staff wrote each payment by hand. JRK moved that to apps and websites for jewellers, and I designed the screens.
+How it works: Choose a plan, join, and pay from your phone. The plan card replaces the passbook: depending on the plan, it shows the weight saved, the instalments paid and the maturity date.
 Problem: gold savings lived in a shop passbook. Customers paid at the counter and staff wrote each payment by hand.
 Role: UI/UX Designer. I designed the screens in Figma and built the front end in Flutter and Angular, using AI for logic. The JRK team built the backend and payments.
 Result: SRM DigiGold 5K+ downloads, 4.0 rating. Saravana Elite 10K+ downloads. Sakthi 5K+ downloads, 4.3 rating (Google Play, December 2026).
@@ -65,6 +71,8 @@ Not measured: active savers, completed payments, drop-off. No formal usability t
 
 ## Website speed, solvedge.com
 Page: https://govarthanan.salkomdesignstudio.com/company-work/solvedge/#website-speed
+Why I worked on it: An outside audit on 12 November 2026 showed the home page took 16.7 s to show its main content on a phone.
+How I fixed it: I replaced a 1.56 MB image with a 155 KB one. Then I fixed images, links and page structure on a staging copy, and the US office released it.
 Problem: the home page took 16.7 s to show its main content on a phone.
 Role: UI/UX Designer in the SolvEdge web team. I fixed images, links and page structure within a set scope.
 Key decision: fix the biggest cause first. One hero image was about 44% of the page weight.
@@ -73,22 +81,32 @@ Not measured: traffic and conversions.
 
 ## SDS Motion Forge (own product)
 Page: https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/
+Why I built it: I kept copying the same small animations from project to project. When I fixed one copy, the others stayed broken.
+How it works: Add the library, then put one class name on an element. Put sds-aurora-text on a heading and the heading animates. It turns off for visitors who ask for less movement.
 617 CSS animations in the published npm version, one class name each. 2,856 downloads from 20 May to 19 December 2026. Downloads are not users.
 
 ## FrameStack PDF (own product)
 Page: https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/
+Why I built it: Figma’s own export gives one PDF per frame. I wanted one PDF for all of them, with words that are still words.
+How it works: Select your frames and run the plugin. It reads their shape, picks the page size and file size, and makes one PDF. An invisible text layer keeps the words selectable.
 A Figma plugin that exports many frames as one PDF with selectable text. 7 releases, 50 users.
 
 ## Aura Elite Events (client project)
 Page: https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/
+Why I worked on it: The client had a venue, an event name and 30 days, but no brand, audience or website.
+How it worked: First, posters and reels showed the place and the artists. Then came countdown posters and Meta ads. Then WhatsApp, Instagram stories and a sales reel asked people to buy. The client sold the tickets by phone and on BookMyShow.
 Brand, a hired team of four, a 30-day brief and a 20-day ticket campaign. About 1,200 tickets sold, client-reported.
 
 ## Neethi Law Firm (client project)
 Page: https://govarthanan.salkomdesignstudio.com/work/neethi-law-firm/
+Why I built it: The firm cannot advertise, so it needed a website that helps a stranger decide whether to call, without selling.
+How it works: A visitor filters the twelve practice areas, opens one, and asks for a consultation. The form opens with that area already chosen. It is not connected to an inbox yet, because the site is not launched.
 Five pages, twelve practice areas. Delivered, not launched.
 
 ## UXORA (own product)
 Page: https://govarthanan.salkomdesignstudio.com/builds/uxora/
+Why I’m building it: Practice is easy to find. Seeing how your thinking reads from outside is not.
+How it works: You get one scenario a day. You pick an option and write why. AI scores your reasoning from 0 to 100 on each skill, and gives you one strength and one thing to sharpen.
 A UX practice app. In development, not launched.
 
 ## Gold savings and jewellery projects at JRK

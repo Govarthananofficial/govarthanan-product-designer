@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SDS Motion Forge: 617 CSS animations on npm | Case study</title>
-  <meta name="description" content="SDS Motion Forge: 617 CSS animations you add with one class name, plus a build that fails if a release changes anything already published. On npm.">
+  <meta name="description" content="617 CSS animations. One class name each. Open source on npm, with a build that fails if a release changes what is already published.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="Govarthanan Selvaganessane">
   <meta name="theme-color" content="#fafafa">
@@ -24,7 +24,7 @@
   <meta property="og:site_name" content="Govarthanan Selvaganessane">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="SDS Motion Forge: 617 CSS animations on npm | Case study">
-  <meta property="og:description" content="SDS Motion Forge: 617 CSS animations you add with one class name, plus a build that fails if a release changes anything already published. On npm.">
+  <meta property="og:description" content="617 CSS animations. One class name each. Open source on npm, with a build that fails if a release changes what is already published.">
   <meta property="og:url" content="https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/">
   <meta property="og:image" content="https://govarthanan.salkomdesignstudio.com/images/og/sds-motion-forge-devices.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -33,7 +33,7 @@
   <meta property="og:image:alt" content="SDS Motion Forge, Own product · Open source. Case study by Govarthanan Selvaganessane, Product Designer in Chennai.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SDS Motion Forge: 617 CSS animations on npm | Case study">
-  <meta name="twitter:description" content="SDS Motion Forge: 617 CSS animations you add with one class name, plus a build that fails if a release changes anything already published. On npm.">
+  <meta name="twitter:description" content="617 CSS animations. One class name each. Open source on npm, with a build that fails if a release changes what is already published.">
   <meta name="twitter:image" content="https://govarthanan.salkomdesignstudio.com/images/og/sds-motion-forge-devices.jpg">
   <meta name="twitter:image:alt" content="SDS Motion Forge, Own product · Open source. Case study by Govarthanan Selvaganessane, Product Designer in Chennai.">
   <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -53,7 +53,7 @@
   <script src="/assets/lightbox.js?v=3" defer></script>
   <script src="/assets/contact.js?v=20261226" defer></script>
   <script src="/assets/glitch.js?v=00596fb6" defer></script>
-  <script src="/assets/mesk.js?v=20261253" defer></script>
+  <script src="/assets/mesk.js?v=20261260" defer></script>
   <script src="/assets/shape3d.js?v=71c65d46" defer></script>
   <script type="application/ld+json">
   {
@@ -147,7 +147,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/assets/flow.css?v=20261253">
+  <link rel="stylesheet" href="/assets/flow.css?v=20261261">
 </head><body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
@@ -162,7 +162,7 @@
         <p class="crumbs"><a href="/work/#products-t">Work</a> / SDS Motion Forge</p>
         <p class="kind-l">Own product · Open source</p>
         <h1 class="st-title st-title--long">SDS Motion Forge: 617 CSS animations, live on npm</h1>
-        <p class="st-hook">One class name per animation, and a build that fails any release that changes what is already published. <mark class="num">617</mark> animations, <mark class="num">2,856</mark> downloads.</p>
+        <p class="st-hook"><mark class="num">617</mark> CSS animations. One class name each. For people who build websites and don’t want to write the same fade-in again. <mark class="num">2,800+</mark> npm downloads.</p>
         <dl class="st-meta">
           <div><dt>Role</dt><dd>I designed and developed it, solo, as open source</dd></div>
           <div><dt>Type</dt><dd>Open-source library</dd></div>
@@ -174,10 +174,10 @@
       </header>
       <div class="wrap st-wrap">
         <div class="st-body">
-          <section class="st-ch" id="c-short" aria-labelledby="c-short-t"><h2 id="c-short-t" class="st-h2">In short</h2><div class="st-c prose cs-c"><dl class="brief"><div><dt>Problem</dt><dd>Every new project wanted the same small animations written again, and a fix in one copy never reached the others.</dd></div><div><dt>My decision</dt><dd>One class name per effect, and a build that fails any release that changes what is already published.</dd></div><div><dt>What shipped</dt><dd>617 CSS animations, live on npm. I designed the library and wrote its spec, solo. AI wrote the logic.</dd></div><div><dt>Result</dt><dd>2,856 downloads from 20 May to 19 December 2026, with no paid marketing.<span class="brief-n"><b>Not measured:</b> how many people use it, whether anyone stays on it, and how many downloads are build servers or bots.</span></dd></div></dl></div></section>
-          <section class="st-ch" id="c1" aria-labelledby="c1-t"><h2 id="c1-t" class="st-h2">The problem</h2><div class="st-c prose cs-c"><p class="lead">Fade-ins, reveals and loops each take minutes to write. Every new project wants them again.</p><p>I decided to write each one once, give it a name I could type, and set rules about what an animation is allowed to do. A library without rules turns into a pile, and a pile breaks other people’s pages when it changes.</p></div></section>
+          <section class="st-ch" id="c-short" aria-labelledby="c-short-t"><h2 id="c-short-t" class="st-h2">In short</h2><div class="st-c prose cs-c"><div class="why"><div><h3 class="st-h3">Why I built it</h3><p>I kept copying the same small animations from project to project. When I fixed one copy, the others stayed broken.</p></div><div><h3 class="st-h3">How it works</h3><p>Add the library, then put one class name on an element. Put <code>sds-aurora-text</code> on a heading and the heading animates. It turns off for visitors who ask for less movement.</p></div></div><dl class="brief"><div><dt>Problem</dt><dd>I kept writing the same small animations for every new project, and a fix in one copy never reached the others.</dd></div><div><dt>My decision</dt><dd>One class name per effect, and a build that fails any release that changes what is already published.</dd></div><div><dt>What shipped</dt><dd>617 CSS animations, live on npm. I designed the library and wrote its spec, solo. AI wrote the logic.</dd></div><div><dt>Result</dt><dd>2,856 downloads from 20 May to 19 December 2026, with no paid marketing.<span class="brief-n"><b>Not measured:</b> how many people use it, whether anyone stays on it, and how many downloads are build servers or bots.</span></dd></div></dl></div></section>
+          <section class="st-ch" id="c1" aria-labelledby="c1-t"><h2 id="c1-t" class="st-h2">The problem</h2><div class="st-c prose cs-c"><p class="lead">Fade-ins, reveals and loops each take minutes to write. Every new project wants them again.</p><p>So I wrote each one once, gave it a name I could type, and set rules for what an animation may do. Without rules, a library turns into a pile, and a pile breaks other people’s pages when it changes.</p></div></section>
           <section class="st-ch" id="c1u" aria-labelledby="c1u-t"><h2 id="c1u-t" class="st-h2">Users</h2><div class="st-c prose cs-c"><p class="lead">Mostly me and a few developers.</p><p>The 2,856 npm downloads since 20 May 2026 include build servers and bots, so they are not a count of people.</p></div></section>
-          <section class="st-ch" id="c1a" aria-labelledby="c1a-t"><h2 id="c1a-t" class="st-h2">The insight</h2><div class="st-c prose cs-c"><p class="lead">The problem was not writing animations. It was updating them safely.</p><p>Every project of mine kept asking for the same small animations, and updating a copy in one project never reached the others. A library without rules turns into a pile, and a pile breaks other people’s pages when it changes. So the product is the rule that makes updates safe, with the animations on top.</p></div></section>
+          <section class="st-ch" id="c1a" aria-labelledby="c1a-t"><h2 id="c1a-t" class="st-h2">The insight</h2><div class="st-c prose cs-c"><p class="lead">The problem was not writing animations. It was updating them safely.</p><p>Writing a fade-in is easy. Changing it later without breaking someone’s page is not. So the real product is the rule that makes updates safe. The animations sit on top.</p></div></section>
           <section class="st-ch" id="c1c" aria-labelledby="c1c-t"><h2 id="c1c-t" class="st-h2">What I cut and why</h2><div class="st-c prose cs-c"><p class="lead lead-intro">The rule I used: a class name is the whole interface, and what is already published is a promise.</p><div class="st-tbl-w"><table class="st-tbl"><thead><tr><th scope="col">Decision</th><th scope="col">What I did</th><th scope="col">Why</th><th scope="col">Cost</th></tr></thead><tbody><tr><th scope="row">One class per effect, and scripts that only add to it</th><td class="k" data-k="yes" data-l="What I did">Built first</td><td data-l="Why">If a script fails to load, the content stays visible.</td><td data-l="Cost">—</td></tr><tr><th scope="row">A spec: effects may only move, fade, filter or clip</th><td class="k" data-k="yes" data-l="What I did">Built first</td><td data-l="Why">The compositor is the performance budget, so no effect may make the page re-lay itself out.</td><td data-l="Cost">36 earlier effects break the spec and stay, because people already depend on them.</td></tr><tr><th scope="row">Reduced motion for every animating class</th><td class="k" data-k="yes" data-l="What I did">Built first</td><td data-l="Why">The build fails when one is missed.</td><td data-l="Cost">—</td></tr><tr><th scope="row">A release check against the published package</th><td class="k" data-k="yes" data-l="What I did">Built first</td><td data-l="Why">What is already published is the contract.</td><td data-l="Cost">Two approved exceptions, both bug fixes, each recorded with its reason.</td></tr><tr><th scope="row">Being the smallest library</th><td class="k" data-k="no" data-l="What I did">Chose not to</td><td data-l="Why">Animate.css is about 5 KB for 97 animations. Mine is about 44 KB for 617. If you only need classic entrances and exits, it is the better choice.</td><td data-l="Cost">Some people will correctly pick the smaller one.</td></tr></tbody></table></div></div></section>
           <section class="st-ch" id="c4" aria-labelledby="c4-t"><h2 id="c4-t" class="st-h2">Decisions</h2><div class="st-c prose cs-c"><p class="lead">Four decisions define the library. The last one is the one that argues against it.</p><p><b>1. A class is the whole interface.</b> Every effect works by adding one class name to ordinary HTML. Scripts only ever add to that. If one fails to load, the content stays visible.</p><p><b>2. Motion must say something.</b> That is the first line of the spec, and it is why new effects may only move, fade, filter or clip. The browser’s compositor, which moves things without redoing the page layout, is the performance budget, so an effect may never make the page re-lay itself out. Thirty-six earlier effects animate properties the spec now forbids. They sit in an inventory file and stay as they are, because people already depend on them.</p><p><b>3. Reduced motion is mandatory.</b> Every animating class turns off for visitors who ask for less movement, and the build fails when one is missed.</p><p><b>4. It is not the smallest option.</b> In November 2026 I measured it against Animate.css 4.1.1. Animate.css offers <mark class="num">97</mark> animations in about 5 KB gzipped. SDS Motion Forge offers 617 in about 44 KB gzipped for the full file. If you only need classic entrances and exits, Animate.css is smaller and the better choice. This library is for the moment you also need inputs, cards, loaders, scroll reveals and per-character text, with one typed class for each effect. The docs say so too.</p></div></section>
           <section class="st-ch" id="c1b" aria-labelledby="c1b-t"><h2 id="c1b-t" class="st-h2">Metric and target</h2><div class="st-c prose cs-c"><p class="lead lead-intro">I wrote these down after the build, from what I had seen. Targets and check dates are set below.</p><ol class="hyps"><li class="hyp"><span class="hyp-n" aria-hidden="true">1</span><h3 class="hyp-t">One class name is enough to adopt it</h3><dl class="hyp-d"><div><dt>Belief</dt><dd>If every effect is one class name on ordinary HTML, people will try it without reading a manual.</dd></div><div><dt>Evidence so far</dt><dd>2,856 npm downloads from 20 May to 19 December, with zero paid marketing.</dd></div><div><dt>Not measured yet</dt><dd>unique people, since npm counts include build servers and bots, and whether anyone stays on it.</dd></div><div><dt>True if</dt><dd>downloads over the last 30 days are at least 500 on 31 Mar 2027, with no paid marketing. The 30 days to 17 Dec 2026 had 478.</dd></div></dl></li><li class="hyp"><span class="hyp-n" aria-hidden="true">2</span><h3 class="hyp-t">A build that blocks breaking changes makes upgrading safe</h3><dl class="hyp-d"><div><dt>Belief</dt><dd>If any release that changes what is already published fails the build, people can upgrade without fear.</dd></div><div><dt>Evidence so far</dt><dd>Every class that worked in versions 3 and 4 still works in 5. Downloads rose to 273 in November, after version 5.1.0 on 18 November.</dd></div><div><dt>Not measured yet</dt><dd>whether those November downloads were people or build servers, so I cannot say the release caused them.</dd></div><div><dt>True if</dt><dd>no issue reporting broken pages is opened on GitHub in the 30 days after the next release. Check date: 30 days after that release.</dd></div></dl></li></ol></div></section>
@@ -195,7 +195,7 @@
 
     <section class="sec contact" id="contact" aria-labelledby="contact-t">
       <div class="wrap">
-        <h2 id="contact-t" class="contact-h" aria-label="Got something worth solving? Let’s talk about your product, a collaboration or a studio project."><span aria-hidden="true">Got something worth solving?<br>Let’s talk about<br><span class="cycle" data-cycle="your product.,a collaboration.,a studio project.">your product.</span></span></h2>
+        <h2 id="contact-t" class="contact-h">Have a problem that keeps annoying you?<br>Tell me about it.</h2>
         <p class="contact-p">Tell me what you’re making, who it’s for and what keeps going wrong. I reply within a day.</p>
         <div class="contact-row">
           <p class="note-c" aria-hidden="true"><svg class="arrow" viewBox="0 0 160 60" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 40C40 8 100 6 150 28"/><path pathLength="1" d="M140.5 15.1L150 28L134.1 29.7"/></svg><span>Start here.</span></p>

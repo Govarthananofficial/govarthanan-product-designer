@@ -1,2 +1,2 @@
 Icons in icons.svg are from Remix Icon (https://remixicon.com), v4.5.0, licensed under the Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
-Tool logos in images/tools are from Simple Icons (https://simpleicons.org), CC0 1.0, except openai.svg, which is from Remix Icon. The logos belong to their owners and only show the tools I use.
+Tool logos in images/tools are from Simple Icons (https://simpleicons.org), CC0 1.0, except openai.svg and clarity.svg (a plain eye, not a logo), which are from Remix Icon. The logos belong to their owners and only show the tools I use.

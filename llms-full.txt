@@ -1,6 +1,6 @@
 # Govarthanan Selvaganessane, Product Designer
 
-> Product Designer in Chennai. I find the problem, decide what to build, and get it shipped. I design products at SolvEdge, a US healthcare company. Before that, I spent over two years helping jewellers move gold savings from passbooks to phones. After hours, I build my own tools.
+> Product Designer in Chennai with almost 3 years in healthcare and jewellery fintech. I find the problem, decide what to build, and get it shipped. I design products at SolvEdge, a US healthcare company. Before that, I helped jewellers move gold savings from passbooks to phones. I have released 3 products of my own.
 
 ## Key facts
 - Based in: Chennai, India
@@ -62,7 +62,7 @@ Not measured: retention, paywall views.
 
 ## One savings flow for many jewellers
 Page: https://govarthanan.salkomdesignstudio.com/work/digigold/
-Why I worked on it: Customers went to the shop to pay, and staff wrote each payment by hand. JRK moved that to apps and websites for jewellers, and I designed the screens.
+Why I worked on it: JRK moved gold savings from the shop counter to apps and websites for jewellers. I designed the screens.
 How it works: Choose a plan, join, and pay from your phone. The plan card replaces the passbook: depending on the plan, it shows the weight saved, the instalments paid and the maturity date.
 Problem: gold savings lived in a shop passbook. Customers paid at the counter and staff wrote each payment by hand.
 Role: UI/UX Designer. I designed the screens in Figma and built the front end in Flutter and Angular, using AI for logic. The JRK team built the backend and payments.
@@ -71,8 +71,8 @@ Not measured: active savers, completed payments, drop-off. No formal usability t
 
 ## Website speed, solvedge.com
 Page: https://govarthanan.salkomdesignstudio.com/company-work/solvedge/#website-speed
-Why I worked on it: An outside audit on 12 November 2026 showed the home page took 16.7 s to show its main content on a phone.
-How I fixed it: I replaced a 1.56 MB image with a 155 KB one. Then I fixed images, links and page structure on a staging copy, and the US office released it.
+Why I worked on it: The page was slow, and an audit gave the site an F for links and a C+ for performance.
+How I fixed it: I fixed images, links and page structure on a staging copy. The US office released it.
 Problem: the home page took 16.7 s to show its main content on a phone.
 Role: UI/UX Designer in the SolvEdge web team. I fixed images, links and page structure within a set scope.
 Key decision: fix the biggest cause first. One hero image was about 44% of the page weight.
@@ -81,14 +81,14 @@ Not measured: traffic and conversions.
 
 ## SDS Motion Forge (own product)
 Page: https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/
-Why I built it: I kept copying the same small animations from project to project. When I fixed one copy, the others stayed broken.
+Why I built it: I wanted to write each animation once, give it a name, and use it in every project.
 How it works: Add the library, then put one class name on an element. Put sds-aurora-text on a heading and the heading animates. It turns off for visitors who ask for less movement.
 617 CSS animations in the published npm version, one class name each. 2,856 downloads from 20 May to 19 December 2026. Downloads are not users.
 
 ## FrameStack PDF (own product)
 Page: https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/
-Why I built it: Figma’s own export gives one PDF per frame. I wanted one PDF for all of them, with words that are still words.
-How it works: Select your frames and run the plugin. It reads their shape, picks the page size and file size, and makes one PDF. An invisible text layer keeps the words selectable.
+Why I built it: I wanted a plugin that picks the page size and file size for me, and keeps the text selectable.
+How it works: Select your frames and run the plugin. It reads their shape, sets up the pages and makes one PDF, with a hidden text layer on each page. Then it shows you the exact text a reader will copy.
 A Figma plugin that exports many frames as one PDF with selectable text. 7 releases, 50 users.
 
 ## Aura Elite Events (client project)
@@ -105,8 +105,8 @@ Five pages, twelve practice areas. Delivered, not launched.
 
 ## UXORA (own product)
 Page: https://govarthanan.salkomdesignstudio.com/builds/uxora/
-Why I’m building it: Practice is easy to find. Seeing how your thinking reads from outside is not.
-How it works: You get one scenario a day. You pick an option and write why. AI scores your reasoning from 0 to 100 on each skill, and gives you one strength and one thing to sharpen.
+Why I’m building it: It is hard to practise design decisions alone, because nobody checks your reasoning.
+How it works: You will get one scenario a day. You will pick an option and write why. AI will score your reasoning from 0 to 100 on each skill, and give you one strength and one thing to sharpen.
 A UX practice app. In development, not launched.
 
 ## Gold savings and jewellery projects at JRK

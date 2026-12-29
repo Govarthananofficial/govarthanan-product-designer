@@ -119,7 +119,8 @@ Tools for jewellery staff and workers: Sunil Jewellers Estimate, GRT Jewellers, 
 - Product: Problem discovery, user conversations, prioritisation, pricing decisions, metrics planning
 - Design: User flows, wireframes, prototypes, design systems, accessibility, Figma, Photoshop, Illustrator
 - Build: HTML, CSS, basic JavaScript, Angular, Flutter UI, WordPress front end, GSAP
-- AI-assisted development: Claude Code, ChatGPT
+- Back end and hosting: Supabase, Firebase, Netlify, Vercel, Cloudflare
+- AI-assisted development: Claude Code, Cursor, ChatGPT, GitHub Copilot, v0
 
 ## Education
 - B.Sc Computer Science, Rajiv Gandhi Arts & Science College, Pondicherry, 2018 to 2021

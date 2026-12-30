@@ -1098,7 +1098,7 @@ main p a[href^="mailto:"] { overflow-wrap: anywhere; }
   .story .st-body .st-ch > .st-h2 { font-size: 1.125rem !important; line-height: 1.3; letter-spacing: -.01em; text-transform: none; font-weight: 700; color: var(--color-text); }
   .story .st-body .st-ch > .st-h2::before { font-weight: 500; color: var(--color-text-secondary); }
   .story .crumbs, .st-stack > div > span, .st-next .ns-pos, .st-next .ns-kind, .st-next .ns-cta,
-  .jrk-gl, .jrk-leg dd, .wk-b > .wk-t, .lf-who, .cmp-r > span, .cmp-r > b, .hero-proof span,
+  .jrk-gl, .jrk-leg dd, .wk-b > .wk-t, .lf-who, .cmp-r > span, .cmp-r > b, .hero-proof > div > span,
   .ds-sw li > span, .ds-sw li > em, .ds-ty .ds-m, .ds-ty .ds-m > b, .ds-ty .ds-s, .ds-r li > span,
   .story .st-body figure figcaption, .story .st-body figure figcaption span { font-size: .875rem !important; line-height: 1.4; }
   .feat-b > .btn, .story .in-short a.link { min-height: 2.75rem; }

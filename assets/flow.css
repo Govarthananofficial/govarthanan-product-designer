@@ -1047,20 +1047,21 @@ main p a[href^="mailto:"] { overflow-wrap: anywhere; }
 .feat-b .tile-why { margin: var(--space-4) 0; }
 .tile-why i { text-wrap: pretty; }
 
-/* ── Home hero opening: the headline rises line by line while the portrait opens from a smaller frame and settles (started by hero.js) ── */
+/* ── Home opening: my signature writes itself on a dark curtain, the curtain lifts and the page rises in.
+   Pure CSS; intro.js only skips it when someone returns to Home in the same tab. The name is drawn as a path, so no font is downloaded. ── */
+.intro { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .js .hero-h > .k, .js .hero-h > .c { animation: hero-line 1.2s cubic-bezier(.16, 1, .3, 1) backwards; }
-  .js .hero-h > .c { animation-delay: .1s; } .js .hero-h > .c ~ .k { animation-delay: .2s; }
-  .js .hero-sub, .js .hero-cta, .js .hero-proof { animation: hero-up 1.1s cubic-bezier(.16, 1, .3, 1) backwards; }
-  .js .hero-sub { animation-delay: .28s; } .js .hero-cta { animation-delay: .36s; } .js .hero-proof { animation-delay: .44s; }
-  .js .hero-img { animation: hero-open 1.5s cubic-bezier(.5, 0, .1, 1) backwards paused; }
-  .js .hero-img > img { animation: hero-settle 1.9s cubic-bezier(.35, 0, .1, 1) backwards paused; }
-  .js .hero-img.is-in, .js .hero-img.is-in > img { animation-play-state: running; }
+  .js:not(.no-intro) .intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #141414; pointer-events: none; animation: intro-lift 1s cubic-bezier(.76, 0, .24, 1) 1.6s forwards; }
+  .intro svg { display: block; width: min(76vw, 44rem); height: auto; fill: #fafafa; overflow: visible; transform: rotate(-4deg); animation: intro-write 1.25s cubic-bezier(.45, .05, .35, 1) .15s backwards; }
+  .js .hero { --t: 0s; } .js:not(.no-intro) .hero { --t: 2.05s; }
+  .js .hero-role, .js .hero-h > .k, .js .hero-h > .c, .js .hero-sub, .js .hero-cta, .js .hero-proof, .js .hero-img { animation: hero-up 1.2s cubic-bezier(.16, 1, .3, 1) var(--t) backwards; }
+  .js .hero-h > .k { animation-delay: calc(var(--t) + .07s); } .js .hero-h > .c { animation-delay: calc(var(--t) + .14s); } .js .hero-h > .c ~ .k { animation-delay: calc(var(--t) + .21s); }
+  .js .hero-img { animation-delay: calc(var(--t) + .14s); }
+  .js .hero-sub { animation-delay: calc(var(--t) + .28s); } .js .hero-cta { animation-delay: calc(var(--t) + .35s); } .js .hero-proof { animation-delay: calc(var(--t) + .42s); }
 }
-@keyframes hero-line { from { opacity: .001; filter: blur(8px); transform: translateY(32px); } }
-@keyframes hero-up { from { opacity: .001; transform: translateY(20px); } }
-@keyframes hero-open { from { clip-path: inset(17% 15% round 1.5rem); } to { clip-path: inset(0 round 1rem); } }
-@keyframes hero-settle { from { transform: scale(1.3); } }
+@keyframes intro-write { from { clip-path: polygon(-20% -20%, 0 -20%, -20% 120%, -40% 120%); } to { clip-path: polygon(-20% -20%, 135% -20%, 115% 120%, -40% 120%); } }
+@keyframes intro-lift { to { transform: translateY(-101%); visibility: hidden; } }
+@keyframes hero-up { from { opacity: .001; transform: translateY(32px); } }
 
 /* ── Case study: numbers first, tables that fit a phone, and screenshots shown at reading size in a swipe row ── */
 .st-nums { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--space-4) var(--space-8); margin-top: var(--space-5); }
@@ -1091,7 +1092,6 @@ main p a[href^="mailto:"] { overflow-wrap: anywhere; }
   .story .st-hero .jump { flex-wrap: wrap; }
 }
 .hero-role { margin: 0 0 var(--space-3); font-size: 1.0625rem; font-weight: 600; color: var(--color-text); }
-@media (prefers-reduced-motion: no-preference) { .js .hero-role { animation: hero-up 1.1s cubic-bezier(.16, 1, .3, 1) backwards; } }
 
 /* ── Phone reading size: chapter titles you can scan, no text under 14px, every button at least 44px ── */
 @media (max-width: 47.99rem) {

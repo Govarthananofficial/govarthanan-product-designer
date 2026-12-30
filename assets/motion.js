@@ -225,7 +225,7 @@
 
   /* result numbers count up once; the real number stays in the page for screen readers */
   function setupCounters() {
-    gsap.utils.toArray('.stats b').forEach(function (b) {
+    gsap.utils.toArray('.stats:not(.hero-proof) b').forEach(function (b) {
       var text = b.textContent.trim();
       var m = text.match(/^([^\d]*)(\d[\d,]*\.?\d*)(.*)$/);
       if (!m) return;

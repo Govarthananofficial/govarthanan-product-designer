@@ -82,16 +82,6 @@
 
     w.addEventListener("scroll", function () { if (box.classList.contains("rv-live") && box.getBoundingClientRect().bottom < 0) { on = false; radT = 0; box.classList.remove("rv-live"); kick(); } }, { passive: true });
 
-    function demo() {                                       /* one sweep across the face after load, if the visitor hasn't moved */
-      if (userMoved || !ready) return;
-      var t0 = performance.now(), dur = 2200; on = true; radT = 1; x = .25; y = .42; box.classList.add('rv-live');
-      (function step(now) {
-        if (userMoved) return; var p = clamp((now - t0) / dur, 0, 1);
-        tx = .25 + .5 * (p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); ty = .42 + Math.sin(p * Math.PI) * .06;
-        kick(); if (p < 1) requestAnimationFrame(step); else { on = false; radT = 0; box.classList.remove('rv-live'); kick(); }
-      })(t0);
-    }
-
     /* tool logos scattered at random behind the person; they drift with the mouse and only the light uncovers them */
     var NAMES = ['figma', 'html', 'photoshop', 'css', 'illustrator', 'gsap', 'flutter'];
     var marks = NAMES.map(function (n) { var im = new Image(); im.src = '/images/' + n + '.png'; return { im: im, x: 0, y: 0, s: .1, d: 1 }; });
@@ -110,7 +100,6 @@
     function start() {
       box.appendChild(cv); box.appendChild(cur); box.classList.add('rv-on'); build();
       var rt = 0; w.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
-      setTimeout(demo, 3600);
     }
     if (cut.complete && cut.naturalWidth) start(); else cut.onload = start;
     /* on touch screens there is no hover: skip the custom cursor */

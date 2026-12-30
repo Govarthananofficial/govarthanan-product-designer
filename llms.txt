@@ -22,7 +22,7 @@
 - [Website speed, solvedge.com](https://govarthanan.salkomdesignstudio.com/company-work/solvedge/#website-speed): main content on a phone from 16.7 s to 2.3 s.
 - [SDS Motion Forge](https://govarthanan.salkomdesignstudio.com/builds/sds-motion-forge/): my own product, CSS animations on npm, 2,800+ downloads.
 - [FrameStack PDF](https://govarthanan.salkomdesignstudio.com/builds/framestack-pdf/): my own product, Figma plugin, 50 users.
-- [Aura Elite Events](https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/): client work, brand and ticket campaign. About 1,200 tickets, client-reported.
+- [Aura Elite Events](https://govarthanan.salkomdesignstudio.com/work/aura-elite-events/): client work, brand and a 20-day ticket campaign on Instagram and Meta ads. 2.08M Instagram accounts reached in 30 days. About 1,200 tickets, client-reported.
 - [Neethi Law Firm](https://govarthanan.salkomdesignstudio.com/work/neethi-law-firm/): client work, five-page website, delivered, not launched.
 - [UXORA](https://govarthanan.salkomdesignstudio.com/builds/uxora/): my own product, in development.
 

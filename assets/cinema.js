@@ -110,7 +110,7 @@
     function start() {
       box.appendChild(cv); box.appendChild(cur); box.classList.add('rv-on'); build();
       var rt = 0; w.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
-      setTimeout(demo, 1600);
+      setTimeout(demo, 3600);
     }
     if (cut.complete && cut.naturalWidth) start(); else cut.onload = start;
     /* on touch screens there is no hover: skip the custom cursor */

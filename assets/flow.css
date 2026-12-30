@@ -1046,3 +1046,17 @@ main p a[href^="mailto:"] { overflow-wrap: anywhere; }
 .tile-4.tile-why > span { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
 .feat-b .tile-why { margin: var(--space-4) 0; }
 .tile-why i { text-wrap: pretty; }
+
+/* ── Home hero opening: the headline lights up line by line while the portrait is broken, planned and built (hero.js) ── */
+.hero { position: relative; }
+.hero > .hero-copy { position: relative; z-index: 2; }
+.asm { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; transition: opacity .3s; }
+.hero-img.asm-on { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-h > .k, .js .hero-h > .c { animation: hero-lit .75s var(--ease) both; }
+  .js .hero-h > .k { animation-delay: .25s; } .js .hero-h > .c { animation-delay: 1.15s; } .js .hero-h > .c ~ .k { animation-delay: 2s; }
+  .js .hero-sub, .js .hero-cta, .js .hero-proof { animation: hero-up .9s var(--ease) both; }
+  .js .hero-cta { animation-delay: .08s; } .js .hero-proof { animation-delay: .16s; }
+}
+@keyframes hero-lit { from { color: #c9c9ce; } }
+@keyframes hero-up { from { transform: translateY(18px); } }

@@ -21,13 +21,13 @@
     ST.config({ ignoreMobileResize: true });
     root.classList.add('gsap-on');
     setupLenis(); setupReveals(); setupExperience(); setupParallax(); setupCounters(); setupMarquee(); setupFooter();
-    setupTitles(); setupRows(); setupSkills(); setupFrames(); setupPreview();
+    setupTitles(); setupRows(); setupSkills(); setupSteps(); setupFrames(); setupPreview();
     window.addEventListener('load', function () { ST.refresh(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
   } catch (err) {
     // hand the page back untouched
     try { gsap.set(hidden, { clearProps: 'opacity,visibility,transform,strokeDashoffset,clipPath,--ln' }); } catch (e) {}
-    try { gsap.set(readWords, { clearProps: 'color' }); } catch (e) {}      // words that were waiting to turn dark go back to normal
+    try { gsap.set(readWords, { clearProps: 'color,--on' }); } catch (e) {}      // words that were waiting to turn dark go back to normal
     counters.forEach(function (c) { c.el.textContent = c.text; });
     ST.getAll().forEach(function (t) { t.kill(); });
     if (tickerFn) gsap.ticker.remove(tickerFn);
@@ -224,31 +224,40 @@
     });
   }
 
-  /* result numbers count up once; the real number stays in the page for screen readers */
+  /* Result numbers count once, when they are properly in view; the real number stays in the page for screen readers.
+     data-from="16.7" starts from that value instead of 0 (a time that went down counts down). With two numbers in one text, the last one counts. */
   function setupCounters() {
-    gsap.utils.toArray('.stats:not(.hero-proof) b, .xp-figs dt').forEach(function (b) {
-      var text = b.textContent.trim();
-      var m = text.match(/^([^\d]*)(\d[\d,]*\.?\d*)(.*)$/);
+    var intro = document.querySelector('.intro'), curtain = !!intro && !root.classList.contains('no-intro') && getComputedStyle(intro).display !== 'none';
+    gsap.utils.toArray('.stats b, .xp-figs dt, .about-stats dd, .feat-s dt, .jrk-leg dt').forEach(function (b) {
+      var node = [].slice.call(b.childNodes).filter(function (n) { return n.nodeType === 3 && /\d/.test(n.nodeValue); }).pop();
+      if (!node) return;
+      var text = node.nodeValue.trim(), start = parseFloat(b.getAttribute('data-from')) || 0;
+      var m = text.match(start ? /^(.*?)(\d[\d,]*\.?\d*)([^\d]*)$/ : /^([^\d]*)(\d[\d,]*\.?\d*)(.*)$/);
       if (!m) return;
       var pre = m[1], num = m[2], suf = m[3];
       var val = parseFloat(num.replace(/,/g, '')), dec = (num.split('.')[1] || '').length, comma = num.indexOf(',') > -1;
-      var o = { v: 0 };
+      var o = { v: start };
       function fmt(v) {
         var s = v.toFixed(dec);
         if (comma) s = Number(s).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
         return pre + s + suf;
       }
-      var real = document.createElement('span'), vis = document.createElement('span');
+      var host = document.createElement('span'), real = document.createElement('span'), vis = document.createElement('span');
       real.className = 'cnt-real'; real.textContent = text;            // stays in the page (screen readers, layout width)
-      vis.className = 'cnt-vis'; vis.setAttribute('aria-hidden', 'true'); vis.textContent = fmt(0);
-      b.classList.add('cnt'); b.textContent = ''; b.appendChild(real); b.appendChild(vis);
-      counters.push({ el: b, text: text });
-      ST.create({
-        trigger: b, start: 'top 90%', once: true,
-        onEnter: function () {
-          gsap.to(o, { v: val, duration: 1.6, ease: 'power2.out', onUpdate: function () { vis.textContent = fmt(o.v); }, onComplete: function () { vis.textContent = text; } });
-        }
-      });
+      vis.className = 'cnt-vis'; vis.setAttribute('aria-hidden', 'true'); vis.textContent = fmt(start);
+      host.className = 'cnt'; host.appendChild(real); host.appendChild(vis);
+      b.replaceChild(host, node);
+      counters.push({ el: host, text: text });
+      var hero = !!b.closest('.hero-proof');
+      var len = 0;      // a number that counts down starts wider ("16.7 s") than it ends ("2.3 s"): keep room for it, so it never runs into its label
+      function show(t) { vis.textContent = t; if (hero && start && t.length !== len) { len = t.length; b.style.minWidth = t === text ? '' : t.length > text.length ? '2.65em' : ''; } }
+      show(fmt(start));
+      function run(wait) { gsap.to(o, { v: val, duration: 2, delay: wait, ease: 'power2.out', onUpdate: function () { show(fmt(o.v)); }, onComplete: function () { show(text); } }); }
+      if (hero && curtain) {   // the opening signature covers the page: count once the curtain lifts
+        var went = false, go = function () { if (went) return; went = true; run(0.5); };
+        document.addEventListener('animationend', function (e) { if (e.animationName === 'intro-lift') go(); });
+        window.addEventListener('load', function () { setTimeout(go, 12500); });
+      } else ST.create({ trigger: b, start: hero ? 'top bottom' : 'top 82%', once: true, onEnter: function () { run(hero ? 0.6 : 0.35); } });   // the short wait lets the row fade in first
     });
   }
 
@@ -312,7 +321,7 @@
     gsap.utils.toArray('.page-t, .st-title').forEach(function (el) {
       if (el.getBoundingClientRect().top > window.innerHeight) return;
       window.SplitText.create(el, {
-        type: 'lines', mask: 'lines', autoSplit: true, linesClass: 'ln',
+        type: 'lines', mask: 'lines', autoSplit: true, linesClass: 'tl-line',
         onSplit: function (self) { return gsap.from(self.lines, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.09, delay: 0.1 }); }
       });
     });
@@ -320,7 +329,7 @@
 
   /* Rows (experience, work index, skills): the divider draws from the left, then the row's parts rise in one after another */
   function setupRows() {
-    gsap.utils.toArray('.xp > li, .wi > li, .sk > div').forEach(function (row) {
+    gsap.utils.toArray('.xp > li, .wi > li, .sk > div, .ed > li').forEach(function (row) {
       if (row.getBoundingClientRect().top < window.innerHeight * 0.92) return;   // already on screen: leave it alone
       var parts = row.matches('.xp > li') ? [row.querySelector('.xp-who')].concat(gsap.utils.toArray('.xp-figs > div, .xp-note', row)) : gsap.utils.toArray(row.children);
       hidden.push(row); hidden = hidden.concat(parts);
@@ -333,20 +342,45 @@
     });
   }
 
-  /* Skills: the big text fills with its colour, skill by skill, as you scroll through it */
+  /* Skills: the big text starts grey and turns black word by word as you scroll, strictly in reading order. One timeline for the whole list,
+     so a row never starts before the one above it has finished; each row gets a share of the scroll equal to its height. */
   function setupSkills() {
-    var dim = getComputedStyle(root).getPropertyValue('--color-border-strong').trim();
+    var list = document.querySelector('.sk'); if (!list || list.getBoundingClientRect().top < window.innerHeight * 0.8) return;
+    var dim = getComputedStyle(root).getPropertyValue('--color-border-strong').trim(), full = getComputedStyle(root).getPropertyValue('--color-text').trim();
+    var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: list, start: 'top 80%', end: 'bottom 68%', scrub: true } });
     gsap.utils.toArray('.sk > div').forEach(function (row) {
-      if (row.getBoundingClientRect().top < window.innerHeight * 0.8) return;
-      var items = gsap.utils.toArray('li', row), finals = items.map(function (li) { return getComputedStyle(li).color; });
-      readWords = readWords.concat(items);
-      gsap.fromTo(items, { color: dim }, { color: function (i) { return finals[i]; }, ease: 'none', stagger: 0.3, duration: 0.6, scrollTrigger: { trigger: row, start: 'top 82%', end: 'top 52%', scrub: true } });
+      var parts = [], chars = 0;
+      gsap.utils.toArray('li', row).forEach(function (li) {
+        var words = li.textContent.split(' '); li.textContent = '';
+        words.forEach(function (w, k) {
+          var el = document.createElement('span'); el.className = 'w'; el.textContent = w;
+          if (k) li.appendChild(document.createTextNode(' '));
+          li.appendChild(el); chars += w.length;
+          parts.push({ len: w.length, els: k === words.length - 1 ? [el, li] : [el] });   // the comma belongs to the li, so it turns with the last word
+        });
+      });
+      var height = row.offsetHeight;
+      parts.forEach(function (p) {
+        readWords = readWords.concat(p.els);
+        tl.fromTo(p.els, { color: dim }, { color: full, duration: height * p.len / chars, immediateRender: true });
+      });
+    });
+  }
+
+  /* About, How I work: each step's bar fills and its name turns black, one after another, as you scroll. */
+  function setupSteps() {
+    var list = document.querySelector('.hw'); if (!list || list.getBoundingClientRect().top < window.innerHeight * 0.8) return;
+    var css = getComputedStyle(root), dim = css.getPropertyValue('--color-border-strong').trim(), full = css.getPropertyValue('--color-text').trim();
+    var tl = gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger: list, start: 'top 82%', end: 'bottom 55%', scrub: true } });
+    gsap.utils.toArray('li', list).forEach(function (li) {
+      var h = li.querySelector('h3'); readWords.push(li, h);
+      tl.fromTo(li, { '--on': 0 }, { '--on': 1, immediateRender: true }).fromTo(h, { color: dim }, { color: full, duration: 0.5, immediateRender: true }, '<');
     });
   }
 
   /* Pictures that are not covers: the frame opens from top to bottom as it arrives */
   function setupFrames() {
-    gsap.utils.toArray('.wk-img, .feat-img, .about-photo .glitch, .story .st-wide img').forEach(function (f) {
+    gsap.utils.toArray('.wk-img, .feat-img, .about-photo .glitch, .ph-pic, .story .st-wide img').forEach(function (f) {
       if (f.closest('details') || f.getBoundingClientRect().top < window.innerHeight * 0.9) return;
       var rad = getComputedStyle(f).borderTopLeftRadius || '0px';
       gsap.set(f, { clipPath: 'inset(0% 0% 100% 0% round ' + rad + ')' }); hidden.push(f);

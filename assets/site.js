@@ -356,3 +356,16 @@
     if (n && n.nodeType === 3 && /^\s*© \d{4}/.test(n.data)) n.data = n.data.replace(/\d{4}/, String(Math.max(2026, new Date().getFullYear())));
   });
 })();
+
+/* Top menu: the pill on the current page slides to the link under the pointer or keyboard focus, then goes back */
+(function () {
+  var ul = document.querySelector('.top nav ul'), cur = ul && ul.querySelector('a[aria-current]'); if (!cur) return;
+  function to(a) {
+    if (!a || a === cur) { cur.style.removeProperty('--px'); cur.style.removeProperty('--pw'); return; }
+    cur.style.setProperty('--px', (a.getBoundingClientRect().left - cur.getBoundingClientRect().left) + 'px'); cur.style.setProperty('--pw', a.offsetWidth + 'px');
+  }
+  ul.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') { var a = e.target.closest('a'); if (a) to(a); } });
+  ul.addEventListener('pointerleave', function () { to(null); });
+  ul.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) to(e.target); });
+  ul.addEventListener('focusout', function () { to(null); });
+})();

@@ -21,7 +21,7 @@
     ST.config({ ignoreMobileResize: true });
     root.classList.add('gsap-on');
     setupLenis(); setupReveals(); setupExperience(); setupParallax(); setupCounters(); setupMarquee(); setupFooter();
-    setupTitles(); setupRows(); setupSkills(); setupSteps(); setupFrames(); setupPreview();
+    setupTitles(); setupRows(); setupSkills(); setupSteps(); setupRecs(); setupFrames(); setupPreview();
     window.addEventListener('load', function () { ST.refresh(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
   } catch (err) {
@@ -365,6 +365,19 @@
         tl.fromTo(p.els, { color: dim }, { color: full, duration: height * p.len / chars, immediateRender: true });
       });
     });
+  }
+
+  /* Home, recommendations: each quote lights up word by word as its panel rises, and while the second panel slides over the first,
+     the first one steps back a little. */
+  function setupRecs() {
+    var p = gsap.utils.toArray('.recs:not(.recs--full) > .rec');
+    p.forEach(function (r) {
+      var q = r.querySelector('.rec-q'); if (!q || !window.SplitText || r.getBoundingClientRect().top < window.innerHeight * 0.8) return;
+      var words = window.SplitText.create(q, { type: 'words', aria: 'none' }).words; readWords = readWords.concat(words);
+      gsap.fromTo(words, { color: r.classList.contains('rec--dark') ? '#4c4c53' : '#b4b4bb' }, { color: getComputedStyle(r).color, ease: 'none', stagger: 0.3, scrollTrigger: { trigger: r, start: 'top 72%', end: 'top 22%', scrub: true } });
+    });
+    if (p.length < 2 || getComputedStyle(p[0]).position !== 'sticky') return;
+    gsap.to(p[0], { scale: 0.94, ease: 'none', scrollTrigger: { trigger: p[1], start: 'top 85%', end: 'top ' + 7 * (parseFloat(getComputedStyle(root).fontSize) || 16), scrub: true } });
   }
 
   /* About, How I work: each step's bar fills and its name turns black, one after another, as you scroll. */

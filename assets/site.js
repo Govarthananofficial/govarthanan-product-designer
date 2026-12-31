@@ -57,7 +57,7 @@
 
   /* videos: only one plays at a time, and a video stops when it scrolls out of view */
   (function () {
-    var vids = [].slice.call(d.querySelectorAll('video'));
+    var vids = [].slice.call(d.querySelectorAll('video:not(.rec-art)'));
     if (!vids.length) return;
     vids.forEach(function (v) {
       v.addEventListener('play', function () { vids.forEach(function (o) { if (o !== v && !o.paused) o.pause(); }); });

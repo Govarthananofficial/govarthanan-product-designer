@@ -108,7 +108,7 @@
 
   /* ── 2. pinned chapter ── */
   (function () {
-    var ch = d.querySelector('.ch'); if (!ch) return;
+    var ch = d.querySelector('.ch'), stick = ch && ch.querySelector('.ch-stick'); if (!stick) return;
     var beats = [].slice.call(ch.querySelectorAll('.ch-beat')), rail = [].slice.call(ch.querySelectorAll('.ch-rail i'));
     var wide = w.matchMedia('(min-width: 64rem)'), cur = -1, ticking = false;
     var counts = beats.map(function (b) { var n = b.querySelector('[data-count]'); return n ? { el: n, to: +n.getAttribute('data-count'), plus: n.getAttribute('data-plus') || '', ts: 0 } : null; });
@@ -120,8 +120,10 @@
     function update() {
       ticking = false;
       if (!wide.matches) { beats.forEach(function (b) { b.classList.remove('on', 'past'); }); cur = -1; return; }
-      var r = ch.getBoundingClientRect(), span = ch.offsetHeight - w.innerHeight;
-      var p = clamp(-r.top / span, 0, .9999), i = Math.floor(p * beats.length);
+      var r = ch.getBoundingClientRect(), h = stick.offsetHeight, span = ch.offsetHeight - h;
+      var pin = Math.max(72, Math.round((w.innerHeight - h) / 2));   // centred on screen, never under the header
+      stick.style.setProperty('--pin', pin + 'px');
+      var p = clamp((pin - r.top) / span, 0, .9999), i = Math.floor(p * beats.length);
       rail.forEach(function (t, k) { t.style.setProperty('--f', clamp(p * beats.length - k, 0, 1)); });
       if (i === cur) return; cur = i;
       beats.forEach(function (b, k) { b.classList.toggle('on', k === i); b.classList.toggle('past', k < i); });

@@ -21,11 +21,12 @@
     ST.config({ ignoreMobileResize: true });
     root.classList.add('gsap-on');
     setupLenis(); setupReveals(); setupExperience(); setupParallax(); setupCounters(); setupMarquee(); setupFooter();
+    setupTitles(); setupRows(); setupSkills(); setupFrames(); setupPreview();
     window.addEventListener('load', function () { ST.refresh(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
   } catch (err) {
     // hand the page back untouched
-    try { gsap.set(hidden, { clearProps: 'opacity,visibility,transform,strokeDashoffset,clipPath' }); } catch (e) {}
+    try { gsap.set(hidden, { clearProps: 'opacity,visibility,transform,strokeDashoffset,clipPath,--ln' }); } catch (e) {}
     try { gsap.set(readWords, { clearProps: 'color' }); } catch (e) {}      // words that were waiting to turn dark go back to normal
     counters.forEach(function (c) { c.el.textContent = c.text; });
     ST.getAll().forEach(function (t) { t.kill(); });
@@ -63,15 +64,15 @@
   /* blocks rise 18px and fade in, in batches */
   function setupReveals() {
     // (the featured frames are not here: the zoom scenes own their size, and a reveal with overwrite would cancel it)
-    var all = gsap.utils.toArray('.row2 > .lab, .row2 .lead, .row2 .prose > p, .who li, .skills > div, .tu li, .hiw2-i, .svc-c, .tile, .wk, .contact .wrap > *, .next, .meta, .cs-art, .exp-i, .stats > *, .story .st-ch > .st-h2, .story .st-c > *, .page-h .lead');
+    var all = gsap.utils.toArray('.row2 > .lab, .row2 .lead, .row2 .prose > p, .who li, .tu li, .hiw2-i, .svc-c, .tile, .wk, .contact .wrap > *, .next, .meta, .cs-art, .exp-i, .stats > *, .story .st-ch > .st-h2, .story .st-c > *, .page-h .lead');
     // outermost blocks only, so a child never fades inside a parent that is already fading
     var items = all.filter(function (el) { return !all.some(function (o) { return o !== el && o.contains(el); }); });
     var below = items.filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight * 0.92; });
     if (!below.length) return;
     hidden = hidden.concat(below);
-    var isCard = function (el) { return el.matches('.svc-c, .tile, .cs-art, .next, .meta, .exp-i, .who li, .skills > div, .tu li, .hiw2-i, .wk'); };
+    var isCard = function (el) { return el.matches('.svc-c, .tile, .cs-art, .next, .meta, .exp-i, .who li, .tu li, .hiw2-i, .wk'); };
     gsap.set(below, { opacity: 0, y: 24 });
-    gsap.set(below.filter(isCard), { y: 56 });
+    var cardsBelow = below.filter(isCard); if (cardsBelow.length) gsap.set(cardsBelow, { y: 56 });
     /* cards rise and settle slowly (no bounce); text blocks use the shorter ease-out */
     function reveal(batch) {
       var cards = batch.filter(isCard), rest = batch.filter(function (el) { return !isCard(el); });
@@ -225,7 +226,7 @@
 
   /* result numbers count up once; the real number stays in the page for screen readers */
   function setupCounters() {
-    gsap.utils.toArray('.stats:not(.hero-proof) b').forEach(function (b) {
+    gsap.utils.toArray('.stats:not(.hero-proof) b, .xp-figs dt').forEach(function (b) {
       var text = b.textContent.trim();
       var m = text.match(/^([^\d]*)(\d[\d,]*\.?\d*)(.*)$/);
       if (!m) return;
@@ -300,6 +301,94 @@
       tws.forEach(function (tw, i) { hold[i] += (holdTo[i] - hold[i]) * 0.12; tw.timeScale(ts * hold[i]); });
       vel *= 0.9;
     });
+  }
+
+  /* Page and case-study titles: each line rises out of its own mask. Skipped when the title has already been on screen
+     for a moment (slow connection), so it never disappears and comes back. */
+  function setupTitles() {
+    if (!window.SplitText) return;
+    var paint = performance.getEntriesByName && performance.getEntriesByName('first-contentful-paint')[0];
+    if (paint && performance.now() - paint.startTime > 300) return;
+    gsap.utils.toArray('.page-t, .st-title').forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) return;
+      window.SplitText.create(el, {
+        type: 'lines', mask: 'lines', autoSplit: true, linesClass: 'ln',
+        onSplit: function (self) { return gsap.from(self.lines, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.09, delay: 0.1 }); }
+      });
+    });
+  }
+
+  /* Rows (experience, work index, skills): the divider draws from the left, then the row's parts rise in one after another */
+  function setupRows() {
+    gsap.utils.toArray('.xp > li, .wi > li, .sk > div').forEach(function (row) {
+      if (row.getBoundingClientRect().top < window.innerHeight * 0.92) return;   // already on screen: leave it alone
+      var parts = row.matches('.xp > li') ? [row.querySelector('.xp-who')].concat(gsap.utils.toArray('.xp-figs > div, .xp-note', row)) : gsap.utils.toArray(row.children);
+      hidden.push(row); hidden = hidden.concat(parts);
+      gsap.set(row, { '--ln': 0 }); gsap.set(parts, { opacity: 0, y: 28 });
+      var tl = gsap.timeline({ paused: true })
+        .to(row, { '--ln': 1, duration: 1.1, ease: 'expo.inOut' }, 0)
+        .to(parts, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07, clearProps: 'opacity,transform' }, 0.25);   // cleared so the hover styles work afterwards
+      ST.create({ trigger: row, start: 'top 92%', once: true, onEnter: function () { tl.play(); } });
+      row.addEventListener('focusin', function () { tl.progress(1); });
+    });
+  }
+
+  /* Skills: the big text fills with its colour, skill by skill, as you scroll through it */
+  function setupSkills() {
+    var dim = getComputedStyle(root).getPropertyValue('--color-border-strong').trim();
+    gsap.utils.toArray('.sk > div').forEach(function (row) {
+      if (row.getBoundingClientRect().top < window.innerHeight * 0.8) return;
+      var items = gsap.utils.toArray('li', row), finals = items.map(function (li) { return getComputedStyle(li).color; });
+      readWords = readWords.concat(items);
+      gsap.fromTo(items, { color: dim }, { color: function (i) { return finals[i]; }, ease: 'none', stagger: 0.3, duration: 0.6, scrollTrigger: { trigger: row, start: 'top 82%', end: 'top 52%', scrub: true } });
+    });
+  }
+
+  /* Pictures that are not covers: the frame opens from top to bottom as it arrives */
+  function setupFrames() {
+    gsap.utils.toArray('.wk-img, .feat-img, .about-photo .glitch, .story .st-wide img').forEach(function (f) {
+      if (f.closest('details') || f.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+      var rad = getComputedStyle(f).borderTopLeftRadius || '0px';
+      gsap.set(f, { clipPath: 'inset(0% 0% 100% 0% round ' + rad + ')' }); hidden.push(f);
+      ST.create({ trigger: f, start: 'top 88%', once: true, onEnter: function () { gsap.to(f, { clipPath: 'inset(0% 0% 0% 0% round ' + rad + ')', duration: 1.2, ease: 'expo.inOut', clearProps: 'clipPath' }); } });
+    });
+  }
+
+  /* Work index: a large preview follows the mouse, leans with its speed, and the next picture slides in over the last */
+  function setupPreview() {
+    var list = document.querySelector('.wi');
+    if (!list || !window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 64rem)').matches) return;
+    var box = document.createElement('div'); box.className = 'wi-float'; box.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(box); list.classList.add('has-float');
+    gsap.set(box, { xPercent: -50, yPercent: -50, scale: 0.6, opacity: 0 });
+    var x = gsap.quickTo(box, 'x', { duration: 0.6, ease: 'power3' }), y = gsap.quickTo(box, 'y', { duration: 0.6, ease: 'power3' }), rot = gsap.quickTo(box, 'rotation', { duration: 0.5, ease: 'power3' });
+    var open = false, lastX = 0, lastI = -1, idle;
+    var rows = gsap.utils.toArray('li', list), pics = rows.map(function (li) {
+      var src = li.querySelector('.wi-p img'), im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; if (src) im.src = src.currentSrc || src.src; box.appendChild(im); return im;
+    });
+    /* kept beside the pointer and inside the window, on the side away from the status text */
+    function place(e, now) {
+      var w = box.offsetWidth / 2, h = box.offsetHeight / 2, px = gsap.utils.clamp(w + 16, window.innerWidth - w - 16, e.clientX + w + 40), py = gsap.utils.clamp(h + 80, window.innerHeight - h - 16, e.clientY);
+      if (now) { x(px, px); y(py, py); } else { x(px); y(py); }
+    }
+    function show(i) {
+      if (i === lastI) return;
+      var from = i > lastI ? 100 : -100, first = lastI < 0; lastI = i;
+      pics.forEach(function (p, k) { gsap.set(p, { zIndex: k === i ? 2 : (+p.style.zIndex === 2 ? 1 : 0) }); });
+      gsap.killTweensOf(pics[i]);
+      gsap.fromTo(pics[i], { yPercent: first ? 0 : from, scale: 1.15 }, { yPercent: 0, scale: 1, duration: 0.6, ease: 'expo.out' });
+    }
+    list.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var li = e.target.closest('li'); if (!li) return;
+      place(e, !open); show(rows.indexOf(li));
+      if (!open) { open = true; lastX = e.clientX; gsap.to(box, { scale: 1, opacity: 1, duration: 0.5, ease: 'expo.out', overwrite: 'auto' }); }
+      rot(gsap.utils.clamp(-7, 7, (e.clientX - lastX) * 0.6)); lastX = e.clientX;
+      clearTimeout(idle); idle = setTimeout(function () { rot(0); }, 90);
+    });
+    function close() { if (!open) return; open = false; lastI = -1; gsap.to(box, { scale: 0.6, opacity: 0, duration: 0.35, ease: 'power3.out', overwrite: 'auto' }); }
+    list.addEventListener('pointerleave', close);
+    window.addEventListener('scroll', function () { if (open && !list.matches(':hover')) close(); }, { passive: true });
   }
 
 })();

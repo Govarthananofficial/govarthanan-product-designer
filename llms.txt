@@ -5,14 +5,14 @@
 ## Key facts
 - Based in: Chennai, India
 - Now: UI/UX Designer at SolvEdge Inc. (US healthcare product company), since September 2026
-- Before: UI/UX Designer at JRK Consultancy Services (part of Jilaba Software Services), March 2024 to July 2026; 19 projects
+- Before: UI/UX Designer at JRK Consulting Services (part of Jilaba Software Services), March 2024 to July 2026; 19 projects
 - Own studio: Salkom Design Studio, since July 2025
 - Email: govarthanan@salkomdesignstudio.com
 
 ## Pages
 - [Home](https://govarthanan.salkomdesignstudio.com/): problems I solved, how I work and what else I built
 - [About](https://govarthanan.salkomdesignstudio.com/about/): how I work, experience, what shipped and what did not, skills and education
-- [Company work](https://govarthanan.salkomdesignstudio.com/company-work/): solvedge.com at SolvEdge, and 19 projects at JRK Consultancy Services
+- [Company work](https://govarthanan.salkomdesignstudio.com/company-work/): solvedge.com at SolvEdge, and 19 projects at JRK Consulting Services
 - [Work](https://govarthanan.salkomdesignstudio.com/work/): every case study in one order
 
 ## Case studies, in order

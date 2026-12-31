@@ -5,7 +5,7 @@
 ## Key facts
 - Based in: Chennai, India
 - Now: UI/UX Designer at SolvEdge Inc. (US healthcare product company), since September 2026
-- Before: UI/UX Designer at JRK Consultancy Services (part of Jilaba Software Services), March 2024 to July 2026; 19 projects
+- Before: UI/UX Designer at JRK Consulting Services (part of Jilaba Software Services), March 2024 to July 2026; 19 projects
 - Own studio: Salkom Design Studio, since July 2025
 - Email: govarthanan@salkomdesignstudio.com
 
@@ -16,7 +16,7 @@ Site: https://govarthanan.salkomdesignstudio.com/
 September 2026 to now. US healthcare product company.
 I work on the public website. Its main content now shows in 2.3 s on a phone, down from 16.7 s. I proposed the business-email lead flow, and it was approved at CEO level. I also work on the home page redesign, healthcare estimators and the brand design system.
 
-### JRK Consultancy Services (part of Jilaba Software Services)
+### JRK Consulting Services (part of Jilaba Software Services)
 March 2024 to July 2026. Trainee to UI/UX Designer.
 I designed gold savings apps, jewellery websites and desktop tools for shop staff: 19 projects (9 Android apps, 7 websites, 3 desktop applications). SRM DigiGold has 5K+ downloads. Figma first, then Flutter and Angular front ends, with the JRK team on the backend. I walked jewellers through prototypes before build and mentored 6+ developers on UI work.
 

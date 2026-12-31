@@ -1,3 +1,5 @@
+/* Pages load flow.min.css, not this file. After a change here, rebuild it and raise ?v= in the pages:
+   npx esbuild assets/flow.css --minify --target=esnext --outfile=assets/flow.min.css */
 /* Body layout: one column, full width, even spacing.
    No label-left / content-right rows, no sticky side text, no empty side panels.
    Loaded last on every page. The hero and the footer are not touched. */
@@ -1376,3 +1378,36 @@ main p a[href^="mailto:"] { overflow-wrap: anywhere; }
   .js.intro-count.intro-go:not(.no-intro) .intro { animation-delay: 0s; }
   .js.intro-count.intro-go:not(.no-intro) .hero { --t: .4s; }
 }
+
+/* when each stroke of the signature starts (--t) and how long it takes (--d) */
+#sg0 path { --t: 0.2s; --d: 0.43s; }
+#sg0 rect { --t: 0.63s; }
+#sg1 path { --t: 0.63s; --d: 0.19s; }
+#sg1 rect { --t: 0.82s; }
+#sg2 path { --t: 0.82s; --d: 0.15s; }
+#sg2 rect { --t: 0.96s; }
+#sg3 path { --t: 0.96s; --d: 0.17s; }
+#sg3 rect { --t: 1.14s; }
+#sg4 path { --t: 1.14s; --d: 0.18s; }
+#sg4 rect { --t: 1.31s; }
+#sg5 path:nth-of-type(1) { --t: 1.31s; --d: 0.21s; }
+#sg5 path:nth-of-type(2) { --t: 1.52s; --d: 0.11s; }
+#sg5 rect { --t: 1.64s; }
+#sg6 path { --t: 1.64s; --d: 0.29s; }
+#sg6 rect { --t: 1.92s; }
+#sg7 path { --t: 1.92s; --d: 0.17s; }
+#sg7 rect { --t: 2.09s; }
+#sg8 path { --t: 2.09s; --d: 0.19s; }
+#sg8 rect { --t: 2.29s; }
+#sg9 path { --t: 2.29s; --d: 0.17s; }
+#sg9 rect { --t: 2.46s; }
+#sg10 path { --t: 2.46s; --d: 0.19s; }
+#sg10 rect { --t: 2.65s; }
+
+/* home: education and certificates */
+.creds { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--space-6); }
+.creds li { margin: 0; padding: var(--space-4) 0; border-top: 1px solid var(--hair); }
+.creds h3 { margin: 0 0 var(--space-1); font-size: 1.25rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; }
+.creds p { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--color-text-secondary); }
+@media (min-width: 40rem) { .creds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .creds { grid-template-columns: repeat(3, minmax(0, 1fr)); } .creds li { padding: var(--space-5) 0; } }
